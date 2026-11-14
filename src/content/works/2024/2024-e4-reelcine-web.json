@@ -1,0 +1,44 @@
+{
+  "id": "2024-e4-reelcine-web",
+  "term": "24E4",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Web com React",
+    "en": "Web Development with React"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-12-16",
+  "dateSource": "git",
+  "repoName": "ReelCine",
+  "repoUrl": "https://github.com/Phoenix7290/ReelCine",
+  "title": {
+    "pt": "ReelCine Web — Catálogo de Filmes e Séries",
+    "en": "ReelCine Web — Movie & TV Catalog"
+  },
+  "objective": {
+    "pt": "Aplicação web React com React Router, Tailwind, Jest e i18next para busca, detalhes de títulos e listagem de filmes/séries originalmente integrada ao TMDB.",
+    "en": "React web application with React Router, Tailwind, Jest, and i18next for browsing and searching movies/TV shows originally backed by TMDB."
+  },
+  "learned": {
+    "pt": "Variáveis VITE_* vão para o bundle público. Para evitar exposição da chave TMDB no demo estático, este preview usa dataset mockado seguro (ou proxy no servidor em produção).",
+    "en": "VITE_* env vars are bundled into client JS. To avoid leaking the TMDB key in static builds, this preview runs on a safe mock catalog (with a BFF proxy pattern planned for live mode)."
+  },
+  "stack": [
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "i18next",
+    "Jest",
+    "TMDB Mock"
+  ],
+  "demoStatus": "planned-api-proxy",
+  "demoEntryUrl": "/demos/2024/reelcine/index.html",
+  "codeIndexUrl": "/code-index/2024/reelcine.json",
+  "year": 2024,
+  "supportsMobileToggle": true,
+  "exercises": []
+}

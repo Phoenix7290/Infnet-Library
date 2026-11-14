@@ -1,0 +1,1 @@
+import{j as e,c as t,R as s}from"./client-C9r4PM53.js";const m="/demos/2024/mobile-first/assets/meme-CKl-I5ul.svg";function o(){return e.jsx("img",{src:m,alt:"A funny meme: How my code even worked?",className:"image"})}t.createRoot(document.getElementById("root")).render(e.jsx(s.StrictMode,{children:e.jsx(o,{})}));

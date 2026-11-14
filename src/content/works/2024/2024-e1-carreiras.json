@@ -1,0 +1,39 @@
+{
+  "id": "2024-e1-carreiras",
+  "year": 2024,
+  "term": "24E1",
+  "block": {
+    "pt": "Planejamento Acadêmico e Profissional",
+    "en": "Academic & Career Planning"
+  },
+  "discipline": {
+    "pt": "Planejamento de Curso e Carreira",
+    "en": "Course & Career Planning"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-04-01",
+  "dateSource": "pdf",
+  "repoName": "Infnet-Library",
+  "repoUrl": "https://github.com/Phoenix7290/Infnet-Library",
+  "title": {
+    "pt": "Planejamento de Carreira, Matriz SWOT e Posicionamento Tech",
+    "en": "Career Planning, SWOT Analysis & Tech Positioning"
+  },
+  "objective": {
+    "pt": "Síntese dos TPs 1–3 e AT de Planejamento de Carreira: mapeamento de área de atuação em Engenharia de Software, matriz SWOT pessoal, plano de ação e estruturação de LinkedIn/portfólio.",
+    "en": "Synthesis of Career Planning TPs 1–3 and AT: Software Engineering career focus, personal SWOT analysis, action roadmap, and LinkedIn/portfolio structuring."
+  },
+  "learned": {
+    "pt": "Documentar metas logo no primeiro trimestre criou clareza para escolher projetos extras (bots, React, segurança) alinhados ao portfólio.",
+    "en": "Documenting goals in the first term provided clear direction for side projects and portfolio-oriented engineering choices."
+  },
+  "stack": [
+    "Career Strategy",
+    "SWOT",
+    "Technical Portfolio"
+  ],
+  "demoStatus": "cataloged",
+  "supportsMobileToggle": false,
+  "exercises": []
+}

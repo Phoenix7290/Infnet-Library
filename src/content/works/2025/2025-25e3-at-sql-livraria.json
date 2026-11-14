@@ -1,0 +1,76 @@
+{
+  "id": "2025-25e3-at-sql-livraria",
+  "year": 2025,
+  "term": "25E3",
+  "block": {
+    "pt": "Bloco Dados: Python, SQL e Modelagem",
+    "en": "Data Track: Python, SQL & Modeling"
+  },
+  "discipline": {
+    "pt": "Visualização de Dados e Introdução a SQL",
+    "en": "Data Visualization & Intro to SQL"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-09-29",
+  "dateSource": "pdf",
+  "repoName": "Infnet-Library",
+  "repoUrl": "https://github.com/Phoenix7290/Infnet-Library",
+  "title": {
+    "pt": "SQL & Looker Studio — Banco da Livraria e Análise de Pedidos Diários",
+    "en": "SQL & Looker Studio — Bookstore Schema & Daily Delivery Analytics"
+  },
+  "objective": {
+    "pt": "Modelar o esquema relacional de uma livraria (livro, cliente, pedido, item_pedido) e construir consultas analíticas SQL sobre prazos de entrega e faturamento (DR1 TP1–TP3 e AT).",
+    "en": "Design a bookstore relational schema (livro, cliente, pedido, item_pedido) and write analytical SQL queries on delivery times and revenue (DR1 TP1–TP3 and AT)."
+  },
+  "learned": {
+    "pt": "Preservação histórica de preço unitário em item_pedido (snapshot imutável no ato da compra) e uso de GROUP BY, BETWEEN e AVG() para métricas operacionais. Os dashboards Looker Studio exportados dependiam de fonte nuvem e ficam registrados conceitualmente enquanto o SQL roda ao vivo em SQLite WASM.",
+    "en": "Preserving historical unit prices inside item_pedido as purchase-time snapshots and writing GROUP BY, BETWEEN, and AVG() queries. Exported Looker Studio PDFs relied on cloud connectors, so live SQL runs locally via SQLite WASM."
+  },
+  "stack": [
+    "SQL",
+    "PostgreSQL / SQLite WASM",
+    "DBML",
+    "Looker Studio",
+    "Data Modeling"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/sql-modeling.json",
+  "supportsMobileToggle": false,
+  "sqlSandbox": {
+    "schemaName": "livraria_dr1.sqlite (DR1 TP3 + AT)",
+    "setupSql": "\nCREATE TABLE livro (\n  id_livro INTEGER PRIMARY KEY,\n  titulo TEXT NOT NULL,\n  autor TEXT NOT NULL,\n  preco REAL NOT NULL\n);\nCREATE TABLE cliente (\n  id_cliente INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  email TEXT NOT NULL\n);\nCREATE TABLE pedido (\n  id_pedido INTEGER PRIMARY KEY,\n  data_pedido TEXT NOT NULL,\n  valor_total REAL NOT NULL,\n  id_cliente INTEGER REFERENCES cliente(id_cliente)\n);\nCREATE TABLE item_pedido (\n  id_pedido INTEGER REFERENCES pedido(id_pedido),\n  id_livro INTEGER REFERENCES livro(id_livro),\n  quantidade INTEGER NOT NULL,\n  preco_unitario REAL NOT NULL,\n  PRIMARY KEY (id_pedido, id_livro)\n);\nCREATE TABLE pedidos_diarios (\n  id_pedido INTEGER PRIMARY KEY,\n  data_pedido TEXT NOT NULL,\n  status TEXT NOT NULL,\n  tempo_entrega REAL NOT NULL\n);\n\nINSERT INTO livro VALUES\n  (1, 'Clean Code', 'Robert C. Martin', 120.00),\n  (2, 'Designing Data-Intensive Applications', 'Martin Kleppmann', 195.00),\n  (3, 'SQL Performance Explained', 'Markus Winand', 110.00),\n  (4, 'Domain-Driven Design', 'Eric Evans', 165.00);\n\nINSERT INTO cliente VALUES\n  (1, 'Ana Souza', 'ana@example.com'),\n  (2, 'Bruno Lima', 'bruno@example.com'),\n  (3, 'Carla Mendes', 'carla@example.com');\n\nINSERT INTO pedido VALUES\n  (101, '2025-09-01', 230.00, 1),\n  (102, '2025-09-03', 195.00, 2),\n  (103, '2025-09-06', 275.00, 1),\n  (104, '2025-09-12', 110.00, 3);\n\nINSERT INTO item_pedido VALUES\n  (101, 1, 1, 120.00),\n  (101, 3, 1, 110.00),\n  (102, 2, 1, 195.00),\n  (103, 4, 1, 165.00),\n  (103, 3, 1, 110.00),\n  (104, 3, 1, 110.00);\n\nINSERT INTO pedidos_diarios VALUES\n  (1, '2025-09-01', 'Entregue', 3.2),\n  (2, '2025-09-02', 'Entregue', 1.8),\n  (3, '2025-09-03', 'Em Trânsito', 6.4),\n  (4, '2025-09-05', 'Cancelado', 0.5),\n  (5, '2025-09-06', 'Entregue', 4.9),\n  (6, '2025-09-10', 'Entregue', 7.1),\n  (7, '2025-09-14', 'Cancelado', 1.2);\n",
+    "presets": [
+      {
+        "label": {
+          "pt": "JOIN · Pedidos com Cliente e Livros",
+          "en": "JOIN · Orders with Customer & Books"
+        },
+        "query": "SELECT p.id_pedido, p.data_pedido, c.name AS cliente, l.titulo, ip.quantidade, ip.preco_unitario\nFROM pedido p\nJOIN cliente c ON c.id_cliente = p.id_cliente\nJOIN item_pedido ip ON ip.id_pedido = p.id_pedido\nJOIN livro l ON l.id_livro = ip.id_livro\nORDER BY p.id_pedido;"
+      },
+      {
+        "label": {
+          "pt": "TP3 · Média de Entrega por Status",
+          "en": "TP3 · Avg Delivery Time by Status"
+        },
+        "query": "SELECT status, COUNT(*) AS quantidade_pedidos, ROUND(AVG(tempo_entrega), 2) AS media_tempo_entrega\nFROM pedidos_diarios\nGROUP BY status;"
+      },
+      {
+        "label": {
+          "pt": "TP3 · Entregas > 5 dias",
+          "en": "TP3 · Deliveries > 5 days"
+        },
+        "query": "SELECT id_pedido, data_pedido, tempo_entrega, status\nFROM pedidos_diarios\nWHERE tempo_entrega > 5\nORDER BY tempo_entrega DESC;"
+      },
+      {
+        "label": {
+          "pt": "AT · Faturamento por Cliente",
+          "en": "AT · Revenue per Customer"
+        },
+        "query": "SELECT c.name AS cliente, COUNT(p.id_pedido) AS qtd_pedidos, SUM(p.valor_total) AS total_gasto\nFROM cliente c\nJOIN pedido p ON p.id_cliente = c.id_cliente\nGROUP BY c.id_cliente, c.name\nORDER BY total_gasto DESC;"
+      }
+    ]
+  },
+  "exercises": []
+}

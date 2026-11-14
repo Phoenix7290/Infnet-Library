@@ -1,0 +1,42 @@
+{
+  "id": "2024-e4-nasa-images-at",
+  "term": "24E4",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Mobile com React Native",
+    "en": "Mobile Development with React Native"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-12-10",
+  "dateSource": "git",
+  "repoName": "NASA-Images",
+  "repoUrl": "https://github.com/Phoenix7290/NASA-Images",
+  "title": {
+    "pt": "NASA Images — Busca no Acervo Espacial",
+    "en": "NASA Images — Space Archive Explorer"
+  },
+  "objective": {
+    "pt": "App mobile conectado à API pública NASA Image and Video Library para pesquisa de missões espaciais e visualização de metadados.",
+    "en": "Mobile app connected to the public NASA Image and Video Library API for searching missions and viewing media metadata."
+  },
+  "learned": {
+    "pt": "Ótimo caso de consumo de API pública aberta sem necessidade de chave ou proxy.",
+    "en": "Clean example of consuming an open public media API without key management overhead."
+  },
+  "stack": [
+    "React Native",
+    "Expo",
+    "NASA Images API",
+    "Stack Navigation"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/nasa-images/index.html",
+  "codeIndexUrl": "/code-index/2024/nasa-images.json",
+  "year": 2024,
+  "supportsMobileToggle": true,
+  "exercises": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "2024-e2-bot-discord-ia",
+  "year": 2024,
+  "term": "24E2",
+  "block": {
+    "pt": "Projeto Extracurricular Acadêmico",
+    "en": "Academic Side Project"
+  },
+  "discipline": {
+    "pt": "Integração Node.js & APIs de IA",
+    "en": "Node.js & AI API Integration"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2024-04-16",
+  "dateSource": "git",
+  "repoName": "Bot-Discord_IA-INFNET",
+  "repoUrl": "https://github.com/Phoenix7290/Bot-Discord_IA-INFNET",
+  "title": {
+    "pt": "Bot-Discord IA Infnet — Assistente no Discord via Node.js",
+    "en": "Bot-Discord IA Infnet — Discord AI Assistant in Node.js"
+  },
+  "objective": {
+    "pt": "Bot de Discord em JavaScript/Node.js desenvolvido no primeiro semestre para consultas rápidas via integração com API da OpenAI.",
+    "en": "Node.js Discord bot built during the first semester for quick conversational queries via OpenAI API integration."
+  },
+  "learned": {
+    "pt": "Primeiro contato prático com integração assíncrona de APIs REST externas e variáveis de ambiente fora do navegador.",
+    "en": "First hands-on integration with external REST APIs and server-side environment variables outside the browser."
+  },
+  "stack": [
+    "Node.js",
+    "Discord.js",
+    "JavaScript",
+    "OpenAI API"
+  ],
+  "demoStatus": "cataloged",
+  "supportsMobileToggle": false,
+  "exercises": []
+}

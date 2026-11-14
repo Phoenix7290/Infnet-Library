@@ -1,0 +1,233 @@
+{
+  "id": "2025-25e4-at-pythondata",
+  "year": 2025,
+  "term": "25E4",
+  "block": {
+    "pt": "Bloco Dados: Python, SQL e Modelagem",
+    "en": "Data Track: Python, SQL & Modeling"
+  },
+  "discipline": {
+    "pt": "Python Para Dados",
+    "en": "Python for Data"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-12-09",
+  "dateSource": "git",
+  "repoName": "AT-PythonData",
+  "repoUrl": "https://github.com/Phoenix7290/AT-PythonData",
+  "title": {
+    "pt": "AT Python Para Dados — Pipeline Completo HTML -> CSV/JSON/Pandas -> Excel & SQL",
+    "en": "Python for Data AT — End-to-End Pipeline HTML -> CSV/JSON/Pandas -> Excel & SQL"
+  },
+  "objective": {
+    "pt": "Construir um pipeline ETL modular em 12 etapas encadeadas via data_store em memória: raspagem HTML (BeautifulSoup), dedup em dicionários, exportação CSV/JSON, leitura parcial e filtragem com Pandas, Excel e persistência SQLite (ex09_sql.py).",
+    "en": "Build a 12-stage modular ETL pipeline wired through an in-memory data_store: HTML parsing (BeautifulSoup), dictionary deduplication, CSV/JSON exports, Pandas partial reads & filtering, Excel output, and SQLite persistence (ex09_sql.py)."
+  },
+  "learned": {
+    "pt": "Encadeamento resiliente de etapas ETL com fallback para arquivos já persistidos (dados_scraping.csv / dados_scraping.json) e separação diagnóstica entre código legado (ex10_diagnose) e correção segura (ex11_fix_csv).",
+    "en": "Resilient ETL stage chaining with persisted fallbacks (dados_scraping.csv / dados_scraping.json) and diagnostic isolation between legacy issues and fixed CSV parsing."
+  },
+  "stack": [
+    "Python 3",
+    "BeautifulSoup4",
+    "Pandas",
+    "SQLAlchemy",
+    "SQLite WASM",
+    "OpenPyXL"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/at-pythondata.json",
+  "supportsMobileToggle": false,
+  "sqlSandbox": {
+    "schemaName": "pipeline.db (AT-PythonData ex09_sql.py)",
+    "setupSql": "\nCREATE TABLE tabela_scraping (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  categoria TEXT NOT NULL,\n  conteudo TEXT NOT NULL,\n  origem TEXT NOT NULL\n);\n\nINSERT INTO tabela_scraping (categoria, conteudo, origem) VALUES\n  ('Platforms', 'Arcade video game, Game console, Home console, Handheld console, Linux, Mac, Virtual reality game', 'dados_scraping.json'),\n  ('Genres', 'Action, Platformer, Shooter, Action-adventure, Adventure, Casual, Role-playing, Simulation, Strategy', 'dados_scraping.json'),\n  ('Lists', 'Arcade games, Highest-grossing, Best-selling games, Game of the Year, Negative reception', 'dados_scraping.json'),\n  ('Development', 'Producer, Developer, Designer, Artist, Programmer, Level design, Engine, AI, Graphics, Testing', 'dados_scraping.json'),\n  ('Related', 'Adaptations, History', 'dados_scraping.json');\n",
+    "presets": [
+      {
+        "label": {
+          "pt": "Ex09 · Consultar tabela_scraping",
+          "en": "Ex09 · Query tabela_scraping"
+        },
+        "query": "SELECT id, categoria, LENGTH(conteudo) AS tamanho_texto, conteudo FROM tabela_scraping;"
+      },
+      {
+        "label": {
+          "pt": "Filtrar por termo 'Game'",
+          "en": "Filter containing 'Game'"
+        },
+        "query": "SELECT categoria, conteudo FROM tabela_scraping WHERE conteudo LIKE '%game%' OR conteudo LIKE '%Game%';"
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "ex01",
+      "label": {
+        "pt": "Ex01 · Download HTML",
+        "en": "Ex01 · Download HTML"
+      },
+      "objective": {
+        "pt": "Requisição HTTP com User-Agent para salvar pagina_original.html.",
+        "en": "HTTP fetch with browser User-Agent storing pagina_original.html."
+      },
+      "tags": [
+        "HTTP"
+      ]
+    },
+    {
+      "id": "ex02",
+      "label": {
+        "pt": "Ex02 · Parse Tabela HTML",
+        "en": "Ex02 · Parse HTML Table"
+      },
+      "objective": {
+        "pt": "Extração da primeira tabela com BeautifulSoup em lista de dicts.",
+        "en": "Extracting HTML table rows with BeautifulSoup into dicts."
+      },
+      "tags": [
+        "BS4"
+      ]
+    },
+    {
+      "id": "ex03",
+      "label": {
+        "pt": "Ex03 · Dicionário & Duplicatas",
+        "en": "Ex03 · Dict & Duplicates"
+      },
+      "objective": {
+        "pt": "Indexação por coluna-chave com detecção de duplicatas.",
+        "en": "Column-keyed indexing with duplicate tracking."
+      },
+      "tags": [
+        "Dict"
+      ]
+    },
+    {
+      "id": "ex04",
+      "label": {
+        "pt": "Ex04 · Exportar CSV",
+        "en": "Ex04 · Export CSV"
+      },
+      "objective": {
+        "pt": "Escrita estruturada usando módulo csv padrão.",
+        "en": "Structured export with Python's csv module."
+      },
+      "tags": [
+        "CSV"
+      ]
+    },
+    {
+      "id": "ex05",
+      "label": {
+        "pt": "Ex05 · Exportar & Validar JSON",
+        "en": "Ex05 · Export & Validate JSON"
+      },
+      "objective": {
+        "pt": "Serialização JSON com reabertura e carga inicial em DataFrame.",
+        "en": "JSON serialization and reload validation into DataFrame."
+      },
+      "tags": [
+        "JSON"
+      ]
+    },
+    {
+      "id": "ex06",
+      "label": {
+        "pt": "Ex06 · CSV Parcial Pandas",
+        "en": "Ex06 · Partial CSV Pandas"
+      },
+      "objective": {
+        "pt": "Leitura seletiva via usecols e ordenação com Pandas.",
+        "en": "Selective CSV loading with Pandas usecols and sorting."
+      },
+      "tags": [
+        "Pandas"
+      ]
+    },
+    {
+      "id": "ex07",
+      "label": {
+        "pt": "Ex07 · Filtro & Snake Case",
+        "en": "Ex07 · Filter & Snake Case"
+      },
+      "objective": {
+        "pt": "Normalização de nomes de coluna em snake_case e filtragem.",
+        "en": "Snake-case column normalization and row filtering."
+      },
+      "tags": [
+        "Pandas"
+      ]
+    },
+    {
+      "id": "ex08",
+      "label": {
+        "pt": "Ex08 · Exportar Excel",
+        "en": "Ex08 · Export Excel"
+      },
+      "objective": {
+        "pt": "Geração de planilha Excel para revisão.",
+        "en": "Spreadsheet generation via OpenPyXL/Pandas."
+      },
+      "tags": [
+        "Excel"
+      ]
+    },
+    {
+      "id": "ex09",
+      "label": {
+        "pt": "Ex09 · Persistência SQLite",
+        "en": "Ex09 · SQLite Persistence"
+      },
+      "objective": {
+        "pt": "Gravação do DataFrame na tabela tabela_scraping em pipeline.db.",
+        "en": "Persisting DataFrame to tabela_scraping inside pipeline.db."
+      },
+      "tags": [
+        "SQLite",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "id": "ex10",
+      "label": {
+        "pt": "Ex10 · Diagnóstico de Script",
+        "en": "Ex10 · Script Diagnosis"
+      },
+      "objective": {
+        "pt": "Análise não-destrutiva de falhas em CSV malformado.",
+        "en": "Non-destructive diagnosis of malformed CSV bugs."
+      },
+      "tags": [
+        "Debug"
+      ]
+    },
+    {
+      "id": "ex11",
+      "label": {
+        "pt": "Ex11 · Correção Segura CSV",
+        "en": "Ex11 · Safe CSV Fix"
+      },
+      "objective": {
+        "pt": "Tratamento robusto de strings CSV e colunas ausentes.",
+        "en": "Robust string-CSV parsing and missing-column guard."
+      },
+      "tags": [
+        "Clean Data"
+      ]
+    },
+    {
+      "id": "ex12",
+      "label": {
+        "pt": "Ex12 · Pipeline Completo",
+        "en": "Ex12 · Full Pipeline"
+      },
+      "objective": {
+        "pt": "Orquestração ponta a ponta com relatório final no console.",
+        "en": "End-to-end execution orchestrating report summary."
+      },
+      "tags": [
+        "ETL"
+      ]
+    }
+  ]
+}

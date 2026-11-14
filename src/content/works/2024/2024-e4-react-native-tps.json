@@ -1,0 +1,860 @@
+{
+  "id": "2024-e4-react-native-tps",
+  "year": 2024,
+  "term": "24E4",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Mobile com React Native",
+    "en": "Mobile Development with React Native"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2024-12-03",
+  "dateSource": "git",
+  "repoName": "TP-React_Native",
+  "repoUrl": "https://github.com/Phoenix7290/TP-React_Native",
+  "title": {
+    "pt": "React Native & Expo — TP1 a TP3 (48 Telas)",
+    "en": "React Native & Expo — TP1 to TP3 (48 Screens)"
+  },
+  "objective": {
+    "pt": "Aplicativo Expo unificado com Bottom Tabs + Stack contendo 48 telas progressivas: botões, Pressable, Flexbox mobile, FlatList, formulários e chamadas assíncronas.",
+    "en": "Unified Expo app with Bottom Tabs + Stack housing 48 progressive screens: touch targets, mobile Flexbox, FlatList, forms, and async requests."
+  },
+  "learned": {
+    "pt": "Compilar React Native para Web com baseUrl configurada provou portabilidade dos componentes, exigindo cuidado apenas com APIs nativas específicas de hardware.",
+    "en": "Exporting React Native to Web with configured baseUrl proved component portability while highlighting native-only API boundaries."
+  },
+  "stack": [
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "React Navigation",
+    "react-native-web"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/react-native/index.html",
+  "codeIndexUrl": "/code-index/2024/react-native-tps.json",
+  "supportsMobileToggle": true,
+  "exercises": [
+    {
+      "id": "TP1/01",
+      "label": {
+        "pt": "TP1 · 01",
+        "en": "TP1 · 01"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/02",
+      "label": {
+        "pt": "TP1 · 02",
+        "en": "TP1 · 02"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/03",
+      "label": {
+        "pt": "TP1 · 03",
+        "en": "TP1 · 03"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/04",
+      "label": {
+        "pt": "TP1 · 04",
+        "en": "TP1 · 04"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/05",
+      "label": {
+        "pt": "TP1 · 05",
+        "en": "TP1 · 05"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/06",
+      "label": {
+        "pt": "TP1 · 06",
+        "en": "TP1 · 06"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/07",
+      "label": {
+        "pt": "TP1 · 07",
+        "en": "TP1 · 07"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/08",
+      "label": {
+        "pt": "TP1 · 08",
+        "en": "TP1 · 08"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/09",
+      "label": {
+        "pt": "TP1 · 09",
+        "en": "TP1 · 09"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/10",
+      "label": {
+        "pt": "TP1 · 10",
+        "en": "TP1 · 10"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/11",
+      "label": {
+        "pt": "TP1 · 11",
+        "en": "TP1 · 11"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/12",
+      "label": {
+        "pt": "TP1 · 12",
+        "en": "TP1 · 12"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/13",
+      "label": {
+        "pt": "TP1 · 13",
+        "en": "TP1 · 13"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/14",
+      "label": {
+        "pt": "TP1 · 14",
+        "en": "TP1 · 14"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/15",
+      "label": {
+        "pt": "TP1 · 15",
+        "en": "TP1 · 15"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP1/16",
+      "label": {
+        "pt": "TP1 · 16",
+        "en": "TP1 · 16"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/01",
+      "label": {
+        "pt": "TP2 · 01",
+        "en": "TP2 · 01"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/02",
+      "label": {
+        "pt": "TP2 · 02",
+        "en": "TP2 · 02"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/03",
+      "label": {
+        "pt": "TP2 · 03",
+        "en": "TP2 · 03"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/04",
+      "label": {
+        "pt": "TP2 · 04",
+        "en": "TP2 · 04"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/05",
+      "label": {
+        "pt": "TP2 · 05",
+        "en": "TP2 · 05"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/06",
+      "label": {
+        "pt": "TP2 · 06",
+        "en": "TP2 · 06"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/07",
+      "label": {
+        "pt": "TP2 · 07",
+        "en": "TP2 · 07"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/08",
+      "label": {
+        "pt": "TP2 · 08",
+        "en": "TP2 · 08"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/09",
+      "label": {
+        "pt": "TP2 · 09",
+        "en": "TP2 · 09"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/10",
+      "label": {
+        "pt": "TP2 · 10",
+        "en": "TP2 · 10"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/11",
+      "label": {
+        "pt": "TP2 · 11",
+        "en": "TP2 · 11"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/12",
+      "label": {
+        "pt": "TP2 · 12",
+        "en": "TP2 · 12"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/13",
+      "label": {
+        "pt": "TP2 · 13",
+        "en": "TP2 · 13"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/14",
+      "label": {
+        "pt": "TP2 · 14",
+        "en": "TP2 · 14"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/15",
+      "label": {
+        "pt": "TP2 · 15",
+        "en": "TP2 · 15"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP2/16",
+      "label": {
+        "pt": "TP2 · 16",
+        "en": "TP2 · 16"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/01",
+      "label": {
+        "pt": "TP3 · 01",
+        "en": "TP3 · 01"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/02",
+      "label": {
+        "pt": "TP3 · 02",
+        "en": "TP3 · 02"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/03",
+      "label": {
+        "pt": "TP3 · 03",
+        "en": "TP3 · 03"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/04",
+      "label": {
+        "pt": "TP3 · 04",
+        "en": "TP3 · 04"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/05",
+      "label": {
+        "pt": "TP3 · 05",
+        "en": "TP3 · 05"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/06",
+      "label": {
+        "pt": "TP3 · 06",
+        "en": "TP3 · 06"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/07",
+      "label": {
+        "pt": "TP3 · 07",
+        "en": "TP3 · 07"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/08",
+      "label": {
+        "pt": "TP3 · 08",
+        "en": "TP3 · 08"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/09",
+      "label": {
+        "pt": "TP3 · 09",
+        "en": "TP3 · 09"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/10",
+      "label": {
+        "pt": "TP3 · 10",
+        "en": "TP3 · 10"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/11",
+      "label": {
+        "pt": "TP3 · 11",
+        "en": "TP3 · 11"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/12",
+      "label": {
+        "pt": "TP3 · 12",
+        "en": "TP3 · 12"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/13",
+      "label": {
+        "pt": "TP3 · 13",
+        "en": "TP3 · 13"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/14",
+      "label": {
+        "pt": "TP3 · 14",
+        "en": "TP3 · 14"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/15",
+      "label": {
+        "pt": "TP3 · 15",
+        "en": "TP3 · 15"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "TP3/16",
+      "label": {
+        "pt": "TP3 · 16",
+        "en": "TP3 · 16"
+      },
+      "objective": {
+        "pt": "Tela React Native compilada para Web via Expo; navegue pelas abas TP1/TP2/TP3 no preview acima e inspecione o TypeScript na aba Código-fonte.",
+        "en": "React Native screen exported to Web via Expo; switch between TP1/TP2/TP3 tabs in the live app and inspect the TypeScript file in Source code."
+      },
+      "demoUrl": "/demos/2024/react-native/index.html",
+      "tags": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    }
+  ]
+}

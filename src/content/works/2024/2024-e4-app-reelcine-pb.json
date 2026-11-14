@@ -1,0 +1,43 @@
+{
+  "id": "2024-e4-app-reelcine-pb",
+  "term": "24E4",
+  "block": {
+    "pt": "Projeto de Bloco: Front-End com Frameworks",
+    "en": "Block Project: Front-End with Frameworks"
+  },
+  "discipline": {
+    "pt": "Projeto de Bloco (2º Semestre)",
+    "en": "Block Project (2nd Semester)"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2024-12-17",
+  "dateSource": "git",
+  "repoName": "App-ReelCine",
+  "repoUrl": "https://github.com/Phoenix7290/App-ReelCine",
+  "title": {
+    "pt": "App-ReelCine — Projeto Integrador Mobile & Scrum (PB)",
+    "en": "App-ReelCine — Mobile Capstone & Scrum (PB)"
+  },
+  "objective": {
+    "pt": "Projeto de Bloco completo (TPs 1–5 + AT + app Expo Mobile): planejamento ágil com Scrum, histórias de usuário, prototipação responsiva e versão mobile com catálogo mockado seguro.",
+    "en": "Full Block Project (TPs 1–5 + AT + Expo Mobile app): Agile Scrum planning, user stories, responsive architecture, and mobile showcase using safe mocked catalog data."
+  },
+  "learned": {
+    "pt": "Uniu gestão ágil (artefatos Scrum, sprints e user stories documentados nos 5 marcos do PB) com entrega dupla Web e Mobile.",
+    "en": "Combined Agile Scrum planning (sprints, artifacts, and user stories across 5 PB milestones) with dual Web and Mobile deliverables."
+  },
+  "stack": [
+    "React Native",
+    "Expo",
+    "Scrum",
+    "TMDB Mock",
+    "AsyncStorage"
+  ],
+  "demoStatus": "planned-api-proxy",
+  "demoEntryUrl": "/demos/2024/app-reelcine/index.html",
+  "codeIndexUrl": "/code-index/2024/app-reelcine.json",
+  "year": 2024,
+  "supportsMobileToggle": true,
+  "exercises": []
+}

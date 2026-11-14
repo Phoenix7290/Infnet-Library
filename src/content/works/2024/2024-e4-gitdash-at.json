@@ -1,0 +1,42 @@
+{
+  "id": "2024-e4-gitdash-at",
+  "term": "24E4",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Mobile com React Native",
+    "en": "Mobile Development with React Native"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-12-10",
+  "dateSource": "git",
+  "repoName": "GitDash",
+  "repoUrl": "https://github.com/Phoenix7290/GitDash",
+  "title": {
+    "pt": "GitDash — Explorador de Repositórios e Issues do GitHub",
+    "en": "GitDash — GitHub Repository & Issues Explorer"
+  },
+  "objective": {
+    "pt": "Aplicativo Expo/React Native integrado à API pública do GitHub para consultar perfil de usuários, repositórios paginados e detalhes de issues.",
+    "en": "Expo/React Native app integrating with the public GitHub REST API to browse user profiles, paginated repositories, and issue details."
+  },
+  "learned": {
+    "pt": "APIs públicas sem token sofrem rate limit de 60 req/h por IP; em produção, um cache simples na borda evita bloqueios durante picos.",
+    "en": "Unauthenticated public APIs hit a 60 req/hr IP cap; in production, a lightweight edge cache prevents throttling spikes."
+  },
+  "stack": [
+    "React Native",
+    "Expo",
+    "Axios",
+    "GitHub REST API"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/gitdash/index.html",
+  "codeIndexUrl": "/code-index/2024/gitdash.json",
+  "year": 2024,
+  "supportsMobileToggle": true,
+  "exercises": []
+}

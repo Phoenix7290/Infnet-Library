@@ -1,0 +1,43 @@
+{
+  "id": "2024-e3-elysium-hotel-at",
+  "year": 2024,
+  "term": "24E3",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Fundamentos de React",
+    "en": "React Fundamentals"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-09-26",
+  "dateSource": "git",
+  "repoName": "Elysium-Hotel",
+  "repoUrl": "https://github.com/Phoenix7290/Elysium-Hotel",
+  "title": {
+    "pt": "Elysium Hotel — Catálogo CRUD em React e LocalStorage",
+    "en": "Elysium Hotel — React CRUD Catalog & LocalStorage"
+  },
+  "objective": {
+    "pt": "Aplicação completa de gestão de hotéis com criação via modal, edição, exclusão, favoritos, página de detalhes por rota e persistência em LocalStorage.",
+    "en": "Full hotel catalog app featuring modal creation, editing, deletion, favorites, route-based detail views, and LocalStorage persistence."
+  },
+  "learned": {
+    "pt": "100% client-side sem segredos externos. No build de demo, trocamos BrowserRouter por HashRouter para navegação perfeita dentro do iframe.",
+    "en": "100% client-side with zero external secrets. In the demo build, BrowserRouter is swapped for HashRouter so deep links work cleanly inside the iframe."
+  },
+  "stack": [
+    "React",
+    "React Router",
+    "Tailwind CSS",
+    "Vite",
+    "LocalStorage"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/elysium-hotel/index.html",
+  "codeIndexUrl": "/code-index/2024/elysium-hotel.json",
+  "supportsMobileToggle": true,
+  "exercises": []
+}

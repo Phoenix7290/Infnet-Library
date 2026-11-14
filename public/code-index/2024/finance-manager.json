@@ -1,0 +1,1 @@
+{"overview": {"App.js": "import React from 'react';\nimport AppNavigator from './navigation/Navigator';\n\nexport default function App() {\n  return <AppNavigator />;\n}"}}

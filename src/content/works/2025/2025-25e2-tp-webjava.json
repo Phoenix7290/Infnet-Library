@@ -1,0 +1,103 @@
+{
+  "id": "2025-25e2-tp-webjava",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Testes Automatizados e Web Services em Java",
+    "en": "Automated Testing & Java Web Services"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2025-06-04",
+  "dateSource": "git",
+  "repoName": "TP-WebJava",
+  "repoUrl": "https://github.com/Phoenix7290/TP-WebJava",
+  "title": {
+    "pt": "Testes com Dublês (Stub/Fake/Spy/Mock) e Cliente HTTP Java (TP1–TP3)",
+    "en": "Test Doubles (Stub/Fake/Spy/Mock) & Java HTTP Client (TP1–TP3)"
+  },
+  "objective": {
+    "pt": "Aplicar TDD, JUnit 5, dublês de teste manuais e Mockito no cálculo de reembolsos médicos, além de cliente HTTP Java com HttpURLConnection no TP3.",
+    "en": "Apply TDD, JUnit 5, manual test doubles and Mockito in a medical reimbursement calculator, plus a Java HttpURLConnection API client in TP3."
+  },
+  "learned": {
+    "pt": "Diferença prática entre Stub (PlanoSaudeStub), Fake (HistoricoConsultasFake), Spy (AuditoriaSpy) e Mocks. A execução no JDK 21 validou 31/40 testes, revelando incompatibilidade de bytecode do Mockito antigo no NovaCalculadoraReembolsoTest e dependência externa de rede no TP3.",
+    "en": "Practical distinction between Stub (PlanoSaudeStub), Fake (HistoricoConsultasFake), Spy (AuditoriaSpy), and Mocks. JDK 21 execution verified 31/40 tests, exposing legacy Mockito bytecode incompatibility in NovaCalculadoraReembolsoTest and external API dependency in TP3."
+  },
+  "stack": [
+    "Java 21",
+    "JUnit 5",
+    "Mockito",
+    "HttpURLConnection",
+    "Maven"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/tp-webjava.json",
+  "supportsMobileToggle": false,
+  "testSummary": {
+    "runner": "Maven Surefire + JUnit 5 (docker maven:3.9-eclipse-temurin-21)",
+    "total": 40,
+    "passed": 31,
+    "failed": 4,
+    "errors": 5,
+    "skipped": 0,
+    "note": {
+      "pt": "CalculadoraReembolsoTest (13/13), HistoricoConsultasTest (2/2), ScientificCalculatorTest (15/16), NovaCalculadoraReembolsoTest (1/6 — erro de instrumentação Mockito/JDK21), EntitiesApiClientTest (0/3 — API externa offline).",
+      "en": "CalculadoraReembolsoTest (13/13), HistoricoConsultasTest (2/2), ScientificCalculatorTest (15/16), NovaCalculadoraReembolsoTest (1/6 — Mockito/JDK21 instrumentation error), EntitiesApiClientTest (0/3 — external API offline)."
+    }
+  },
+  "consoleOutput": "$ mvn test -B\nScientificCalculatorTest: 16 run, 1 Failure\nCalculadoraReembolsoTest: 13 run, 0 Failures (PASS)\nHistoricoConsultasTest: 2 run, 0 Failures (PASS)\nNovaCalculadoraReembolsoTest: 6 run, 5 Errors (Mockito on JDK 21)\nEntitiesApiClientTest: 3 run, 3 Failures (external HTTP dependency)\nTotal: Tests run: 40, Failures: 4, Errors: 5, Skipped: 0",
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · ScientificCalculator & JUnit 5",
+        "en": "TP1 · ScientificCalculator & JUnit 5"
+      },
+      "objective": {
+        "pt": "Cobertura de testes unitários e asserções de exceção para calculadora científica.",
+        "en": "Unit test coverage and exception assertions for a scientific calculator."
+      },
+      "tags": [
+        "JUnit 5",
+        "TDD"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Reembolso (Stub/Fake/Spy/Mock)",
+        "en": "TP2 · Reimbursement Doubles"
+      },
+      "objective": {
+        "pt": "Isolamento de dependências de plano de saúde, auditoria e histórico via interfaces e dublês.",
+        "en": "Isolating insurance plan, audit, and history dependencies with test doubles."
+      },
+      "tags": [
+        "Stub",
+        "Fake",
+        "Spy",
+        "Mockito"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · EntitiesApiClient (REST Client)",
+        "en": "TP3 · EntitiesApiClient (REST Client)"
+      },
+      "objective": {
+        "pt": "Requisições GET/POST/DELETE em Java puro contra endpoint REST de entidades.",
+        "en": "Pure-Java GET/POST/DELETE requests against a REST entities endpoint."
+      },
+      "tags": [
+        "HTTP",
+        "REST Client"
+      ]
+    }
+  ]
+}

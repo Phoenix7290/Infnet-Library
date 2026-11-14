@@ -1,0 +1,315 @@
+{
+  "id": "2024-e3-mobile-first-at",
+  "year": 2024,
+  "term": "24E3",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Mobile-First UI com React",
+    "en": "Mobile-First UI with React"
+  },
+  "kind": "playground",
+  "assessmentType": "AT",
+  "date": "2024-09-27",
+  "dateSource": "git",
+  "repoName": "AT-Mobile_First",
+  "repoUrl": "https://github.com/Phoenix7290/AT-Mobile_First",
+  "title": {
+    "pt": "Mobile-First UI — Assessment (16 itens)",
+    "en": "Mobile-First UI — Assessment (16 items)"
+  },
+  "objective": {
+    "pt": "Avaliação de UI responsiva com 16 componentes interativos (menus laterais, cards adaptativos, quiz e formulários) usando Material UI e Styled Components.",
+    "en": "Responsive UI assessment featuring 16 interactive components (drawers, adaptive cards, quiz, forms) built with Material UI and Styled Components."
+  },
+  "learned": {
+    "pt": "Combinar Material UI com Styled Components resolveu rápido o prazo, mas hoje eu manteria apenas um sistema de estilização (Tailwind ou MUI theme) para evitar bundle inchado.",
+    "en": "Mixing Material UI and Styled Components worked for delivery speed, though today I would standardize on a single styling layer to keep bundle sizes lean."
+  },
+  "stack": [
+    "React",
+    "Material UI",
+    "Styled Components",
+    "Vite"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/mobile-first-at/src/AT/01/index.html",
+  "codeIndexUrl": "/code-index/2024/mobile-first-at-at.json",
+  "supportsMobileToggle": true,
+  "exercises": [
+    {
+      "id": "01",
+      "label": {
+        "pt": "01 · Questão 01",
+        "en": "01 · Task 01"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/01/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "02",
+      "label": {
+        "pt": "02 · Questão 02",
+        "en": "02 · Task 02"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/02/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "03",
+      "label": {
+        "pt": "03 · Questão 03",
+        "en": "03 · Task 03"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/03/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "04",
+      "label": {
+        "pt": "04 · Styles",
+        "en": "04 · Styles"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/04/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "05",
+      "label": {
+        "pt": "05 · Styles",
+        "en": "05 · Styles"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/05/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "06",
+      "label": {
+        "pt": "06 · PropTypes",
+        "en": "06 · PropTypes"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/06/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "07",
+      "label": {
+        "pt": "07 · CustomCard",
+        "en": "07 · CustomCard"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/07/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "08",
+      "label": {
+        "pt": "08 · CustomCard",
+        "en": "08 · CustomCard"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/08/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "09",
+      "label": {
+        "pt": "09 · Menu",
+        "en": "09 · Menu"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/09/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "pt": "10 · Menu",
+        "en": "10 · Menu"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/10/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "11",
+      "label": {
+        "pt": "11 · Styles",
+        "en": "11 · Styles"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/11/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "12",
+      "label": {
+        "pt": "12 · Questão 12",
+        "en": "12 · Task 12"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/12/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "13",
+      "label": {
+        "pt": "13 · Question",
+        "en": "13 · Question"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/13/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "14",
+      "label": {
+        "pt": "14 · Header",
+        "en": "14 · Header"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/14/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "15",
+      "label": {
+        "pt": "15 · Header",
+        "en": "15 · Header"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/15/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    },
+    {
+      "id": "16",
+      "label": {
+        "pt": "16 · Questão 16",
+        "en": "16 · Task 16"
+      },
+      "objective": {
+        "pt": "Componente responsivo de avaliação utilizando MUI, Styled Components e design mobile-first.",
+        "en": "Assessment responsive component built with Material UI, Styled Components, and mobile-first breakpoints."
+      },
+      "demoUrl": "/demos/2024/mobile-first-at/src/AT/16/index.html",
+      "tags": [
+        "Mobile-First",
+        "MUI",
+        "Styled Components"
+      ]
+    }
+  ]
+}

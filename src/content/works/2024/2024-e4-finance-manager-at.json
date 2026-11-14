@@ -1,0 +1,42 @@
+{
+  "id": "2024-e4-finance-manager-at",
+  "term": "24E4",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Mobile com React Native",
+    "en": "Mobile Development with React Native"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-12-10",
+  "dateSource": "git",
+  "repoName": "Finance-Manager",
+  "repoUrl": "https://github.com/Phoenix7290/Finance-Manager",
+  "title": {
+    "pt": "Finance Manager — Controle Financeiro Mobile",
+    "en": "Finance Manager — Mobile Expense Tracker"
+  },
+  "objective": {
+    "pt": "Aplicativo móvel em Expo para registro de despesas e receitas, filtros por categoria/data, seletor de datas e feedback visual com Lottie.",
+    "en": "Expo mobile app for tracking expenses and income with category/date filters, date pickers, and Lottie animations."
+  },
+  "learned": {
+    "pt": "Validou uso de bibliotecas nativas multiplataforma no Expo Web sem depender de backend externo.",
+    "en": "Validated cross-platform UI packages on Expo Web with zero external backend dependencies."
+  },
+  "stack": [
+    "React Native",
+    "Expo",
+    "React Navigation",
+    "Lottie"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/finance-manager/index.html",
+  "codeIndexUrl": "/code-index/2024/finance-manager.json",
+  "year": 2024,
+  "supportsMobileToggle": true,
+  "exercises": []
+}

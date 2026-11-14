@@ -1,0 +1,89 @@
+{
+  "id": "2025-25e3-tp-python",
+  "year": 2025,
+  "term": "25E3",
+  "block": {
+    "pt": "Bloco Dados: Python, SQL e Modelagem",
+    "en": "Data Track: Python, SQL & Modeling"
+  },
+  "discipline": {
+    "pt": "Programação com Python",
+    "en": "Python Programming"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2025-09-20",
+  "dateSource": "git",
+  "repoName": "TP-Python",
+  "repoUrl": "https://github.com/Phoenix7290/TP-Python",
+  "title": {
+    "pt": "Fundamentos de Python — Estruturas, Strings e Funções (TP1 a TP3)",
+    "en": "Python Foundations — Control Flow, Slicing & Functions (TP1 to TP3)"
+  },
+  "objective": {
+    "pt": "Desenvolver scripts Python modulares cobrindo condicionais e fatiamento de códigos industriais até funções com parâmetros padrão e criptografia simples de pedidos.",
+    "en": "Develop modular Python scripts covering conditionals, industrial code string slicing, default-parameter functions, and basic order ciphering."
+  },
+  "learned": {
+    "pt": "Automatização da árvore de diretórios via create_structure.py e execução em lote por runner (run_all.py); todos os 27 arquivos Python compilam sem erros.",
+    "en": "Directory scaffolding via create_structure.py and batch execution with run_all.py; all 27 Python modules compile cleanly."
+  },
+  "stack": [
+    "Python 3",
+    "CLI",
+    "Algorithms",
+    "String Slicing"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/tp-python.json",
+  "supportsMobileToggle": false,
+  "consoleOutput": "$ python3 tp3/ex02/main.py && python3 tp3/ex03/main.py && python3 tp3/ex12/main.py\n2023\nRN456\n01\n['código', 'limpo', 'melhora', 'manutenção']\ncódigo-limpo-melhora-manutenção\n['A1B2C3', '9X', '99Z']",
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Lógica & CLI (Ex01–Ex12)",
+        "en": "TP1 · Logic & CLI (Ex01–Ex12)"
+      },
+      "objective": {
+        "pt": "12 exercícios introdutórios de variáveis, operações numéricas e condicionais.",
+        "en": "12 introductory exercises on variables, arithmetic, and conditionals."
+      },
+      "tags": [
+        "Python",
+        "CLI"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Regras Financeiras & Laços",
+        "en": "TP2 · Financial Rules & Loops"
+      },
+      "objective": {
+        "pt": "Classificação de transações, limiares de risco e controle de fluxo com listas e loops.",
+        "en": "Transaction classification, risk thresholds, and loop control flow."
+      },
+      "tags": [
+        "Python",
+        "Control Flow"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · Slicing, Funções & Cifras (Ex01–Ex12)",
+        "en": "TP3 · Slicing, Functions & Ciphers (Ex01–Ex12)"
+      },
+      "objective": {
+        "pt": "Manipulação de identificadores (MON2023-RN456-P01), argumentos nomeados, cifra de pedido e extração por while.",
+        "en": "ID string slicing, named parameters, cipher functions, and pattern extraction."
+      },
+      "tags": [
+        "Python",
+        "Strings",
+        "Functions"
+      ]
+    }
+  ]
+}

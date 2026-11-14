@@ -1,0 +1,1 @@
+import{j as e,c as t,R as o}from"./client-C9r4PM53.js";const s="/demos/2024/mobile-first/assets/image-_6H-0hKi.jpg";function r(){return e.jsx("img",{src:s,alt:"A Terra com fogo vermelho e azul",className:"image"})}t.createRoot(document.getElementById("root")).render(e.jsx(o.StrictMode,{children:e.jsx(r,{})}));

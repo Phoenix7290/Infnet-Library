@@ -1,0 +1,213 @@
+{
+  "id": "2025-25e1-at-java",
+  "year": 2025,
+  "term": "25E1",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Fundamentos de Desenvolvimento com Java",
+    "en": "Java Development Foundations"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-04-01",
+  "dateSource": "git",
+  "repoName": "AT-Java",
+  "repoUrl": "https://github.com/Phoenix7290/AT-Java",
+  "title": {
+    "pt": "Assessment Java 21 — OO, Herança, Arrays e Persistência",
+    "en": "Java 21 Assessment — OOP, Inheritance, Arrays & File Persistence"
+  },
+  "objective": {
+    "pt": "Implementar 12 programas modulares em Java 21 aplicando encapsulamento, hierarquia de funcionários (Funcionario/Gerente/Estagiario), arrays e registro de compras em arquivo.",
+    "en": "Implement 12 modular Java 21 programs applying encapsulation, employee hierarchy (Funcionario/Gerente/Estagiario), arrays, and file-backed purchase logs."
+  },
+  "learned": {
+    "pt": "Estruturação limpa em pacotes por exercício com classes de domínio isoladas (Veiculo, Aluno, ContaBancaria, Funcionario) compilando sem warnings sob JDK 21.",
+    "en": "Clean per-exercise package layout isolating domain entities (Veiculo, Aluno, ContaBancaria, Funcionario) compiling cleanly on JDK 21."
+  },
+  "stack": [
+    "Java 21",
+    "Maven",
+    "OOP",
+    "File I/O"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/at-java.json",
+  "supportsMobileToggle": false,
+  "consoleOutput": "$ docker run --rm maven:3.9-eclipse-temurin-21 mvn compile -q\nEXIT_CODE=0 (COMPILE_OK across AT Exercise01..Exercise12)",
+  "exercises": [
+    {
+      "id": "ex01",
+      "label": {
+        "pt": "Ex01 · Perfil & Ambiente",
+        "en": "Ex01 · Setup & Profile"
+      },
+      "objective": {
+        "pt": "Validação da toolchain Java 21 e saída de perfil.",
+        "en": "Java 21 toolchain verification and console output."
+      },
+      "tags": [
+        "Java"
+      ]
+    },
+    {
+      "id": "ex02",
+      "label": {
+        "pt": "Ex02 · Validador de Senha",
+        "en": "Ex02 · Password Validator"
+      },
+      "objective": {
+        "pt": "Checagem de critérios de complexidade via laço interativo.",
+        "en": "Complexity rule validation inside interactive retry loop."
+      },
+      "tags": [
+        "Validation"
+      ]
+    },
+    {
+      "id": "ex03",
+      "label": {
+        "pt": "Ex03 · Calculadora de Imposto",
+        "en": "Ex03 · Tax Calculator"
+      },
+      "objective": {
+        "pt": "Faixas progressivas aplicadas a rendimento informado.",
+        "en": "Progressive tax brackets computed from salary input."
+      },
+      "tags": [
+        "Logic"
+      ]
+    },
+    {
+      "id": "ex04",
+      "label": {
+        "pt": "Ex04 · Simulador de Empréstimo",
+        "en": "Ex04 · Loan Simulator"
+      },
+      "objective": {
+        "pt": "Cálculo de parcelas e juros sobre valor financiado.",
+        "en": "Installment and interest calculations."
+      },
+      "tags": [
+        "Math"
+      ]
+    },
+    {
+      "id": "ex05",
+      "label": {
+        "pt": "Ex05 · Simulação CGI/HTTP",
+        "en": "Ex05 · CGI/HTTP Output"
+      },
+      "objective": {
+        "pt": "Emissão formatada de cabeçalhos e corpo HTML simulado.",
+        "en": "Formatted response headers and HTML body emission."
+      },
+      "tags": [
+        "HTTP"
+      ]
+    },
+    {
+      "id": "ex06",
+      "label": {
+        "pt": "Ex06 · Classe Veiculo",
+        "en": "Ex06 · Vehicle Class"
+      },
+      "objective": {
+        "pt": "Modelagem de veículo com atualização de quilometragem.",
+        "en": "Vehicle domain class with mileage update methods."
+      },
+      "tags": [
+        "OOP"
+      ]
+    },
+    {
+      "id": "ex07",
+      "label": {
+        "pt": "Ex07 · Classe Aluno",
+        "en": "Ex07 · Student Class"
+      },
+      "objective": {
+        "pt": "Armazenamento de notas e verificação de aprovação.",
+        "en": "Grade aggregation and approval verification."
+      },
+      "tags": [
+        "OOP"
+      ]
+    },
+    {
+      "id": "ex08",
+      "label": {
+        "pt": "Ex08 · Hierarquia Funcionario",
+        "en": "Ex08 · Employee Hierarchy"
+      },
+      "objective": {
+        "pt": "Base Funcionario especializada em Gerente e Estagiario.",
+        "en": "Base Funcionario specialized into Gerente and Estagiario."
+      },
+      "tags": [
+        "Inheritance"
+      ]
+    },
+    {
+      "id": "ex09",
+      "label": {
+        "pt": "Ex09 · ContaBancaria",
+        "en": "Ex09 · Bank Account"
+      },
+      "objective": {
+        "pt": "Operações seguras de depósito, saque e extrato.",
+        "en": "Safe deposit, withdrawal, and balance statement operations."
+      },
+      "tags": [
+        "Encapsulation"
+      ]
+    },
+    {
+      "id": "ex10",
+      "label": {
+        "pt": "Ex10 · Registro de Compras",
+        "en": "Ex10 · Purchase Logger"
+      },
+      "objective": {
+        "pt": "Leitura de compras e persistência/leitura em arquivo texto.",
+        "en": "Storing and reading structured purchases in text files."
+      },
+      "tags": [
+        "File I/O"
+      ]
+    },
+    {
+      "id": "ex11",
+      "label": {
+        "pt": "Ex11 · Simulador de Loteria",
+        "en": "Ex11 · Lottery Checker"
+      },
+      "objective": {
+        "pt": "Geração de 6 dezenas e comparação contra aposta do usuário.",
+        "en": "Drawing 6 random numbers and matching user guesses."
+      },
+      "tags": [
+        "Arrays",
+        "RNG"
+      ]
+    },
+    {
+      "id": "ex12",
+      "label": {
+        "pt": "Ex12 · Chat de Console",
+        "en": "Ex12 · Console Chat"
+      },
+      "objective": {
+        "pt": "Alternância de mensagens em array entre dois usuários.",
+        "en": "Turn-based array message exchange between two users."
+      },
+      "tags": [
+        "Arrays",
+        "CLI"
+      ]
+    }
+  ]
+}

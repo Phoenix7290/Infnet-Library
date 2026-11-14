@@ -1,0 +1,70 @@
+{
+  "id": "2025-25e3-at-sql-modelagem",
+  "year": 2025,
+  "term": "25E3",
+  "block": {
+    "pt": "Bloco Dados: Python, SQL e Modelagem",
+    "en": "Data Track: Python, SQL & Modeling"
+  },
+  "discipline": {
+    "pt": "Modelagem Relacional e SQL",
+    "en": "Relational Modeling & SQL"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-09-30",
+  "dateSource": "pdf",
+  "repoName": "Infnet-Library",
+  "repoUrl": "https://github.com/Phoenix7290/Infnet-Library",
+  "title": {
+    "pt": "Modelagem MER/DER — Clínica Médica, Locadora & Estacionamento (DR3)",
+    "en": "Relational MER/DER Modeling — Clinic, Car Rental & Parking (DR3)"
+  },
+  "objective": {
+    "pt": "Projetar diagramas MER/DER normalizados (chaves primárias, estrangeiras e tabelas associativas N:N como locacao_seguro) e executar consultas SQL analíticas em ambiente de dados.",
+    "en": "Design normalized MER/DER schemas (primary/foreign keys and N:N associative tables such as locacao_seguro) and execute analytical SQL queries."
+  },
+  "learned": {
+    "pt": "Resolução de relacionamentos N:N via tabela associativa com chave composta e separação entre reserva prévia e locação efetivada, validada agora com motor SQLite WASM em navegador.",
+    "en": "Resolving N:N relationships via composite-key junction tables and separating bookings from active rentals, now live-queryable via SQLite WASM."
+  },
+  "stack": [
+    "SQL",
+    "MER / DER",
+    "Draw.io",
+    "DBML",
+    "SQLite WASM",
+    "Jupyter / Deepnote"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/sql-modeling.json",
+  "supportsMobileToggle": false,
+  "sqlSandbox": {
+    "schemaName": "locadora_clinica_dr3.sqlite (DR3 TP1 + AT)",
+    "setupSql": "\nCREATE TABLE cliente (\n  id_cliente INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  cpf TEXT UNIQUE NOT NULL\n);\nCREATE TABLE carro (\n  id_carro INTEGER PRIMARY KEY,\n  placa TEXT UNIQUE NOT NULL,\n  modelo TEXT NOT NULL,\n  marca TEXT NOT NULL,\n  categoria TEXT NOT NULL,\n  preco_diaria REAL NOT NULL,\n  disponivel INTEGER NOT NULL DEFAULT 1\n);\nCREATE TABLE seguro (\n  id_seguro INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  preco_adicional REAL NOT NULL\n);\nCREATE TABLE locacao (\n  id_locacao INTEGER PRIMARY KEY,\n  data_inicio TEXT NOT NULL,\n  data_fim_prevista TEXT NOT NULL,\n  valor_total REAL NOT NULL,\n  status TEXT NOT NULL,\n  id_cliente INTEGER REFERENCES cliente(id_cliente),\n  id_carro INTEGER REFERENCES carro(id_carro)\n);\nCREATE TABLE locacao_seguro (\n  id_locacao INTEGER REFERENCES locacao(id_locacao),\n  id_seguro INTEGER REFERENCES seguro(id_seguro),\n  PRIMARY KEY (id_locacao, id_seguro)\n);\nCREATE TABLE pagamento (\n  id_pagamento INTEGER PRIMARY KEY,\n  valor_pago REAL NOT NULL,\n  data_pagamento TEXT NOT NULL,\n  metodo TEXT NOT NULL,\n  id_locacao INTEGER REFERENCES locacao(id_locacao)\n);\n\nINSERT INTO cliente VALUES\n  (1, 'Lucas Almeida', '11122233344'),\n  (2, 'Mariana Costa', '55566677788');\n\nINSERT INTO carro VALUES\n  (1, 'ABC1D23', 'Onix Plus', 'Chevrolet', 'Sedan', 149.90, 0),\n  (2, 'EFG4H56', 'Compass', 'Jeep', 'SUV', 289.90, 1),\n  (3, 'IJK7L89', 'HB20', 'Hyundai', 'Hatch', 129.90, 0);\n\nINSERT INTO seguro VALUES\n  (1, 'Cobertura Total', 45.00),\n  (2, 'Assistência Vidros & Pneus', 22.50);\n\nINSERT INTO locacao VALUES\n  (10, '2025-09-10', '2025-09-15', 794.50, 'Ativa', 1, 1),\n  (11, '2025-09-12', '2025-09-14', 282.30, 'Finalizada', 2, 3);\n\nINSERT INTO locacao_seguro VALUES (10, 1), (10, 2), (11, 2);\n\nINSERT INTO pagamento VALUES\n  (1, 794.50, '2025-09-10', 'CARTAO', 10),\n  (2, 282.30, '2025-09-14', 'PIX', 11);\n",
+    "presets": [
+      {
+        "label": {
+          "pt": "JOIN N:N · Locações + Carros + Seguros",
+          "en": "N:N JOIN · Rentals + Cars + Insurance"
+        },
+        "query": "SELECT l.id_locacao, cl.nome AS cliente, ca.modelo, l.status, GROUP_CONCAT(s.nome, ', ') AS seguros, l.valor_total\nFROM locacao l\nJOIN cliente cl ON cl.id_cliente = l.id_cliente\nJOIN carro ca ON ca.id_carro = l.id_carro\nLEFT JOIN locacao_seguro ls ON ls.id_locacao = l.id_locacao\nLEFT JOIN seguro s ON s.id_seguro = ls.id_seguro\nGROUP BY l.id_locacao;"
+      },
+      {
+        "label": {
+          "pt": "Frota Disponível",
+          "en": "Available Fleet"
+        },
+        "query": "SELECT placa, marca, modelo, categoria, preco_diaria\nFROM carro\nWHERE disponivel = 1;"
+      },
+      {
+        "label": {
+          "pt": "Pagamentos por Método",
+          "en": "Payments by Method"
+        },
+        "query": "SELECT metodo, COUNT(*) AS qtd, SUM(valor_pago) AS receita\nFROM pagamento\nGROUP BY metodo;"
+      }
+    ]
+  },
+  "exercises": []
+}

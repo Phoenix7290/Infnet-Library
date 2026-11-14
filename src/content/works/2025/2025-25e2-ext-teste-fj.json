@@ -1,0 +1,43 @@
+{
+  "id": "2025-25e2-ext-teste-fj",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Extensão Universitária",
+    "en": "University Extension"
+  },
+  "discipline": {
+    "pt": "Projeto de Extensão — FJ Academia",
+    "en": "Extension Project — FJ Gym"
+  },
+  "kind": "case-study",
+  "assessmentType": "EXT",
+  "date": "2025-05-24",
+  "dateSource": "git",
+  "repoName": "Teste-FJ",
+  "repoUrl": "https://github.com/Phoenix7290/Teste-FJ",
+  "title": {
+    "pt": "FJ Academia — Portal Institucional e Perfis de Personais",
+    "en": "FJ Gym — Institutional Portal & Trainer Profiles"
+  },
+  "objective": {
+    "pt": "Desenvolver aplicação React + TypeScript + Tailwind para divulgação da academia e consulta detalhada de instrutores via rotas dinâmicas.",
+    "en": "Build a React + TypeScript + Tailwind application showcasing the gym and trainer profiles with dynamic detail routes."
+  },
+  "learned": {
+    "pt": "Prototipagem prévia no Figma em sprints Scrum e publicação estática em subpath isolado convertendo createBrowserRouter para createHashRouter no viewer.",
+    "en": "Scrum sprint delivery backed by Figma wireframes, and adapting createBrowserRouter to createHashRouter for isolated subpath hosting."
+  },
+  "stack": [
+    "React 18",
+    "TypeScript",
+    "Tailwind CSS",
+    "React Router",
+    "Vite"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2025/teste-fj/index.html",
+  "codeIndexUrl": "/code-index/2025/teste-fj.json",
+  "supportsMobileToggle": true,
+  "exercises": []
+}

@@ -1,0 +1,96 @@
+{
+  "id": "2025-25e2-pb-camisa-plus",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Projeto de Bloco: Desenvolvimento Back-End",
+    "en": "Capstone Block: Back-End Engineering"
+  },
+  "discipline": {
+    "pt": "Projeto de Bloco — Sistema PDV Camisa+",
+    "en": "Capstone Project — Camisa+ POS System"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2025-05-12",
+  "dateSource": "git",
+  "repoName": "Projeto-Backend",
+  "repoUrl": "https://github.com/Phoenix7290/Projeto-Backend",
+  "title": {
+    "pt": "Camisa+ PDV — Arquitetura em Camadas, Regras de Estoque e Testes JUnit 5",
+    "en": "Camisa+ POS — Layered Architecture, Inventory Rules & JUnit 5 Tests"
+  },
+  "objective": {
+    "pt": "Projetar e implementar o núcleo back-end de um sistema de Ponto de Venda (PDV) para gestão de camisetas, marcas, categorias, transações e alertas de estoque mínimo (< 10 unidades).",
+    "en": "Design and implement the back-end core of a Point-of-Sale (POS) system managing apparel products, brands, categories, transactions, and low-stock alerts (< 10 units)."
+  },
+  "learned": {
+    "pt": "Separação entre domain/, service/, repository/ e modelos JSON com Jackson; uso de Mocks em BrandServiceTest, CategoryServiceTest, ProductServiceTest e TransactionServiceTest (37/37 testes de serviço aprovados). Pontos de melhoria mapeados: corrigir caminhos relativos em InFile*RepositoryTest para rodar em CI independente de diretório de trabalho.",
+    "en": "Layer isolation across domain/, service/, repository/, and Jackson JSON models; isolating business rules in BrandServiceTest, CategoryServiceTest, ProductServiceTest, and TransactionServiceTest (37/37 service tests passing). Mapped improvement: make InFile*RepositoryTest paths CWD-independent for CI."
+  },
+  "stack": [
+    "Java 21",
+    "Maven",
+    "JUnit 5",
+    "Mockito",
+    "Jackson JSON"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/projeto-backend.json",
+  "supportsMobileToggle": false,
+  "testSummary": {
+    "runner": "Maven Surefire + JUnit 5 + Mockito (docker maven:3.9-eclipse-temurin-21)",
+    "total": 65,
+    "passed": 53,
+    "failed": 0,
+    "errors": 12,
+    "skipped": 0,
+    "note": {
+      "pt": "37/37 testes unitários da camada de serviço aprovados (Brand 8/8, Category 8/8, Product 13/13, Transaction 8/8). Os 12 erros ocorreram exclusivamente nos testes de repositório em arquivo (InFile*RepositoryTest).",
+      "en": "37/37 unit tests in the service layer passed (Brand 8/8, Category 8/8, Product 13/13, Transaction 8/8). All 12 errors occurred in file-backed repository tests (InFile*RepositoryTest)."
+    }
+  },
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/pdv/products",
+      "statusCode": 201,
+      "description": {
+        "pt": "Simulação do caso de uso ProductService.create com Brand/Category validados.",
+        "en": "Simulation of ProductService.create use case with validated Brand/Category."
+      },
+      "samplePayload": "{\n  \"name\": \"Camisa Seleção Retro\",\n  \"price\": 189.90,\n  \"stock\": 14,\n  \"brandId\": \"br-01\",\n  \"categoryId\": \"cat-retro\"\n}",
+      "sampleResponse": "{\n  \"id\": \"prod-7b2f\",\n  \"name\": \"Camisa Seleção Retro\",\n  \"price\": 189.9,\n  \"stock\": 14,\n  \"lowStockAlert\": false\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/pdv/transactions",
+      "statusCode": 201,
+      "description": {
+        "pt": "Registro de venda em TransactionService com baixa automática de estoque e disparo de alerta abaixo de 10 unidades.",
+        "en": "TransactionService sale flow deducting inventory and flagging low-stock alert below 10 units."
+      },
+      "samplePayload": "{\n  \"paymentMethod\": \"PIX\",\n  \"items\": [{ \"productId\": \"prod-7b2f\", \"quantity\": 6 }]\n}",
+      "sampleResponse": "{\n  \"transactionId\": \"tx-91c0\",\n  \"status\": \"COMPLETED\",\n  \"total\": 1139.4,\n  \"updatedStock\": 8,\n  \"alert\": \"LOW_STOCK_THRESHOLD_BELOW_10\"\n}"
+    }
+  ],
+  "consoleOutput": "$ mvn test -B\nBrandServiceTest: Tests run: 8, Failures: 0, Errors: 0\nCategoryServiceTest: Tests run: 8, Failures: 0, Errors: 0\nProductServiceTest: Tests run: 13, Failures: 0, Errors: 0\nTransactionServiceTest: Tests run: 8, Failures: 0, Errors: 0\nInFile*RepositoryTest: 28 tests, 16 passed, 12 Errors\nTotal: Tests run: 65, Failures: 0, Errors: 12, Skipped: 0",
+  "exercises": [
+    {
+      "id": "overview",
+      "label": {
+        "pt": "TP1–TP5 + AT · Núcleo PDV",
+        "en": "TP1–TP5 + AT · POS Core"
+      },
+      "objective": {
+        "pt": "Evolução incremental registrada nos relatórios TP1–TP5 e AT: definição de papéis Admin/Vendedor, entidades de domínio, serviços testados com Mockito, persistência JSON e baixa automática de estoque no PDV.",
+        "en": "Incremental progression documented across TP1–TP5 and AT reports: Admin/Seller roles, domain entities, Mockito-tested services, JSON file persistence, and automated POS stock deduction."
+      },
+      "tags": [
+        "Architecture",
+        "DDD",
+        "JUnit 5"
+      ]
+    }
+  ]
+}

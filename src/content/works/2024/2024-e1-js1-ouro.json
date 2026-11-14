@@ -1,0 +1,121 @@
+{
+  "id": "2024-e1-js1-ouro",
+  "year": 2024,
+  "term": "24E1",
+  "block": {
+    "pt": "Fundamentos da Computação e Web",
+    "en": "Computing & Web Foundations"
+  },
+  "discipline": {
+    "pt": "Programação Web com JavaScript 1",
+    "en": "Web Programming with JavaScript 1"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2024-03-29",
+  "dateSource": "pdf",
+  "repoName": "Infnet-JavaScript_1",
+  "repoUrl": "https://github.com/Phoenix7290/Infnet-JavaScript_1",
+  "title": {
+    "pt": "JavaScript 1 — Trilha Ouro (5 itens)",
+    "en": "JavaScript 1 — Gold Track (5 items)"
+  },
+  "objective": {
+    "pt": "Desafios de lógica combinando condicionais, laços e manipulação de dados em JS.",
+    "en": "Logic challenges combining conditionals, loops, and JS data handling."
+  },
+  "learned": {
+    "pt": "Consolidou raciocínio lógico em JS sem frameworks. Hoje eu evitaria prompt/alert usando formulários HTML acessíveis e testes unitários em Vitest.",
+    "en": "Built core algorithmic thinking in vanilla JS. Today I would replace prompt/alert dialogs with accessible forms and Vitest unit tests."
+  },
+  "stack": [
+    "JavaScript ES6+",
+    "HTML5"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/js1/Ouro/01/index.html",
+  "codeIndexUrl": "/code-index/2024/js1-ouro.json",
+  "supportsMobileToggle": true,
+  "exercises": [
+    {
+      "id": "01",
+      "label": {
+        "pt": "01 · Exercício 01",
+        "en": "01 · Exercise 01"
+      },
+      "objective": {
+        "pt": "Lógica JavaScript executada diretamente no navegador via script isolado.",
+        "en": "JavaScript logic executed directly in the browser via an isolated script."
+      },
+      "demoUrl": "/demos/2024/js1/Ouro/01/index.html",
+      "tags": [
+        "JavaScript",
+        "Logic"
+      ]
+    },
+    {
+      "id": "02",
+      "label": {
+        "pt": "02 · Exercício 02",
+        "en": "02 · Exercise 02"
+      },
+      "objective": {
+        "pt": "Lógica JavaScript executada diretamente no navegador via script isolado.",
+        "en": "JavaScript logic executed directly in the browser via an isolated script."
+      },
+      "demoUrl": "/demos/2024/js1/Ouro/02/index.html",
+      "tags": [
+        "JavaScript",
+        "Logic"
+      ]
+    },
+    {
+      "id": "03",
+      "label": {
+        "pt": "03 · Exercício 03",
+        "en": "03 · Exercise 03"
+      },
+      "objective": {
+        "pt": "Lógica JavaScript executada diretamente no navegador via script isolado.",
+        "en": "JavaScript logic executed directly in the browser via an isolated script."
+      },
+      "demoUrl": "/demos/2024/js1/Ouro/03/index.html",
+      "tags": [
+        "JavaScript",
+        "Logic"
+      ]
+    },
+    {
+      "id": "04",
+      "label": {
+        "pt": "04 · Exercício 04",
+        "en": "04 · Exercise 04"
+      },
+      "objective": {
+        "pt": "Lógica JavaScript executada diretamente no navegador via script isolado.",
+        "en": "JavaScript logic executed directly in the browser via an isolated script."
+      },
+      "demoUrl": "/demos/2024/js1/Ouro/04/index.html",
+      "tags": [
+        "JavaScript",
+        "Logic"
+      ]
+    },
+    {
+      "id": "05",
+      "label": {
+        "pt": "05 · Exercício 05",
+        "en": "05 · Exercise 05"
+      },
+      "objective": {
+        "pt": "Lógica JavaScript executada diretamente no navegador via script isolado.",
+        "en": "JavaScript logic executed directly in the browser via an isolated script."
+      },
+      "demoUrl": "/demos/2024/js1/Ouro/05/index.html",
+      "tags": [
+        "JavaScript",
+        "Logic"
+      ]
+    }
+  ]
+}

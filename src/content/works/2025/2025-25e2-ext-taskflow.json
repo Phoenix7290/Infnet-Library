@@ -1,0 +1,74 @@
+{
+  "id": "2025-25e2-ext-taskflow",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Projetos Interdisciplinares",
+    "en": "Interdisciplinary Projects"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Web Full-Stack (Python/Django)",
+    "en": "Full-Stack Web Development (Python/Django)"
+  },
+  "kind": "case-study",
+  "assessmentType": "EXT",
+  "date": "2025-06-01",
+  "dateSource": "git",
+  "repoName": "TaskFlow",
+  "repoUrl": "https://github.com/Phoenix7290/TaskFlow",
+  "title": {
+    "pt": "TaskFlow — Gerenciador de Projetos e Tarefas em Django + PostgreSQL",
+    "en": "TaskFlow — Project & Task Manager with Django + PostgreSQL"
+  },
+  "objective": {
+    "pt": "Colaboração em equipe para gerenciar projetos, tarefas, filtros, contas de usuário e templates responsivos usando Django, PostgreSQL e Bootstrap.",
+    "en": "Team project managing projects, tasks, filters, user accounts, and responsive views using Django, PostgreSQL, and Bootstrap."
+  },
+  "learned": {
+    "pt": "Integração de Class-Based Views (TaskListView, ProjectCreateView) com templates front-end em equipe; auditoria de segurança identificou settings.py com credenciais de desenvolvimento — mantido fora do índice público.",
+    "en": "Collaborating on Class-Based Views (TaskListView, ProjectCreateView) and front-end templates; archive sanitization excluded dev credentials in settings.py from public code indexes."
+  },
+  "stack": [
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "Bootstrap"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/taskflow.json",
+  "supportsMobileToggle": false,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/tasks/",
+      "statusCode": 200,
+      "description": {
+        "pt": "TaskListView — listagem paginada/filtrada de tarefas do usuário.",
+        "en": "TaskListView — user task listing and filter view."
+      },
+      "sampleResponse": "{\n  \"view\": \"TaskListView\",\n  \"template\": \"task/task_list.html\",\n  \"authRequired\": true\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/create/",
+      "statusCode": 302,
+      "description": {
+        "pt": "TaskCreateView — criação de tarefa associada a um Project.",
+        "en": "TaskCreateView — creates a Task linked to a Project."
+      },
+      "samplePayload": "{\n  \"title\": \"Revisar migrations\",\n  \"project_id\": 2,\n  \"status\": \"pending\"\n}",
+      "sampleResponse": "{\n  \"redirect\": \"/tasks/\",\n  \"created\": true\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/<id>/",
+      "statusCode": 200,
+      "description": {
+        "pt": "ProjectDetailView — detalhes do projeto e tarefas vinculadas.",
+        "en": "ProjectDetailView — project details and linked tasks."
+      },
+      "sampleResponse": "{\n  \"view\": \"ProjectDetailView\",\n  \"project\": { \"id\": 2, \"tasksCount\": 5 }\n}"
+    }
+  ],
+  "exercises": []
+}

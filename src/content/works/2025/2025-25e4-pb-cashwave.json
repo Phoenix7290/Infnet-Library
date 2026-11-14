@@ -1,0 +1,61 @@
+{
+  "id": "2025-25e4-pb-cashwave",
+  "year": 2025,
+  "term": "25E4",
+  "block": {
+    "pt": "Projeto de Bloco: Fundamentos de Dados",
+    "en": "Capstone Block: Data Foundations"
+  },
+  "discipline": {
+    "pt": "PB Fundamentos de Dados — Módulo PDV/DB",
+    "en": "Data Foundations PB — POS/DB Stage"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2025-10-06",
+  "dateSource": "git",
+  "repoName": "CashWave",
+  "repoUrl": "https://github.com/Phoenix7290/CashWave",
+  "title": {
+    "pt": "CashWave — Caixa de Supermercado com MySQL (Produtos, Vendas e Itens)",
+    "en": "CashWave — Supermarket POS with MySQL (Products, Sales & Line Items)"
+  },
+  "objective": {
+    "pt": "Implementar fluxo de caixa em Python conectado a banco relacional (produtos, vendas, itens_venda) com atualização automática de estoque e registro de itens vendidos.",
+    "en": "Implement a Python checkout workflow backed by relational tables (produtos, vendas, itens_venda) updating stock and line-item totals."
+  },
+  "learned": {
+    "pt": "Modelagem transacional de vendas e transição de persistência em memória para driver SQL dedicado; inclui também protótipo inicial de script SQL (pybooks_db) que evoluiu para o PyBooks.",
+    "en": "Transactional checkout modeling moving from memory to a dedicated SQL layer; also preserved the early pybooks_db SQL draft that evolved into PyBooks."
+  },
+  "stack": [
+    "Python 3",
+    "MySQL Connector",
+    "SQLite WASM",
+    "CLI"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/cashwave.json",
+  "supportsMobileToggle": false,
+  "sqlSandbox": {
+    "schemaName": "supermercado_cashwave.sqlite (CashWave data/db.py)",
+    "setupSql": "\nCREATE TABLE produtos (\n  id INTEGER PRIMARY KEY,\n  nome TEXT NOT NULL,\n  quantidade INTEGER NOT NULL,\n  preco REAL NOT NULL\n);\nCREATE TABLE vendas (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  cliente_num INTEGER NOT NULL,\n  total REAL NOT NULL\n);\nCREATE TABLE itens_venda (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  venda_id INTEGER REFERENCES vendas(id),\n  produto_id INTEGER REFERENCES produtos(id),\n  quantidade INTEGER NOT NULL,\n  preco_unitario REAL NOT NULL,\n  preco_total REAL NOT NULL\n);\n\nINSERT INTO produtos VALUES\n  (1, 'Arroz 5kg', 42, 27.90),\n  (2, 'Feijão Preto 1kg', 65, 8.50),\n  (3, 'Café Torrado 500g', 28, 18.90),\n  (4, 'Leite Integral 1L', 90, 5.40);\n\nINSERT INTO vendas (id, cliente_num, total) VALUES\n  (1, 101, 44.90),\n  (2, 102, 48.60);\n\nINSERT INTO itens_venda (venda_id, produto_id, quantidade, preco_unitario, preco_total) VALUES\n  (1, 1, 1, 27.90, 27.90),\n  (1, 2, 2, 8.50, 17.00),\n  (2, 3, 2, 18.90, 37.80),\n  (2, 4, 2, 5.40, 10.80);\n",
+    "presets": [
+      {
+        "label": {
+          "pt": "JOIN · Itens por Venda",
+          "en": "JOIN · Line Items per Sale"
+        },
+        "query": "SELECT v.id AS venda, v.cliente_num, p.nome, iv.quantidade, iv.preco_unitario, iv.preco_total\nFROM itens_venda iv\nJOIN vendas v ON v.id = iv.venda_id\nJOIN produtos p ON p.id = iv.produto_id;"
+      },
+      {
+        "label": {
+          "pt": "Estoque Atual de Produtos",
+          "en": "Current Product Inventory"
+        },
+        "query": "SELECT id, nome, quantidade, preco FROM produtos ORDER BY preco DESC;"
+      }
+    ]
+  },
+  "exercises": []
+}

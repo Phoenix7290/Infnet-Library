@@ -1,0 +1,299 @@
+{
+  "id": "2024-e3-react-fundamentos-tp3",
+  "year": 2024,
+  "term": "24E3",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Fundamentos de React",
+    "en": "React Fundamentals"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2024-09-26",
+  "dateSource": "git",
+  "repoName": "TP-Fundamentos_React",
+  "repoUrl": "https://github.com/Phoenix7290/TP-Fundamentos_React",
+  "title": {
+    "pt": "Fundamentos de React — TP3 (16 itens)",
+    "en": "React Fundamentals — TP3 (16 items)"
+  },
+  "objective": {
+    "pt": "Hooks de efeito (useEffect), formulários controlados, Formik + Yup e consumo de dados externos.",
+    "en": "Side effects with useEffect, controlled forms, Formik + Yup validation, and external data fetching."
+  },
+  "learned": {
+    "pt": "Construir cada questão como sub-app Vite independente permitiu manter todas funcionando sem conflito de estado global.",
+    "en": "Structuring each task as a multi-entry Vite sub-app kept every exercise isolated without shared state collisions."
+  },
+  "stack": [
+    "React 18",
+    "Vite",
+    "Formik",
+    "Yup"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/react-fundamentos/src/TP3/01/index.html",
+  "codeIndexUrl": "/code-index/2024/react-fundamentos-tp3.json",
+  "supportsMobileToggle": true,
+  "exercises": [
+    {
+      "id": "01",
+      "label": {
+        "pt": "01 · Greeting",
+        "en": "01 · Greeting"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/01/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "02",
+      "label": {
+        "pt": "02 · Counter",
+        "en": "02 · Counter"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/02/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "03",
+      "label": {
+        "pt": "03 · Greeting",
+        "en": "03 · Greeting"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/03/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "04",
+      "label": {
+        "pt": "04 · Counter",
+        "en": "04 · Counter"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/04/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "05",
+      "label": {
+        "pt": "05 · Counter",
+        "en": "05 · Counter"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/05/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "06",
+      "label": {
+        "pt": "06 · TodoList",
+        "en": "06 · TodoList"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/06/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "07",
+      "label": {
+        "pt": "07 · TodoList",
+        "en": "07 · TodoList"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/07/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "08",
+      "label": {
+        "pt": "08 · TodoList",
+        "en": "08 · TodoList"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/08/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "09",
+      "label": {
+        "pt": "09 · TodoList",
+        "en": "09 · TodoList"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/09/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "10",
+      "label": {
+        "pt": "10 · TodoList",
+        "en": "10 · TodoList"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/10/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "11",
+      "label": {
+        "pt": "11 · TodoList",
+        "en": "11 · TodoList"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/11/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "12",
+      "label": {
+        "pt": "12 · List",
+        "en": "12 · List"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/12/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "13",
+      "label": {
+        "pt": "13 · Temperature",
+        "en": "13 · Temperature"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/13/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "14",
+      "label": {
+        "pt": "14 · ProfileCard",
+        "en": "14 · ProfileCard"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/14/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "15",
+      "label": {
+        "pt": "15 · Product",
+        "en": "15 · Product"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/15/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "16",
+      "label": {
+        "pt": "16 · StatusBadge",
+        "en": "16 · StatusBadge"
+      },
+      "objective": {
+        "pt": "Componente React compilado via Vite multi-entry com código-fonte inspecionável.",
+        "en": "React component compiled via multi-entry Vite build with inspectable source code."
+      },
+      "demoUrl": "/demos/2024/react-fundamentos/src/TP3/16/index.html",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    }
+  ]
+}

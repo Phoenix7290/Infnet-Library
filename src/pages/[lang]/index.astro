@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { ShieldCheck } from 'lucide-react';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimelineFilter from '../../components/TimelineFilter';
+import { ui, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'pt' } }, { params: { lang: 'en' } }];
+}
+
+const lang = (Astro.params.lang as Locale) || 'pt';
+const otherLang: Locale = lang === 'pt' ? 'en' : 'pt';
+const t = ui[lang];
+
+const allWorks = (await getCollection('works')).sort((a, b) =>
+  a.data.date.localeCompare(b.data.date),
+);
+
+const cards = allWorks.map((entry) => ({
+  id: entry.data.id,
+  year: entry.data.year,
+  term: entry.data.term,
+  discipline: entry.data.discipline[lang],
+  block: entry.data.block[lang],
+  kind: entry.data.kind,
+  assessmentType: entry.data.assessmentType,
+  date: entry.data.date,
+  title: entry.data.title[lang],
+  objective: entry.data.objective[lang],
+  stack: entry.data.stack,
+  demoStatus: entry.data.demoStatus,
+  exercisesCount: entry.data.exercises.length,
+  testSummaryLabel: entry.data.testSummary
+    ? `${entry.data.testSummary.passed}/${entry.data.testSummary.total}`
+    : undefined,
+  hasSqlSandbox: Boolean(entry.data.sqlSandbox),
+}));
+---
+
+<BaseLayout locale={lang} switchHref={`/${otherLang}/`}>
+  <section class="mb-8 rounded-lg border border-[#d5dce6] bg-white p-6">
+    <h1 class="text-2xl font-bold tracking-tight text-[#0b2e59] sm:text-3xl">
+      {t.heroTitle}
+    </h1>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[#334155] sm:text-base">
+      {t.heroDesc}
+    </p>
+    <div class="mt-4 flex items-start gap-2.5 rounded-md border border-[#bfdbfe] bg-[#eff6ff] px-4 py-3 text-xs leading-relaxed text-[#1e3a8a]">
+      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1652a0]" />
+      <span>{t.noticePrivacy}</span>
+    </div>
+  </section>
+
+  <TimelineFilter client:load locale={lang} works={cards} />
+</BaseLayout>

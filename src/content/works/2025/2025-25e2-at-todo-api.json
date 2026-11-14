@@ -1,0 +1,121 @@
+{
+  "id": "2025-25e2-at-todo-api",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Testes Automatizados e Web Services em Java",
+    "en": "Automated Testing & Java Web Services"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-06-17",
+  "dateSource": "git",
+  "repoName": "ToDo-API",
+  "repoUrl": "https://github.com/Phoenix7290/ToDo-API",
+  "title": {
+    "pt": "ToDo-API — API REST em Javalin + JPA/Hibernate + H2 e JUnit 5",
+    "en": "ToDo-API — REST API in Javalin + JPA/Hibernate + H2 & JUnit 5"
+  },
+  "objective": {
+    "pt": "Construir e testar uma API REST leve em Java 21 com framework Javalin, persistência JPA/Hibernate em banco em memória H2 e empacotamento Docker multi-stage.",
+    "en": "Build and test a lightweight REST API in Java 21 with Javalin, JPA/Hibernate persistence over H2 in-memory DB, and multi-stage Docker packaging."
+  },
+  "learned": {
+    "pt": "Desenvolvimento orientado a endpoints com validação de JSON (HTTP 400/404) e suíte 100% aprovada (8/8 em TaskControllerTest). O uso de H2 em memória acelera testes efêmeros, exigindo PostgreSQL ou SQLite em disco ao subir para produção no Raspberry Pi 5.",
+    "en": "Endpoint design with explicit HTTP 400/404 error payloads and an 8/8 passing TaskControllerTest suite. In-memory H2 speeds ephemeral tests, whereas production deployment on Raspberry Pi 5 requires disk-backed PostgreSQL or SQLite."
+  },
+  "stack": [
+    "Java 21",
+    "Javalin",
+    "JPA / Hibernate",
+    "H2 DB",
+    "Gradle",
+    "JUnit 5",
+    "Docker"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/todo-api.json",
+  "supportsMobileToggle": false,
+  "testSummary": {
+    "runner": "Gradle 8.5 + JUnit 5 (docker eclipse-temurin:21-jdk)",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "note": {
+      "pt": "TaskControllerTest validou todos os endpoints REST e tratamento de JSON inválido.",
+      "en": "TaskControllerTest verified every REST route including invalid JSON handling."
+    }
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "statusCode": 200,
+      "description": {
+        "pt": "Autodescoberta de rotas retornando catálogo de endpoints.",
+        "en": "Route discovery endpoint returning JSON catalog."
+      },
+      "sampleResponse": "{\n  \"message\": \"Todos os endpoints disponíveis.\",\n  \"endpoints\": [\n    { \"method\": \"GET\", \"path\": \"/hello\" },\n    { \"method\": \"GET\", \"path\": \"/status\" },\n    { \"method\": \"POST\", \"path\": \"/echo\" },\n    { \"method\": \"POST\", \"path\": \"/tarefas\" },\n    { \"method\": \"GET\", \"path\": \"/tarefas\" }\n  ]\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/status",
+      "statusCode": 200,
+      "description": {
+        "pt": "Healthcheck da API com status e timestamp ISO-8601.",
+        "en": "API healthcheck returning ok status and ISO-8601 timestamp."
+      },
+      "sampleResponse": "{\n  \"status\": \"ok\",\n  \"timestamp\": \"2025-06-17T21:14:00Z\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/echo",
+      "statusCode": 200,
+      "description": {
+        "pt": "Retorna exatamente o objeto EchoRequest enviado no corpo JSON.",
+        "en": "Echoes back the validated JSON EchoRequest payload."
+      },
+      "samplePayload": "{\n  \"mensagem\": \"teste\"\n}",
+      "sampleResponse": "{\n  \"mensagem\": \"teste\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/saudacao/Ryan",
+      "statusCode": 200,
+      "description": {
+        "pt": "Parâmetro de rota {nome} retornando saudação JSON UTF-8.",
+        "en": "Path parameter {nome} returning UTF-8 JSON greeting."
+      },
+      "sampleResponse": "{\n  \"mensagem\": \"Olá, Ryan!\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/tarefas",
+      "statusCode": 201,
+      "description": {
+        "pt": "Persiste nova Task no EntityManager H2 gerando UUID e dataCriacao.",
+        "en": "Persists a new Task via JPA EntityManager generating UUID and timestamp."
+      },
+      "samplePayload": "{\n  \"titulo\": \"Estudar Javalin\",\n  \"descricao\": \"Validar testes JUnit 5\",\n  \"concluida\": false\n}",
+      "sampleResponse": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"titulo\": \"Estudar Javalin\",\n  \"descricao\": \"Validar testes JUnit 5\",\n  \"concluida\": false,\n  \"dataCriacao\": \"2025-06-17T21:15:10Z\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/tarefas",
+      "statusCode": 200,
+      "description": {
+        "pt": "Consulta JPA SELECT t FROM Task t retornando todas as tarefas.",
+        "en": "JPA query returning all persisted tasks."
+      },
+      "sampleResponse": "[\n  {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440000\",\n    \"titulo\": \"Estudar Javalin\",\n    \"concluida\": false\n  }\n]"
+    }
+  ],
+  "consoleOutput": "$ docker run --rm eclipse-temurin:21-jdk ./gradlew test\n> Task :test (TaskControllerTest: 8 tests passed)\nBUILD SUCCESSFUL in 32s",
+  "exercises": []
+}

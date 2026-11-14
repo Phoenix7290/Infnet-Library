@@ -1,0 +1,91 @@
+{
+  "id": "2025-25e1-tp-c-sharp",
+  "year": 2025,
+  "term": "25E1",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Fundamentos de Desenvolvimento com C#",
+    "en": "C# Development Foundations"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2025-03-17",
+  "dateSource": "git",
+  "repoName": "TP-C-Sharp",
+  "repoUrl": "https://github.com/Phoenix7290/TP-C-Sharp",
+  "title": {
+    "pt": "Laboratórios Práticos C# / .NET 8 (TP1 a TP3)",
+    "en": "C# / .NET 8 Practical Labs (TP1 to TP3)"
+  },
+  "objective": {
+    "pt": "Dominar tipagem estática em C#, manipulação de datas (DateTime), fluxo condicional e modelagem de classes, propriedades e construtores.",
+    "en": "Master static typing in C#, DateTime parsing/calculations, conditional flow, and class modeling with properties and constructors."
+  },
+  "learned": {
+    "pt": "Uso de roteador CLI em Program.cs para executar todos os TPs em um único projeto .NET 8, aplicando namespaces separados e propriedades automáticas.",
+    "en": "Using a unified CLI router in Program.cs to run all labs inside one .NET 8 project with clean namespaces and auto-implemented properties."
+  },
+  "stack": [
+    "C#",
+    ".NET 8",
+    "OOP",
+    "CLI"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/tp-c-sharp.json",
+  "supportsMobileToggle": false,
+  "consoleOutput": "$ docker run --rm mcr.microsoft.com/dotnet/sdk:8.0 dotnet build TP-C#.csproj\nBuild succeeded. 6 Warning(s), 0 Error(s)",
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Sintaxe & Console .NET",
+        "en": "TP1 · .NET Syntax & Console"
+      },
+      "objective": {
+        "pt": "Configuração do ambiente .NET 8, roteamento de menu no Program.cs e exercícios introdutórios.",
+        "en": ".NET 8 setup, menu routing in Program.cs, and introductory console exercises."
+      },
+      "tags": [
+        "C#",
+        ".NET 8",
+        "CLI"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Datas & Validações (Ex01–Ex12)",
+        "en": "TP2 · Dates & Validation (Ex01–Ex12)"
+      },
+      "objective": {
+        "pt": "Parsing seguro de DateTime, cálculos de idade/intervalos, formatação e validações numéricas em 12 exercícios.",
+        "en": "Safe DateTime parsing, age/interval arithmetic, formatting, and numeric validation across 12 exercises."
+      },
+      "tags": [
+        "C#",
+        "DateTime",
+        "Validation"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · Classes e Domínio (Ex01–Ex12)",
+        "en": "TP3 · Classes & Domain (Ex01–Ex12)"
+      },
+      "objective": {
+        "pt": "Modelagem de Circle, Sphere, Enrollment, Person e Ticket com sobrecarga de construtores e regras de estado.",
+        "en": "Modeling Circle, Sphere, Enrollment, Person, and Ticket with constructor overloads and state rules."
+      },
+      "tags": [
+        "C#",
+        "OOP",
+        "Classes"
+      ]
+    }
+  ]
+}

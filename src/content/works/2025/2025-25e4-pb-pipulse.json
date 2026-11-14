@@ -1,0 +1,74 @@
+{
+  "id": "2025-25e4-pb-pipulse",
+  "year": 2025,
+  "term": "25E4",
+  "block": {
+    "pt": "Projeto de Bloco: Fundamentos de Dados",
+    "en": "Capstone Block: Data Foundations"
+  },
+  "discipline": {
+    "pt": "PB Fundamentos de Dados — Protótipo Flask",
+    "en": "Data Foundations PB — Flask Prototype"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2025-11-05",
+  "dateSource": "git",
+  "repoName": "PiPulse",
+  "repoUrl": "https://github.com/Phoenix7290/PiPulse",
+  "title": {
+    "pt": "PiPulse — Gerenciador de Tarefas Dual-Mode (CLI + Flask Templates)",
+    "en": "PiPulse — Dual-Mode Task Manager (CLI + Flask Templates)"
+  },
+  "objective": {
+    "pt": "Unificar regras de negócio de tarefas em módulo core/tasks.py consumido tanto pela interface de terminal (main.py) quanto por aplicação Web em Flask (app.py).",
+    "en": "Unify task management logic inside core/tasks.py shared between a terminal driver (main.py) and a Flask web interface (app.py)."
+  },
+  "learned": {
+    "pt": "Desacoplamento da camada core/ das camadas de apresentação (CLI e Jinja2), preparando o terreno arquitetural para migrar o armazenamento de memória para SQL.",
+    "en": "Decoupling core/ business rules from presentation layers (CLI vs Jinja2 templates) as an architectural bridge before adding SQL persistence."
+  },
+  "stack": [
+    "Python 3",
+    "Flask",
+    "Jinja2",
+    "CLI"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/pipulse.json",
+  "supportsMobileToggle": false,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "statusCode": 200,
+      "description": {
+        "pt": "Renderiza templates/index.html com a lista de tarefas gerenciadas por core/tasks.py.",
+        "en": "Renders templates/index.html listing active tasks from core/tasks.py."
+      },
+      "sampleResponse": "{\n  \"template\": \"index.html\",\n  \"tasks\": [{ \"id\": 1, \"description\": \"Modelar PostgreSQL\", \"urgency\": \"Alta\", \"done\": false }]\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/add",
+      "statusCode": 302,
+      "description": {
+        "pt": "Recebe formulário description, deadline e urgency via POST e redireciona para /.",
+        "en": "Accepts description, deadline, and urgency via form POST and redirects to /."
+      },
+      "samplePayload": "{\n  \"description\": \"Criar consultas SQL\",\n  \"deadline\": \"2025-11-12\",\n  \"urgency\": \"Alta\"\n}",
+      "sampleResponse": "{\n  \"redirect\": \"/\",\n  \"flash\": \"Tarefa adicionada com sucesso!\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/mark/1",
+      "statusCode": 302,
+      "description": {
+        "pt": "Marca a tarefa informada como concluída e atualiza a lista.",
+        "en": "Marks the target task ID as completed and redirects."
+      },
+      "sampleResponse": "{\n  \"task_id\": 1,\n  \"completed\": true,\n  \"redirect\": \"/\"\n}"
+    }
+  ],
+  "exercises": []
+}

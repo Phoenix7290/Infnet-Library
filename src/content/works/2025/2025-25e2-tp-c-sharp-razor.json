@@ -1,0 +1,90 @@
+{
+  "id": "2025-25e2-tp-c-sharp-razor",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Web com .NET e Bases de Dados",
+    "en": "Web Development with .NET & Databases"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2025-06-05",
+  "dateSource": "git",
+  "repoName": "TP-C-Sharp_Razor",
+  "repoUrl": "https://github.com/Phoenix7290/TP-C-Sharp_Razor",
+  "title": {
+    "pt": "Delegates, Razor Pages e EF Core + SQLite (TP1 a TP3)",
+    "en": "Delegates, Razor Pages & EF Core + SQLite (TP1 to TP3)"
+  },
+  "objective": {
+    "pt": "Evoluir de delegates/Func/Action em console C# (TP1) para ASP.NET Core Razor Pages com Data Annotations e EF Core + Fluent API + SQLite Migrations (CityBreaks no TP3).",
+    "en": "Progress from C# delegates/Func/Action in console apps (TP1) to ASP.NET Core Razor Pages with Data Annotations and EF Core + Fluent API + SQLite Migrations (CityBreaks in TP3)."
+  },
+  "learned": {
+    "pt": "Modelagem relacional Country -> City -> Property usando Fluent API, Soft Delete com DeletedAt e filtros dinâmicos em Razor Pages sem expor entidades cruas nos formulários.",
+    "en": "Relational modeling of Country -> City -> Property with Fluent API, Soft Delete via DeletedAt, and dynamic filtering in Razor Pages with clean PageModels."
+  },
+  "stack": [
+    "C#",
+    ".NET 8",
+    "ASP.NET Razor Pages",
+    "EF Core",
+    "SQLite"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/tp-c-sharp-razor.json",
+  "supportsMobileToggle": false,
+  "consoleOutput": "$ docker run --rm mcr.microsoft.com/dotnet/sdk:8.0 dotnet build\nTP1-Console, TP1-Razor, TP2-Razor, TP3-Razor: 0 Error(s), 78 Warning(s)",
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Delegates, Events & Razor Intro",
+        "en": "TP1 · Delegates, Events & Razor Intro"
+      },
+      "objective": {
+        "pt": "Delegates customizados, Func/Action/Predicate e primeiras páginas Razor com modelo Event.",
+        "en": "Custom delegates, Func/Action/Predicate, and initial Razor Pages with Event binding."
+      },
+      "tags": [
+        "Delegates",
+        "Razor Pages"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Form Binding & Países",
+        "en": "TP2 · Form Binding & Countries"
+      },
+      "objective": {
+        "pt": "Validação de formulários com PageModels e lista tipada de Country.",
+        "en": "Form validation with PageModels and typed Country models."
+      },
+      "tags": [
+        "Razor Pages",
+        "Validation"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · CityBreaks EF Core + SQLite",
+        "en": "TP3 · CityBreaks EF Core + SQLite"
+      },
+      "objective": {
+        "pt": "CityBreaksContext, Fluent API configurations, 6 migrations SQLite e CRUD com filtro.",
+        "en": "CityBreaksContext, Fluent API configurations, 6 SQLite migrations, and filtered CRUD."
+      },
+      "tags": [
+        "EF Core",
+        "SQLite",
+        "Fluent API"
+      ]
+    }
+  ]
+}

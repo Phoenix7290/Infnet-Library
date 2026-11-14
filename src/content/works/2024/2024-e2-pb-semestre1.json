@@ -1,0 +1,40 @@
+{
+  "id": "2024-e2-pb-semestre1",
+  "year": 2024,
+  "term": "24E2",
+  "block": {
+    "pt": "Projeto de Bloco: Fundamentos",
+    "en": "Block Project: Web Foundations"
+  },
+  "discipline": {
+    "pt": "Projeto de Bloco (1º Semestre)",
+    "en": "Block Project (1st Semester)"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2024-06-10",
+  "dateSource": "pdf",
+  "repoName": "Infnet-Interatividade_Web",
+  "repoUrl": "https://github.com/Phoenix7290/Infnet-Interatividade_Web",
+  "title": {
+    "pt": "Projeto de Bloco 24E1–24E2 — Integração HTML, CSS, JS e DOM",
+    "en": "Block Project 24E1–24E2 — HTML, CSS, JS & DOM Integration"
+  },
+  "objective": {
+    "pt": "Consolidação dos TPs 1–5 e Assessment do 1º semestre integrando estrutura semântica, lógica de repetição em JavaScript e manipulação dinâmica do DOM.",
+    "en": "Consolidation of 1st-semester TPs 1–5 and Assessment uniting semantic markup, JS iteration logic, and dynamic DOM manipulation."
+  },
+  "learned": {
+    "pt": "Fechou o ciclo de fundamentos web com entrega incremental em 5 marcos ao longo de março a junho de 2024.",
+    "en": "Closed the web foundations cycle through 5 incremental milestones from March to June 2024."
+  },
+  "stack": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "DOM"
+  ],
+  "demoStatus": "cataloged",
+  "supportsMobileToggle": false,
+  "exercises": []
+}

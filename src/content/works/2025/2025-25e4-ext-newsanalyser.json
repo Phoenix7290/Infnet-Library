@@ -1,0 +1,66 @@
+{
+  "id": "2025-25e4-ext-newsanalyser",
+  "year": 2025,
+  "term": "25E4",
+  "block": {
+    "pt": "Projetos Interdisciplinares & IA Local",
+    "en": "Interdisciplinary Projects & Local AI"
+  },
+  "discipline": {
+    "pt": "Agentes de IA Locais com Ollama & LangChain",
+    "en": "Local AI Agents with Ollama & LangChain"
+  },
+  "kind": "case-study",
+  "assessmentType": "EXT",
+  "date": "2025-12-18",
+  "dateSource": "git",
+  "repoName": "NewsAnalyser",
+  "repoUrl": "https://github.com/Phoenix7290/NewsAnalyser",
+  "title": {
+    "pt": "NewsAnalyser — Agente Verificador de Fatos Local (Ollama + LangChain + Streamlit)",
+    "en": "NewsAnalyser — Local AI Fact-Checker Agent (Ollama + LangChain + Streamlit)"
+  },
+  "objective": {
+    "pt": "Desenvolver protótipo de agente de IA 100% local com Streamlit, LangChain e Ollama alternando entre estratégias ReAct e Plan-and-Execute para checagem de notícias via DuckDuckGo e Wikipedia.",
+    "en": "Build a 100% local AI fact-checking prototype using Streamlit, LangChain, and Ollama supporting both ReAct and Plan-and-Execute strategies with DuckDuckGo and Wikipedia tools."
+  },
+  "learned": {
+    "pt": "Comparação prática entre ReAct (baixa latência) e Plan-and-Execute (maior estabilidade com modelos locais compactos), mantendo privacidade sem enviar consultas para APIs externas pagas.",
+    "en": "Practical comparison between ReAct (lower latency) and Plan-and-Execute (higher reliability on compact local LLMs), keeping inference private without paid cloud LLM calls."
+  },
+  "stack": [
+    "Python 3",
+    "Ollama",
+    "LangChain",
+    "Streamlit",
+    "ReAct / Plan-and-Execute"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/newsanalyser.json",
+  "supportsMobileToggle": false,
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/agent/load_agent?strategy=zero_shot_react",
+      "statusCode": 200,
+      "description": {
+        "pt": "Carrega AgentExecutor com ChatOllama local, DuckDuckGo e Wikipedia.",
+        "en": "Instantiates AgentExecutor wired to local ChatOllama, DuckDuckGo, and Wikipedia."
+      },
+      "samplePayload": "{\n  \"model_name\": \"llama3\",\n  \"strategy\": \"zero_shot_react\",\n  \"tools\": [\"ddg-search\", \"wikipedia\"]\n}",
+      "sampleResponse": "{\n  \"mode\": \"ReAct\",\n  \"ollamaBaseUrl\": \"http://localhost:11434\",\n  \"answer\": \"Resumo factual com fontes cruzadas DuckDuckGo + Wikipedia.\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/agent/load_agent?strategy=plan_and_solve",
+      "statusCode": 200,
+      "description": {
+        "pt": "Usa PlanAndExecute (Planner + Executor) recomendado para raciocínio multi-etapa em modelos locais.",
+        "en": "Uses PlanAndExecute (Planner + Executor) for multi-step reasoning on local models."
+      },
+      "samplePayload": "{\n  \"model_name\": \"llama3\",\n  \"strategy\": \"plan_and_solve\",\n  \"tools\": [\"ddg-search\", \"wikipedia\"]\n}",
+      "sampleResponse": "{\n  \"mode\": \"PlanAndExecute\",\n  \"steps\": [\"1. Buscar fontes recentes\", \"2. Conferir contexto na Wikipedia\", \"3. Consolidar veredito\"]\n}"
+    }
+  ],
+  "exercises": []
+}

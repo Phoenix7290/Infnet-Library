@@ -1,0 +1,212 @@
+{
+  "id": "2025-25e1-at-c-sharp",
+  "year": 2025,
+  "term": "25E1",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Fundamentos de Desenvolvimento com C#",
+    "en": "C# Development Foundations"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-04-01",
+  "dateSource": "git",
+  "repoName": "AT-C-Sharp",
+  "repoUrl": "https://github.com/Phoenix7290/AT-C-Sharp",
+  "title": {
+    "pt": "Assessment C# (.NET 8) — Estruturas, OO e Persistência em Arquivo",
+    "en": "C# (.NET 8) Assessment — Data Structures, OOP & File I/O"
+  },
+  "objective": {
+    "pt": "Resolver 12 desafios práticos progressivos em C#, evoluindo de manipulação de strings e datas até herança (Funcionario/Gerente), formatadores abstratos e persistência de contatos.",
+    "en": "Solve 12 progressive C# challenges evolving from string/date processing to inheritance (Funcionario/Gerente), abstract formatters, and file-backed contact persistence."
+  },
+  "learned": {
+    "pt": "Uso de polimorfismo com classes abstratas (ContactFormatter) no Ex12 e tratamento defensivo de exceções em leitura/gravação de arquivos texto.",
+    "en": "Applying polymorphism with abstract classes (ContactFormatter) in Ex12 and defensive exception handling for text file persistence."
+  },
+  "stack": [
+    "C#",
+    ".NET 8",
+    "Inheritance",
+    "File I/O"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/at-c-sharp.json",
+  "supportsMobileToggle": false,
+  "consoleOutput": "$ docker run --rm mcr.microsoft.com/dotnet/sdk:8.0 dotnet build AT-C-Sharp.csproj\nBuild succeeded. 6 Warning(s), 0 Error(s)",
+  "exercises": [
+    {
+      "id": "ex01",
+      "label": {
+        "pt": "Ex01 · Saída Formatada",
+        "en": "Ex01 · Formatted Output"
+      },
+      "objective": {
+        "pt": "Interpolação de strings e entrada de perfil básico.",
+        "en": "String interpolation and basic profile output."
+      },
+      "tags": [
+        "C#"
+      ]
+    },
+    {
+      "id": "ex02",
+      "label": {
+        "pt": "Ex02 · Cifra / Manipulação de Nome",
+        "en": "Ex02 · String Manipulation"
+      },
+      "objective": {
+        "pt": "Transformação caractere a caractere de entrada textual.",
+        "en": "Character-level transformation of user text input."
+      },
+      "tags": [
+        "Strings"
+      ]
+    },
+    {
+      "id": "ex03",
+      "label": {
+        "pt": "Ex03 · Calculadora CLI",
+        "en": "Ex03 · CLI Calculator"
+      },
+      "objective": {
+        "pt": "Seleção de operação matemática com validação de entrada.",
+        "en": "Math operation selection with input validation."
+      },
+      "tags": [
+        "Control Flow"
+      ]
+    },
+    {
+      "id": "ex04",
+      "label": {
+        "pt": "Ex04 · Cálculo de Datas",
+        "en": "Ex04 · Date Arithmetic"
+      },
+      "objective": {
+        "pt": "Validação de data brasileira (dd/MM/yyyy) e contagem de dias.",
+        "en": "Date validation (dd/MM/yyyy) and day-span computation."
+      },
+      "tags": [
+        "DateTime"
+      ]
+    },
+    {
+      "id": "ex05",
+      "label": {
+        "pt": "Ex05 · Contagem Regressiva de Formatura",
+        "en": "Ex05 · Graduation Countdown"
+      },
+      "objective": {
+        "pt": "Diferença temporal entre data atual e marco futuro.",
+        "en": "Time span calculation between current date and target milestone."
+      },
+      "tags": [
+        "DateTime"
+      ]
+    },
+    {
+      "id": "ex06",
+      "label": {
+        "pt": "Ex06 · Classe Aluno",
+        "en": "Ex06 · Student Class"
+      },
+      "objective": {
+        "pt": "Entidade Aluno com cálculo de média e situação acadêmica.",
+        "en": "Student class encapsulating grade average and pass status."
+      },
+      "tags": [
+        "OOP"
+      ]
+    },
+    {
+      "id": "ex07",
+      "label": {
+        "pt": "Ex07 · Conta Bancária",
+        "en": "Ex07 · Bank Account"
+      },
+      "objective": {
+        "pt": "Encapsulamento de saldo com depósitos e saques validados.",
+        "en": "Saldo encapsulation with validated deposits and withdrawals."
+      },
+      "tags": [
+        "OOP"
+      ]
+    },
+    {
+      "id": "ex08",
+      "label": {
+        "pt": "Ex08 · Herança Funcionario/Gerente",
+        "en": "Ex08 · Employee Inheritance"
+      },
+      "objective": {
+        "pt": "Sobrescrita de cálculo salarial via herança.",
+        "en": "Salary computation override using class inheritance."
+      },
+      "tags": [
+        "Inheritance"
+      ]
+    },
+    {
+      "id": "ex09",
+      "label": {
+        "pt": "Ex09 · Controle de Estoque",
+        "en": "Ex09 · Inventory Manager"
+      },
+      "objective": {
+        "pt": "Registro em memória e persistência de produtos em arquivo.",
+        "en": "In-memory tracking and file persistence of inventory items."
+      },
+      "tags": [
+        "File I/O"
+      ]
+    },
+    {
+      "id": "ex10",
+      "label": {
+        "pt": "Ex10 · Jogo de Adivinhação",
+        "en": "Ex10 · Guessing Game"
+      },
+      "objective": {
+        "pt": "Laço interativo com geração aleatória e contagem de tentativas.",
+        "en": "Interactive loop with RNG and attempt limits."
+      },
+      "tags": [
+        "RNG",
+        "Loops"
+      ]
+    },
+    {
+      "id": "ex11",
+      "label": {
+        "pt": "Ex11 · Agenda em Arquivo",
+        "en": "Ex11 · File Contact Book"
+      },
+      "objective": {
+        "pt": "Menu CRUD de contatos salvo em arquivo texto local.",
+        "en": "Text-file backed contact manager CLI."
+      },
+      "tags": [
+        "File I/O"
+      ]
+    },
+    {
+      "id": "ex12",
+      "label": {
+        "pt": "Ex12 · Formatadores Polimórficos",
+        "en": "Ex12 · Polymorphic Formatters"
+      },
+      "objective": {
+        "pt": "Renderização de contatos em múltiplos formatos com ContactFormatter abstrato.",
+        "en": "Rendering contacts in multiple layouts via abstract ContactFormatter."
+      },
+      "tags": [
+        "Polymorphism"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "2024-e4-baby-track-at",
+  "term": "24E4",
+  "block": {
+    "pt": "Desenvolvimento Front-End com Frameworks",
+    "en": "Front-End Development with Frameworks"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Web com React",
+    "en": "Web Development with React"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-12-10",
+  "dateSource": "git",
+  "repoName": "Baby-Track",
+  "repoUrl": "https://github.com/Phoenix7290/Baby-Track",
+  "title": {
+    "pt": "BabyTrack — Monitoramento de Rotina de Bebês (TPs + AT)",
+    "en": "BabyTrack — Infant Care Tracker (TPs + AT)"
+  },
+  "objective": {
+    "pt": "Webapp TypeScript com Material UI, SASS, i18next, Context API e registro de sono, alimentação e trocas — construído de forma incremental ao longo dos TPs 1–3 e AT.",
+    "en": "TypeScript webapp using Material UI, SASS, i18next, and Context API to log feeding, sleep, and diaper routines across TPs 1–3 and AT."
+  },
+  "learned": {
+    "pt": "No build público da biblioteca, substituímos o cliente Supabase por um mock em LocalStorage para o demo rodar sem expor URL/chaves e sem falhar se o projeto pausar.",
+    "en": "In the public archive build, the Supabase client is backed by a LocalStorage mock so the demo works immediately without exposing project credentials or breaking on paused tiers."
+  },
+  "stack": [
+    "React",
+    "TypeScript",
+    "Material UI",
+    "SASS",
+    "i18next",
+    "Supabase (Mock Demo)"
+  ],
+  "demoStatus": "planned-api-proxy",
+  "demoEntryUrl": "/demos/2024/baby-track/index.html",
+  "codeIndexUrl": "/code-index/2024/baby-track.json",
+  "year": 2024,
+  "supportsMobileToggle": true,
+  "exercises": []
+}

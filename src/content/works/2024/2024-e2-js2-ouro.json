@@ -1,0 +1,122 @@
+{
+  "id": "2024-e2-js2-ouro",
+  "year": 2024,
+  "term": "24E2",
+  "block": {
+    "pt": "Fundamentos da Computação e Web",
+    "en": "Computing & Web Foundations"
+  },
+  "discipline": {
+    "pt": "Programação Web com JavaScript 2",
+    "en": "Web Programming with JavaScript 2"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2024-06-12",
+  "dateSource": "pdf",
+  "repoName": "Infnet-JavaScript_2",
+  "repoUrl": "https://github.com/Phoenix7290/Infnet-JavaScript_2",
+  "title": {
+    "pt": "JavaScript 2 — Trilha Ouro (5 itens)",
+    "en": "JavaScript 2 — Gold Track (5 items)"
+  },
+  "objective": {
+    "pt": "Desafios avançados de lógica funcional e composição de coleções.",
+    "en": "Advanced functional logic and collection composition challenges."
+  },
+  "learned": {
+    "pt": "Transição para estilo funcional (map/filter/reduce), que serviu de base direta para o React no semestre seguinte.",
+    "en": "Transition to functional patterns (map/filter/reduce), which directly prepared the ground for React in the next term."
+  },
+  "stack": [
+    "JavaScript ES6+",
+    "HOF",
+    "Arrays & Objects"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/js2/Ouro/01/index.html",
+  "codeIndexUrl": "/code-index/2024/js2-ouro.json",
+  "supportsMobileToggle": true,
+  "exercises": [
+    {
+      "id": "01",
+      "label": {
+        "pt": "01 · Exercício 01",
+        "en": "01 · Exercise 01"
+      },
+      "objective": {
+        "pt": "Resolução de algoritmos e manipulação de estruturas JavaScript no navegador.",
+        "en": "Algorithm and JavaScript data structure solution running in the browser."
+      },
+      "demoUrl": "/demos/2024/js2/Ouro/01/index.html",
+      "tags": [
+        "JavaScript",
+        "Functional JS"
+      ]
+    },
+    {
+      "id": "02",
+      "label": {
+        "pt": "02 · Exercício 02",
+        "en": "02 · Exercise 02"
+      },
+      "objective": {
+        "pt": "Resolução de algoritmos e manipulação de estruturas JavaScript no navegador.",
+        "en": "Algorithm and JavaScript data structure solution running in the browser."
+      },
+      "demoUrl": "/demos/2024/js2/Ouro/02/index.html",
+      "tags": [
+        "JavaScript",
+        "Functional JS"
+      ]
+    },
+    {
+      "id": "03",
+      "label": {
+        "pt": "03 · Exercício 03",
+        "en": "03 · Exercise 03"
+      },
+      "objective": {
+        "pt": "Resolução de algoritmos e manipulação de estruturas JavaScript no navegador.",
+        "en": "Algorithm and JavaScript data structure solution running in the browser."
+      },
+      "demoUrl": "/demos/2024/js2/Ouro/03/index.html",
+      "tags": [
+        "JavaScript",
+        "Functional JS"
+      ]
+    },
+    {
+      "id": "04",
+      "label": {
+        "pt": "04 · Exercício 04",
+        "en": "04 · Exercise 04"
+      },
+      "objective": {
+        "pt": "Resolução de algoritmos e manipulação de estruturas JavaScript no navegador.",
+        "en": "Algorithm and JavaScript data structure solution running in the browser."
+      },
+      "demoUrl": "/demos/2024/js2/Ouro/04/index.html",
+      "tags": [
+        "JavaScript",
+        "Functional JS"
+      ]
+    },
+    {
+      "id": "05",
+      "label": {
+        "pt": "05 · Exercício 05",
+        "en": "05 · Exercise 05"
+      },
+      "objective": {
+        "pt": "Resolução de algoritmos e manipulação de estruturas JavaScript no navegador.",
+        "en": "Algorithm and JavaScript data structure solution running in the browser."
+      },
+      "demoUrl": "/demos/2024/js2/Ouro/05/index.html",
+      "tags": [
+        "JavaScript",
+        "Functional JS"
+      ]
+    }
+  ]
+}

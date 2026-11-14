@@ -1,0 +1,67 @@
+{
+  "id": "2025-25e2-at-turismanager",
+  "year": 2025,
+  "term": "25E2",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Web com .NET e Bases de Dados",
+    "en": "Web Development with .NET & Databases"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2025-06-25",
+  "dateSource": "git",
+  "repoName": "TurisManager",
+  "repoUrl": "https://github.com/Phoenix7290/TurisManager",
+  "title": {
+    "pt": "TurisManager — Portal de Turismo ASP.NET Core Razor Pages + EF Core",
+    "en": "TurisManager — Travel Agency Portal in ASP.NET Core Razor Pages + EF Core"
+  },
+  "objective": {
+    "pt": "Desenvolver aplicação web completa de gestão turística com clientes, países/cidades de destino, pacotes turísticos, reservas, notas e autenticação por Cookie Auth.",
+    "en": "Develop a full web travel management application covering customers, destination countries/cities, tour packages, bookings, notes, and Cookie Authentication."
+  },
+  "learned": {
+    "pt": "Uso de Entity Framework Core Migrations com chaves estrangeiras e partial views Razor (_PacotesPartial). Nota de infraestrutura: o projeto original utiliza SqlServer, que não possui imagem oficial ARM64 para Raspberry Pi 5 — na fase de deploy ao vivo receberá um profile de demo SQLite preservando o domínio e as validações.",
+    "en": "Building EF Core Migrations with foreign keys and Razor partial views (_PacotesPartial). Infrastructure note: the original repo targets SqlServer (unsupported natively on ARM64 Raspberry Pi 5), so live deployment will add an isolated SQLite demo profile preserving all domain rules."
+  },
+  "stack": [
+    "C#",
+    ".NET 8",
+    "ASP.NET Razor Pages",
+    "EF Core",
+    "SQL Server / SQLite Profile",
+    "Docker"
+  ],
+  "demoStatus": "planned-api-proxy",
+  "codeIndexUrl": "/code-index/2025/turismanager.json",
+  "supportsMobileToggle": false,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/PacotesTuristicos",
+      "statusCode": 200,
+      "description": {
+        "pt": "Página Razor listando pacotes com carregamento assíncrono parcial (_PacotesPartial).",
+        "en": "Razor Page listing tour packages with partial view rendering (_PacotesPartial)."
+      },
+      "sampleResponse": "{\n  \"page\": \"PacotesTuristicos/Index\",\n  \"auth\": \"CookieAuthenticationDefaults\",\n  \"dbNote\": \"Planned ARM64 SQLite demo profile for Raspberry Pi 5\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/Reservas/CriarReserva",
+      "statusCode": 302,
+      "description": {
+        "pt": "Cria reserva vinculando Cliente e PacoteTuristico com validação de capacidade.",
+        "en": "Creates booking linking Cliente and PacoteTuristico with capacity validation."
+      },
+      "samplePayload": "{\n  \"clienteId\": 1,\n  \"pacoteTuristicoId\": 3,\n  \"dataReserva\": \"2025-07-10\"\n}",
+      "sampleResponse": "{\n  \"redirect\": \"/Reservas/Index\",\n  \"persisted\": true\n}"
+    }
+  ],
+  "consoleOutput": "$ docker run --rm mcr.microsoft.com/dotnet/sdk:8.0 dotnet build TurisManager.csproj\nBuild succeeded. 44 Warning(s), 0 Error(s)\n[Infra note] ARM64 Pi5 demo will run with SQLite provider instead of MSSQL.",
+  "exercises": []
+}

@@ -1,0 +1,91 @@
+{
+  "id": "2025-25e1-tp-java",
+  "year": 2025,
+  "term": "25E1",
+  "block": {
+    "pt": "Bloco Back-End: Java e .NET",
+    "en": "Back-End Track: Java & .NET"
+  },
+  "discipline": {
+    "pt": "Fundamentos de Desenvolvimento com Java",
+    "en": "Java Development Foundations"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2025-03-16",
+  "dateSource": "git",
+  "repoName": "TP-Java",
+  "repoUrl": "https://github.com/Phoenix7290/TP-Java",
+  "title": {
+    "pt": "Laboratórios Práticos Java (TP1 a TP3)",
+    "en": "Java Practical Labs (TP1 to TP3)"
+  },
+  "objective": {
+    "pt": "Consolidar entrada/saída via Scanner, controle de fluxo e modelagem inicial orientada a objetos (produtos, contas bancárias e formas geométricas).",
+    "en": "Consolidate console I/O with Scanner, control flow, and foundational object-oriented modeling (products, bank accounts, and geometric shapes)."
+  },
+  "learned": {
+    "pt": "Organização de pacotes Maven por etapa (tp1, tp2, tp3), separação entre classes de domínio e drivers de console, e padronização de construtores e encapsulamento.",
+    "en": "Organizing Maven packages per stage (tp1, tp2, tp3), separating domain classes from console drivers, and standardizing constructors and encapsulation."
+  },
+  "stack": [
+    "Java 21",
+    "Maven",
+    "OOP",
+    "CLI"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/tp-java.json",
+  "supportsMobileToggle": false,
+  "consoleOutput": "$ docker run --rm maven:3.9-eclipse-temurin-21 mvn compile -q\nEXIT_CODE=0 (COMPILE_OK across tp1, tp2, tp3)",
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Ambiente & CLI Inicial",
+        "en": "TP1 · Setup & Initial CLI"
+      },
+      "objective": {
+        "pt": "Configuração do projeto Maven, entrada interativa com Scanner e primeiros programas de console.",
+        "en": "Maven project setup, interactive Scanner input, and initial console programs."
+      },
+      "tags": [
+        "Java",
+        "Maven",
+        "CLI"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Lógica e Estruturas (Ex01–Ex12)",
+        "en": "TP2 · Logic & Control Flow (Ex01–Ex12)"
+      },
+      "objective": {
+        "pt": "Série de 12 exercícios cobrindo médias, conversões, validação de entradas, laços e lógica condicional.",
+        "en": "Series of 12 exercises covering averages, conversions, input validation, loops, and conditional logic."
+      },
+      "tags": [
+        "Java",
+        "Control Flow",
+        "Algorithms"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · Classes e Construtores (Ex01–Ex12)",
+        "en": "TP3 · Classes & Constructors (Ex01–Ex12)"
+      },
+      "objective": {
+        "pt": "Modelagem de entidades (BankAccount, Product, Car, Circle, Sphere) com construtores e métodos de instância.",
+        "en": "Entity modeling (BankAccount, Product, Car, Circle, Sphere) with constructors and instance methods."
+      },
+      "tags": [
+        "Java",
+        "OOP",
+        "Encapsulation"
+      ]
+    }
+  ]
+}

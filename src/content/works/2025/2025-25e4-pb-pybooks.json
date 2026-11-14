@@ -1,0 +1,146 @@
+{
+  "id": "2025-25e4-pb-pybooks",
+  "year": 2025,
+  "term": "25E4",
+  "block": {
+    "pt": "Projeto de Bloco: Fundamentos de Dados",
+    "en": "Capstone Block: Data Foundations"
+  },
+  "discipline": {
+    "pt": "PB Fundamentos de Dados — Sistema Final (TP1–TP5 + AT)",
+    "en": "Data Foundations PB — Final System (TP1–TP5 + AT)"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2025-12-05",
+  "dateSource": "git",
+  "repoName": "PyBooks",
+  "repoUrl": "https://github.com/Phoenix7290/PyBooks",
+  "title": {
+    "pt": "PyBooks — Catalogador de Livros com Flask, SQL, SQLAlchemy e Web Scraping",
+    "en": "PyBooks — Book Cataloger with Flask, SQL, SQLAlchemy & Web Scraping"
+  },
+  "objective": {
+    "pt": "Evoluir o sistema completo do Projeto de Bloco em 5 entregas (TP1–TP5 + AT): aplicação Flask/CLI, scripts SQL analíticos, ORM SQLAlchemy com upsert/delete em lote e crawler com tabelas de auditoria (scraped_pages / scraping_errors).",
+    "en": "Build the full Data Foundations capstone across 5 milestones (TP1–TP5 + AT): Flask/CLI app, analytical SQL queries, SQLAlchemy bulk upsert/delete, and web scraper with audit tables (scraped_pages / scraping_errors)."
+  },
+  "learned": {
+    "pt": "Consolidação de joins (INNER/LEFT JOIN), modelagem N:N (book_authors) e persistência estruturada de erros de raspagem no PostgreSQL/MySQL.",
+    "en": "Mastering INNER/LEFT JOIN analytics, N:N book_authors modeling, and structured audit logging of web scraping results in PostgreSQL/MySQL."
+  },
+  "stack": [
+    "Python 3",
+    "Flask",
+    "PostgreSQL / MySQL",
+    "SQLAlchemy",
+    "Web Scraping",
+    "SQLite WASM"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2025/pybooks.json",
+  "supportsMobileToggle": false,
+  "sqlSandbox": {
+    "schemaName": "pybooks_db.sqlite (PyBooks TP2 + TP3 + TP5)",
+    "setupSql": "\nCREATE TABLE users (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL,\n  username TEXT UNIQUE NOT NULL,\n  role TEXT NOT NULL,\n  department TEXT,\n  salary REAL DEFAULT 0.0,\n  join_date TEXT NOT NULL,\n  email TEXT,\n  active INTEGER DEFAULT 1\n);\nCREATE TABLE books (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  title TEXT NOT NULL,\n  description TEXT,\n  genre TEXT,\n  status TEXT DEFAULT 'to_read',\n  user_id INTEGER REFERENCES users(id)\n);\nCREATE TABLE scraped_pages (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  url TEXT NOT NULL UNIQUE,\n  title_extracted TEXT,\n  scraped_at TEXT,\n  status_code INTEGER,\n  success INTEGER DEFAULT 0,\n  error_message TEXT\n);\n\nINSERT INTO users (id, name, username, role, department, salary, join_date, email, active) VALUES\n  (1, 'Alice Johnson', 'alicej', 'admin', 'fiction', 5000.00, '2023-01-15', 'alice@example.com', 1),\n  (2, 'Bob Smith', 'bobs', 'user', 'non-fiction', 3000.00, '2023-02-20', 'bob@example.com', 1),\n  (3, 'Carol Davis', 'carold', 'librarian', 'tech', 4000.00, '2023-03-10', 'carol@example.com', 1),\n  (4, 'David Wilson', 'davidw', 'user', 'fiction', 2500.00, '2023-04-05', 'david@example.com', 0),\n  (5, 'Ivy Harris', 'ivyh', 'admin', 'tech', 6000.00, '2024-09-14', 'ivy@example.com', 1);\n\nINSERT INTO books (id, title, description, genre, status, user_id) VALUES\n  (1, 'O Senhor dos Anéis', 'Clássico de fantasia épica', 'Fantasy', 'read', 1),\n  (2, 'Clean Architecture', 'Design de sistemas sustentáveis', 'Tech', 'reading', 3),\n  (3, 'Database Internals', 'Motores de armazenamento e B-Trees', 'Tech', 'to_read', 5);\n\nINSERT INTO scraped_pages (url, title_extracted, scraped_at, status_code, success, error_message) VALUES\n  ('https://books.example.com/lotr', 'O Senhor dos Anéis', '2025-12-02 18:10:00', 200, 1, NULL),\n  ('https://books.example.com/db-internals', 'Database Internals', '2025-12-02 18:11:00', 200, 1, NULL),\n  ('https://books.example.com/broken', NULL, '2025-12-02 18:12:00', 404, 0, 'HTTP 404 Not Found');\n",
+    "presets": [
+      {
+        "label": {
+          "pt": "TP5 · Livros + Páginas Raspadas + Usuário",
+          "en": "TP5 · Books + Scraped Pages + User"
+        },
+        "query": "SELECT b.title, b.genre, sp.url, sp.scraped_at, u.name AS adicionado_por\nFROM books b\nJOIN scraped_pages sp ON sp.title_extracted = b.title\nJOIN users u ON b.user_id = u.id\nWHERE sp.success = 1\nORDER BY sp.scraped_at DESC;"
+      },
+      {
+        "label": {
+          "pt": "TP3 · LEFT JOIN Usuários e Livros",
+          "en": "TP3 · LEFT JOIN Users & Books"
+        },
+        "query": "SELECT u.id, u.name, u.role, COALESCE(b.title, 'Sem livros') AS livro\nFROM users u\nLEFT JOIN books b ON u.id = b.user_id\nORDER BY u.id;"
+      },
+      {
+        "label": {
+          "pt": "TP2 · Salário Médio por Cargo",
+          "en": "TP2 · Average Salary by Role"
+        },
+        "query": "SELECT role, COUNT(*) AS qtd, ROUND(AVG(salary), 2) AS avg_salary\nFROM users\nGROUP BY role\nORDER BY avg_salary DESC;"
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · App Flask & Console",
+        "en": "TP1 · Flask App & Console"
+      },
+      "objective": {
+        "pt": "CRUD inicial de livros com rotas Flask e interface CLI.",
+        "en": "Initial book CRUD with Flask routes and CLI interface."
+      },
+      "tags": [
+        "Flask",
+        "Python"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · DDL e Queries SQL",
+        "en": "TP2 · SQL DDL & Queries"
+      },
+      "objective": {
+        "pt": "Criação das tabelas users e books e 15 consultas com filtros, ORDER BY e GROUP BY.",
+        "en": "Users/books schema and 15 queries with filters, ORDER BY, and GROUP BY."
+      },
+      "tags": [
+        "SQL",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · JOINs & SQLAlchemy Dict/List",
+        "en": "TP3 · JOINs & SQLAlchemy Dict/List"
+      },
+      "objective": {
+        "pt": "Consultas INNER/LEFT/RIGHT JOIN e mapeamento ORM com SQLAlchemy.",
+        "en": "INNER/LEFT/RIGHT JOIN queries and SQLAlchemy ORM scripts."
+      },
+      "tags": [
+        "JOIN",
+        "SQLAlchemy"
+      ]
+    },
+    {
+      "id": "tp4",
+      "label": {
+        "pt": "TP4 · Upsert e Delete em Massa",
+        "en": "TP4 · Bulk Upsert & Delete"
+      },
+      "objective": {
+        "pt": "Operações em lote com SQLAlchemy para manutenção do catálogo.",
+        "en": "Batch upsert and bulk delete operations with SQLAlchemy."
+      },
+      "tags": [
+        "SQLAlchemy",
+        "Batch"
+      ]
+    },
+    {
+      "id": "tp5",
+      "label": {
+        "pt": "TP5 · Scraping & Auditoria SQL",
+        "en": "TP5 · Scraping & SQL Audit"
+      },
+      "objective": {
+        "pt": "Extrator scrapper.py integrado às tabelas scraped_pages, scraping_errors e book_authors.",
+        "en": "Web scraper integrated with scraped_pages, scraping_errors, and book_authors tables."
+      },
+      "tags": [
+        "Scraping",
+        "SQL"
+      ]
+    }
+  ]
+}
