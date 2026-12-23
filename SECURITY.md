@@ -28,11 +28,12 @@ Report suspected vulnerabilities privately using:
 
 ## Scope & Threat Model Summary
 
-Infnet Library v2 is a **100% static site (`output: "static"`)** with no backend server, no authentication database, and no user-generated content storage.
+Infnet Library v2 is a **static site (`output: "static"`)** with no backend server embedded in the build, paired with two optional, click-triggered ARM64 Docker runtimes hosted on Raspberry Pi 5 (`runner.marcosryan.com` and `turismanager.marcosryan.com`).
 
 ### In Scope
 
-- **Static application & React islands (`src/`):** XSS, unsafe URL handling, or iframe/WASM boundary bypasses in `DemoViewer.tsx` and `SqlPlayground.tsx`.
+- **Static application & React islands (`src/`):** XSS, unsafe URL handling, or iframe/WASM boundary bypasses in `DemoViewer.tsx`, `SqlPlayground.tsx`, `MermaidDiagram.tsx`, and `CodeRunnerPanel.tsx`.
+- **Opt-in RPi5 live runtimes (`runner.marcosryan.com`, `turismanager.marcosryan.com`):** Sandbox escape, CORS bypass, resource exhaustion/DoS, or frame-embedding header misconfiguration. Both stacks run hardened non-root containers with `cap_drop: ALL`, `no-new-privileges`, strict CORS allowlists, per-IP rate limiting, CPU/memory/PID/timeout caps, and CSP `frame-ancestors` restrictions (see [ADR-0005](./docs/adr/0005-rpi5-sandbox-and-live-backend-demos.md)).
 - **Published static assets (`public/demos/`, `public/code-index/`):** Accidental exposure of live API keys/tokens, unpinned third-party `<script>` tags without SRI, or sensitive config files (`settings.py`, `appsettings*.json`, `.env*`).
 - **Maintainer ingestion scripts (`scripts/`):** Arbitrary code execution during dependency installation (`npm install` without `--ignore-scripts`), insecure temporary file handling (`/tmp`), or command injection.
 

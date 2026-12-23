@@ -1,25 +1,29 @@
 # Architecture Overview
 
-Infnet Library v2 is a **zero-backend static archive** generated at build time by Astro and hydrated selectively in the browser with React 19 islands.
+Infnet Library v2 is a **static archive (`output: "static"`)** generated at build time by Astro and hydrated selectively in the browser with React 19 islands, complemented by optional click-triggered RPi5 live runtimes.
 
 ## System Flow
 
 ```mermaid
 flowchart LR
   Repos["Local Course Repos (2024-2025)"] --> Sync["scripts/sync-*-demos.sh & generate-*-catalog.py"]
-  Sync --> Works["src/content/works/*.json (60 entries)"]
+  Sync --> Works["src/content/works/*.json (61 entries)"]
   Sync --> Demos["public/demos/ (Prebuilt HTML/Vite/Expo)"]
-  Sync --> CodeIdx["public/code-index/ (56 sanitized JSONs)"]
+  Sync --> CodeIdx["public/code-index/ (57 sanitized JSONs)"]
   Works --> Astro["Astro 7.4 SSG + Zod Schema"]
   Wasm["public/wasm/sql-wasm.wasm"] --> Astro
   Demos --> Astro
   CodeIdx --> Astro
-  Astro --> Dist["dist/ (123 static pages: /pt/ & /en/)"]
+  Astro --> Dist["dist/ (125 static pages: /pt/ & /en/)"]
   Dist --> Browser["Browser Runtime"]
   Browser --> Timeline["TimelineFilter.tsx (client:load)"]
   Browser --> Viewer["DemoViewer.tsx (client:load)"]
   Viewer --> Iframe["Sandboxed iframe (/demos/...)"]
   Viewer --> Sql["SqlPlayground.tsx (sql.js WASM)"]
+  Viewer --> Mermaid["MermaidDiagram.tsx (lazy)"]
+  Viewer --> Runner["CodeRunnerPanel.tsx (opt-in)"]
+  Runner -.->|"Click to run"| RunnerAPI["runner.marcosryan.com (RPi5)"]
+  Viewer -.->|"Click to launch"| Turis["turismanager.marcosryan.com (RPi5)"]
 ```
 
 ## Core Layers
@@ -27,23 +31,26 @@ flowchart LR
 ### 1. Content & Schema Layer (`src/content.config.ts`, `src/content/works/`)
 
 - Uses Astro's `glob` content loader over `src/content/works/**/*.json`.
-- Enforces strict Zod validation for localized fields (`pt`/`en`), academic terms (`24E1`–`25E4`), assessment types (`TP`, `AT`, `PB`, `EXT`), demo statuses (`live-browser`, `planned-api-proxy`, `cataloged`), optional `testSummary`, `endpoints`, `consoleOutput`, `sqlSandbox`, and `exercises`.
+- Enforces strict Zod validation for localized fields (`pt`/`en`), academic terms (`24E1`–`25E4`), assessment types (`TP`, `AT`, `PB`, `EXT`), demo statuses (`live-browser`, `planned-api-proxy`, `cataloged`), optional `testSummary`, `endpoints`, `consoleOutput`, `sqlSandbox`, `exercises`, `mermaidDiagrams`, `codeRunner`, and `liveDemo`.
 
 ### 2. Static Routing & Internationalization (`astro.config.mjs`, `src/pages/`, `src/i18n/ui.ts`)
 
 - `astro.config.mjs` enables prefixed locale routing (`pt` default, `en` secondary).
 - `src/pages/index.astro` redirects `/` → `/pt/`.
 - `src/pages/[lang]/index.astro` prerenders `/pt/` and `/en/` timelines sorted chronologically by `date`.
-- `src/pages/[lang]/works/[id].astro` generates 120 localized detail pages (`60 works × 2 locales`).
+- `src/pages/[lang]/works/[id].astro` generates 122 localized detail pages (`61 works × 2 locales`).
 
 ### 3. Interactive Client Islands (`src/components/`)
 
-- **`TimelineFilter.tsx`**: Client-side filtering across year, term, kind, and search query.
+- **`TimelineFilter.tsx`**: Client-side 2-row filter bar across year, term, kind, and search query, with default discipline grouping, status indicator legend, and Light/Dark theme toggle support.
 - **`DemoViewer.tsx`**: Multi-tab viewer (`preview`, `sql`, `api-tests`, `code`, `notes`):
-  - Renders prebuilt static demos inside an `<iframe>` with Desktop/Tablet/Mobile viewport toggles.
-  - Lazily fetches `codeIndexUrl` JSON bundles for source browsing and clipboard copy.
+  - Renders prebuilt static demos inside an `<iframe>` with Desktop/Tablet/Mobile viewport toggles (plus `allow-modals` for interactive JS exercises).
+  - Mounts click-to-load `liveDemo` cards for containerized backend previews (e.g., `TurisManager`) with unload support.
+  - Lazily fetches `codeIndexUrl` JSON bundles for source browsing, clipboard copy, and an opt-in **Run (RPi5)** toggle when `codeRunner` is configured.
   - Simulates backend API endpoints offline using static controller/DTO metadata.
-- **`SqlPlayground.tsx`**: Dynamically imports `sql.js`, loads `/wasm/sql-wasm.wasm`, executes `setupSql` in memory, runs arbitrary user/preset SQL locally, and caps rendered table output at 200 rows per result set.
+- **`SqlPlayground.tsx`**: Dynamically imports `sql.js`, loads `/wasm/sql-wasm.wasm`, executes `setupSql` in memory, switches presets per question, runs arbitrary user/preset SQL locally, and caps rendered table output at 200 rows per result set.
+- **`MermaidDiagram.tsx`**: Lazy-loads `mermaid` v13 to render interactive ER/DER database diagrams on demand.
+- **`CodeRunnerPanel.tsx`**: Opt-in sandbox panel invoking `runner.marcosryan.com` (`Java 21`, `C# .NET 8`, `Python 3.12`) only when the user explicitly clicks Run.
 
 ### 4. Ingestion & Sanitization Pipeline (`scripts/`)
 
