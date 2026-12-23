@@ -54,7 +54,15 @@ const sqlPresetSchema = z.object({
 const sqlSandboxSchema = z.object({
   schemaName: z.string(),
   setupSql: z.string(),
+  relatedExerciseId: z.string().optional(),
   presets: z.array(sqlPresetSchema).default([]),
+});
+
+const erDiagramSchema = z.object({
+  id: z.string(),
+  label: localizedText,
+  description: localizedText.optional(),
+  mermaid: z.string(),
 });
 
 const works = defineCollection({
@@ -83,6 +91,7 @@ const works = defineCollection({
     endpoints: z.array(endpointSchema).default([]),
     consoleOutput: z.string().optional(),
     sqlSandbox: sqlSandboxSchema.optional(),
+    erDiagrams: z.array(erDiagramSchema).default([]),
     exercises: z.array(exerciseSchema).default([]),
   }),
 });

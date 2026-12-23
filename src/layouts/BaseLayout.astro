@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { GraduationCap, Globe } from 'lucide-react';
+import { GraduationCap, Globe, Moon, Sun } from 'lucide-react';
 import { ui, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -20,19 +20,29 @@ const otherLocale = locale === 'pt' ? 'EN' : 'PT';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title ? `${title} | ${t.brand}` : t.brand}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('infnet-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const isDark = saved ? saved === 'dark' : prefersDark;
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch {}
+      })();
+    </script>
   </head>
-  <body class="min-h-screen bg-[#f4f6f9] text-[#0f172a] antialiased">
-    <div class="bg-[#071f3d] px-4 py-1.5 text-xs text-[#cbd5e1]">
+  <body class="min-h-screen bg-[#f4f6f9] text-[#0f172a] antialiased transition-colors dark:bg-[#0b1120] dark:text-[#e2e8f0]">
+    <div class="bg-[#071f3d] px-4 py-1.5 text-xs text-[#cbd5e1] dark:bg-[#020617] dark:text-[#94a3b8]">
       <div class="mx-auto flex max-w-6xl items-center justify-between">
         <span>{t.institution}</span>
         <span class="hidden font-mono sm:inline">Phoenix7290</span>
       </div>
     </div>
 
-    <header class="border-b-2 border-[#1652a0] bg-[#0b2e59] text-white">
+    <header class="border-b-2 border-[#1652a0] bg-[#0b2e59] text-white dark:border-[#2563eb] dark:bg-[#0f172a]">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
         <a href={`/${locale}/`} class="flex items-center gap-3">
-          <span class="flex h-10 w-10 items-center justify-center rounded-md border border-[#3b76c4] bg-[#1652a0] text-white">
+          <span class="flex h-10 w-10 items-center justify-center rounded-md border border-[#3b76c4] bg-[#1652a0] text-white dark:border-[#3b82f6] dark:bg-[#1d4ed8]">
             <GraduationCap className="h-5 w-5" />
           </span>
           <div>
@@ -41,13 +51,26 @@ const otherLocale = locale === 'pt' ? 'EN' : 'PT';
           </div>
         </a>
 
-        <a
-          href={switchHref}
-          class="inline-flex items-center gap-1.5 rounded-md border border-[#3b76c4] bg-[#103d75] px-3 py-1.5 font-mono text-xs font-semibold text-white transition hover:bg-[#1652a0]"
-        >
-          <Globe className="h-3.5 w-3.5" />
-          {otherLocale}
-        </a>
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label={t.toggleTheme}
+            title={t.toggleTheme}
+            class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#3b76c4] bg-[#103d75] text-white transition hover:bg-[#1652a0] dark:border-[#334155] dark:bg-[#1e293b] dark:text-[#facc15] dark:hover:bg-[#334155]"
+          >
+            <Moon className="h-3.5 w-3.5 dark:hidden" />
+            <Sun className="hidden h-3.5 w-3.5 dark:block" />
+          </button>
+
+          <a
+            href={switchHref}
+            class="inline-flex items-center gap-1.5 rounded-md border border-[#3b76c4] bg-[#103d75] px-3 py-1.5 font-mono text-xs font-semibold text-white transition hover:bg-[#1652a0] dark:border-[#334155] dark:bg-[#1e293b] dark:hover:bg-[#334155]"
+          >
+            <Globe className="h-3.5 w-3.5" />
+            {otherLocale}
+          </a>
+        </div>
       </div>
     </header>
 
@@ -55,11 +78,24 @@ const otherLocale = locale === 'pt' ? 'EN' : 'PT';
       <slot />
     </main>
 
-    <footer class="mt-12 border-t border-[#d5dce6] bg-white py-5 text-xs text-[#475569]">
+    <footer class="mt-12 border-t border-[#d5dce6] bg-white py-5 text-xs text-[#475569] dark:border-[#1e293b] dark:bg-[#0f172a] dark:text-[#94a3b8]">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4">
         <span>{t.brand} — {t.institution}</span>
         <span>{t.tagline}</span>
       </div>
     </footer>
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const isDark = !document.documentElement.classList.contains('dark');
+          document.documentElement.classList.toggle('dark', isDark);
+          try {
+            localStorage.setItem('infnet-theme', isDark ? 'dark' : 'light');
+          } catch {}
+        });
+      })();
+    </script>
   </body>
 </html>

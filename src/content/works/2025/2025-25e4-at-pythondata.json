@@ -41,6 +41,7 @@
   "supportsMobileToggle": false,
   "sqlSandbox": {
     "schemaName": "pipeline.db (AT-PythonData ex09_sql.py)",
+    "relatedExerciseId": "ex09",
     "setupSql": "\nCREATE TABLE tabela_scraping (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  categoria TEXT NOT NULL,\n  conteudo TEXT NOT NULL,\n  origem TEXT NOT NULL\n);\n\nINSERT INTO tabela_scraping (categoria, conteudo, origem) VALUES\n  ('Platforms', 'Arcade video game, Game console, Home console, Handheld console, Linux, Mac, Virtual reality game', 'dados_scraping.json'),\n  ('Genres', 'Action, Platformer, Shooter, Action-adventure, Adventure, Casual, Role-playing, Simulation, Strategy', 'dados_scraping.json'),\n  ('Lists', 'Arcade games, Highest-grossing, Best-selling games, Game of the Year, Negative reception', 'dados_scraping.json'),\n  ('Development', 'Producer, Developer, Designer, Artist, Programmer, Level design, Engine, AI, Graphics, Testing', 'dados_scraping.json'),\n  ('Related', 'Adaptations, History', 'dados_scraping.json');\n",
     "presets": [
       {

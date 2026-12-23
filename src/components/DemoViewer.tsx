@@ -8,7 +8,9 @@ import {
   Eye,
   FileText,
   FlaskConical,
+  Info,
   Monitor,
+  Network,
   Play,
   Smartphone,
   Tablet,
@@ -16,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ui, type Locale } from '../i18n/ui';
 import SqlPlayground, { type SqlPreset } from './SqlPlayground';
+import MermaidDiagram, { type ErDiagramItem } from './MermaidDiagram';
 
 interface Localized {
   pt: string;
@@ -61,36 +64,43 @@ export interface DemoViewerProps {
   demoEntryUrl?: string;
   codeIndexUrl?: string;
   supportsMobileToggle: boolean;
+  allowModals?: boolean;
   testSummary?: TestSummaryItem;
   endpoints?: EndpointItem[];
   consoleOutput?: string;
   sqlSandbox?: {
     schemaName: string;
     setupSql: string;
+    relatedExerciseId?: string;
     presets: SqlPreset[];
   };
+  erDiagrams?: ErDiagramItem[];
   exercises: ExerciseItem[];
 }
 
-type TabKey = 'preview' | 'sql' | 'api-tests' | 'code' | 'notes';
+type TabKey = 'preview' | 'sql' | 'er-diagram' | 'api-tests' | 'code' | 'notes';
 type ViewportKey = 'desktop' | 'tablet' | 'mobile';
 
 export default function DemoViewer(props: DemoViewerProps) {
   const t = ui[props.locale];
   const hasExercises = props.exercises.length > 0;
   const endpoints = props.endpoints || [];
+  const erDiagrams = props.erDiagrams || [];
   const hasSqlSandbox = Boolean(props.sqlSandbox);
+  const hasErDiagrams = erDiagrams.length > 0;
   const hasBackendArtifact = Boolean(
     props.testSummary || endpoints.length > 0 || props.consoleOutput,
   );
   const defaultTab: TabKey =
     props.demoStatus !== 'cataloged'
       ? 'preview'
-      : hasSqlSandbox
-        ? 'sql'
-        : hasBackendArtifact
-          ? 'api-tests'
-          : 'notes';
+      : hasErDiagrams
+        ? 'er-diagram'
+        : hasSqlSandbox
+          ? 'sql'
+          : hasBackendArtifact
+            ? 'api-tests'
+            : 'notes';
 
   const [selectedExId, setSelectedExId] = useState<string>(
     hasExercises ? props.exercises[0].id : 'overview',
@@ -138,6 +148,13 @@ export default function DemoViewer(props: DemoViewerProps) {
     } catch {}
   };
 
+  const handleSelectExercise = (exId: string) => {
+    setSelectedExId(exId);
+    if (tab === 'sql' && props.sqlSandbox?.relatedExerciseId !== exId) {
+      setTab('code');
+    }
+  };
+
   const frameStyle: React.CSSProperties =
     viewport === 'mobile'
       ? { width: '375px', height: '667px' }
@@ -145,11 +162,18 @@ export default function DemoViewer(props: DemoViewerProps) {
         ? { width: '768px', height: '640px' }
         : { width: '100%', height: '620px' };
 
+  const tabClass = (key: TabKey) =>
+    `inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+      tab === key
+        ? 'border-[#1652a0] bg-[#1652a0] text-white'
+        : 'border-transparent text-[#475569] hover:bg-white hover:text-[#0b2e59] dark:text-[#94a3b8] dark:hover:bg-[#1e293b] dark:hover:text-[#f1f5f9]'
+    }`;
+
   return (
     <div className="space-y-4">
       {hasExercises && (
-        <div className="rounded-lg border border-[#d5dce6] bg-white p-4">
-          <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0b2e59]">
+        <div className="rounded-lg border border-[#d5dce6] bg-white p-4 dark:border-[#1e293b] dark:bg-[#0f172a]">
+          <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#e2e8f0]">
             {t.selectExercise} ({props.exercises.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -159,11 +183,11 @@ export default function DemoViewer(props: DemoViewerProps) {
                 <button
                   key={ex.id}
                   type="button"
-                  onClick={() => setSelectedExId(ex.id)}
+                  onClick={() => handleSelectExercise(ex.id)}
                   className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'border-[#0b2e59] bg-[#0b2e59] text-white'
-                      : 'border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#1652a0] hover:bg-white'
+                      ? 'border-[#0b2e59] bg-[#0b2e59] text-white dark:border-[#2563eb] dark:bg-[#2563eb]'
+                      : 'border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#1652a0] hover:bg-white dark:border-[#334155] dark:bg-[#1e293b] dark:text-[#cbd5e1] dark:hover:border-[#60a5fa] dark:hover:bg-[#334155]'
                   }`}
                 >
                   {ex.label[props.locale]}
@@ -172,39 +196,56 @@ export default function DemoViewer(props: DemoViewerProps) {
             })}
           </div>
           {activeExercise && (
-            <p className="mt-3 border-t border-[#e2e8f0] pt-3 text-sm text-[#334155]">
-              {activeExercise.objective[props.locale]}
-            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] pt-3 dark:border-[#1e293b]">
+              <p className="text-sm text-[#334155] dark:text-[#cbd5e1]">
+                {activeExercise.objective[props.locale]}
+              </p>
+              {props.sqlSandbox?.relatedExerciseId &&
+                activeExercise.id === props.sqlSandbox.relatedExerciseId &&
+                tab !== 'sql' && (
+                  <button
+                    type="button"
+                    onClick={() => setTab('sql')}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#1652a0] bg-[#eff6ff] px-3 py-1.5 text-xs font-semibold text-[#1652a0] transition hover:bg-[#1652a0] hover:text-white dark:border-[#60a5fa] dark:bg-[#172554] dark:text-[#93c5fd] dark:hover:bg-[#1d4ed8] dark:hover:text-white"
+                  >
+                    <Database className="h-3.5 w-3.5" />
+                    {t.openSqlForExercise}
+                  </button>
+                )}
+            </div>
           )}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-lg border border-[#d5dce6] bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5dce6] bg-[#f8fafc] px-4 py-2.5">
+      <div className="overflow-hidden rounded-lg border border-[#d5dce6] bg-white dark:border-[#1e293b] dark:bg-[#0f172a]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5dce6] bg-[#f8fafc] px-4 py-2.5 dark:border-[#1e293b] dark:bg-[#1e293b]/70">
           <div className="flex flex-wrap items-center gap-1.5">
-            {(props.demoStatus !== 'cataloged' || (!hasBackendArtifact && !hasSqlSandbox)) && (
+            {(props.demoStatus !== 'cataloged' ||
+              (!hasBackendArtifact && !hasSqlSandbox && !hasErDiagrams)) && (
               <button
                 type="button"
                 onClick={() => setTab('preview')}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                  tab === 'preview'
-                    ? 'border-[#1652a0] bg-[#1652a0] text-white'
-                    : 'border-transparent text-[#475569] hover:bg-white hover:text-[#0b2e59]'
-                }`}
+                className={tabClass('preview')}
               >
                 <Eye className="h-3.5 w-3.5" />
                 {t.tabPreview}
+              </button>
+            )}
+            {hasErDiagrams && (
+              <button
+                type="button"
+                onClick={() => setTab('er-diagram')}
+                className={tabClass('er-diagram')}
+              >
+                <Network className="h-3.5 w-3.5" />
+                {t.tabErDiagram}
               </button>
             )}
             {hasSqlSandbox && (
               <button
                 type="button"
                 onClick={() => setTab('sql')}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                  tab === 'sql'
-                    ? 'border-[#1652a0] bg-[#1652a0] text-white'
-                    : 'border-transparent text-[#475569] hover:bg-white hover:text-[#0b2e59]'
-                }`}
+                className={tabClass('sql')}
               >
                 <Database className="h-3.5 w-3.5" />
                 {t.tabSqlSandbox}
@@ -214,11 +255,7 @@ export default function DemoViewer(props: DemoViewerProps) {
               <button
                 type="button"
                 onClick={() => setTab('api-tests')}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                  tab === 'api-tests'
-                    ? 'border-[#1652a0] bg-[#1652a0] text-white'
-                    : 'border-transparent text-[#475569] hover:bg-white hover:text-[#0b2e59]'
-                }`}
+                className={tabClass('api-tests')}
               >
                 <FlaskConical className="h-3.5 w-3.5" />
                 {t.tabApiTests}
@@ -228,11 +265,7 @@ export default function DemoViewer(props: DemoViewerProps) {
               <button
                 type="button"
                 onClick={() => setTab('code')}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                  tab === 'code'
-                    ? 'border-[#1652a0] bg-[#1652a0] text-white'
-                    : 'border-transparent text-[#475569] hover:bg-white hover:text-[#0b2e59]'
-                }`}
+                className={tabClass('code')}
               >
                 <Code2 className="h-3.5 w-3.5" />
                 {t.tabCode}
@@ -241,11 +274,7 @@ export default function DemoViewer(props: DemoViewerProps) {
             <button
               type="button"
               onClick={() => setTab('notes')}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
-                tab === 'notes'
-                  ? 'border-[#1652a0] bg-[#1652a0] text-white'
-                  : 'border-transparent text-[#475569] hover:bg-white hover:text-[#0b2e59]'
-              }`}
+              className={tabClass('notes')}
             >
               <FileText className="h-3.5 w-3.5" />
               {t.tabNotes}
@@ -253,39 +282,42 @@ export default function DemoViewer(props: DemoViewerProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            {tab === 'preview' && props.supportsMobileToggle && activeDemoUrl && props.demoStatus !== 'cataloged' && (
-              <div className="flex items-center rounded-md border border-[#cbd5e1] bg-white p-0.5">
-                {(
-                  [
-                    ['desktop', Monitor, t.viewportDesktop],
-                    ['tablet', Tablet, t.viewportTablet],
-                    ['mobile', Smartphone, t.viewportMobile],
-                  ] as const
-                ).map(([key, Icon, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    title={label}
-                    onClick={() => setViewport(key)}
-                    className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition ${
-                      viewport === key
-                        ? 'bg-[#eff6ff] text-[#1652a0]'
-                        : 'text-[#475569] hover:text-[#0b2e59]'
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+            {tab === 'preview' &&
+              props.supportsMobileToggle &&
+              activeDemoUrl &&
+              props.demoStatus !== 'cataloged' && (
+                <div className="flex items-center rounded-md border border-[#cbd5e1] bg-white p-0.5 dark:border-[#334155] dark:bg-[#0f172a]">
+                  {(
+                    [
+                      ['desktop', Monitor, t.viewportDesktop],
+                      ['tablet', Tablet, t.viewportTablet],
+                      ['mobile', Smartphone, t.viewportMobile],
+                    ] as const
+                  ).map(([key, Icon, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      title={label}
+                      onClick={() => setViewport(key)}
+                      className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition ${
+                        viewport === key
+                          ? 'bg-[#eff6ff] text-[#1652a0] dark:bg-[#1e3a8a]/60 dark:text-[#93c5fd]'
+                          : 'text-[#475569] hover:text-[#0b2e59] dark:text-[#94a3b8] dark:hover:text-[#f1f5f9]'
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">{label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
 
             {activeDemoUrl && props.demoStatus !== 'cataloged' && (
               <a
                 href={activeDemoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0]"
+                className="inline-flex items-center gap-1 rounded-md border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#0f172a] dark:text-[#e2e8f0] dark:hover:border-[#60a5fa]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 {t.openNewTab}
@@ -295,22 +327,38 @@ export default function DemoViewer(props: DemoViewerProps) {
         </div>
 
         {tab === 'preview' && (
-          <div className="flex justify-center bg-[#eef2f7] p-4">
-            {props.demoStatus !== 'cataloged' && activeDemoUrl ? (
-              <iframe
-                key={activeDemoUrl}
-                src={activeDemoUrl}
-                title={props.title}
-                style={frameStyle}
-                className="max-w-full rounded-md border border-[#cbd5e1] bg-white transition-all duration-200"
-                sandbox="allow-scripts allow-forms allow-same-origin"
-              />
-            ) : (
-              <div className="max-w-lg py-16 text-center text-sm text-[#475569]">
-                {t.noLiveDemoYet}
+          <div className="space-y-3 bg-[#eef2f7] p-4 dark:bg-[#020617]">
+            {props.allowModals && props.demoStatus !== 'cataloged' && activeDemoUrl && (
+              <div className="flex items-center gap-2 rounded-md border border-[#fcd34d] bg-[#fffbeb] px-3 py-2 text-xs text-[#92400e] dark:border-[#92400e] dark:bg-[#451a03]/50 dark:text-[#fcd34d]">
+                <Info className="h-3.5 w-3.5 shrink-0" />
+                <span>{t.jsModalsNotice}</span>
               </div>
             )}
+            <div className="flex justify-center">
+              {props.demoStatus !== 'cataloged' && activeDemoUrl ? (
+                <iframe
+                  key={activeDemoUrl}
+                  src={activeDemoUrl}
+                  title={props.title}
+                  style={frameStyle}
+                  className="max-w-full rounded-md border border-[#cbd5e1] bg-white transition-all duration-200 dark:border-[#334155]"
+                  sandbox={
+                    props.allowModals
+                      ? 'allow-scripts allow-forms allow-same-origin allow-modals'
+                      : 'allow-scripts allow-forms allow-same-origin'
+                  }
+                />
+              ) : (
+                <div className="max-w-lg py-16 text-center text-sm text-[#475569] dark:text-[#94a3b8]">
+                  {t.noLiveDemoYet}
+                </div>
+              )}
+            </div>
           </div>
+        )}
+
+        {tab === 'er-diagram' && hasErDiagrams && (
+          <MermaidDiagram locale={props.locale} diagrams={erDiagrams} />
         )}
 
         {tab === 'sql' && props.sqlSandbox && (
@@ -318,51 +366,60 @@ export default function DemoViewer(props: DemoViewerProps) {
             locale={props.locale}
             schemaName={props.sqlSandbox.schemaName}
             setupSql={props.sqlSandbox.setupSql}
+            relatedExerciseId={props.sqlSandbox.relatedExerciseId}
             presets={props.sqlSandbox.presets}
           />
         )}
 
         {tab === 'api-tests' && hasBackendArtifact && (
-          <div className="space-y-6 bg-white p-6">
+          <div className="space-y-6 bg-white p-6 dark:bg-[#0f172a]">
             {props.testSummary && (
-              <div className="rounded-lg border border-[#d5dce6] bg-[#f8fafc] p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5">
-                  <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b2e59]">
-                    <FlaskConical className="h-4 w-4 text-[#1652a0]" />
+              <div className="rounded-lg border border-[#d5dce6] bg-[#f8fafc] p-4 dark:border-[#334155] dark:bg-[#1e293b]/50">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5 dark:border-[#334155]">
+                  <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#f1f5f9]">
+                    <FlaskConical className="h-4 w-4 text-[#1652a0] dark:text-[#60a5fa]" />
                     {t.testSuiteTitle}
                   </h3>
-                  <span className="font-mono text-xs font-semibold text-[#1652a0]">
+                  <span className="font-mono text-xs font-semibold text-[#1652a0] dark:text-[#60a5fa]">
                     {t.testsRunnerLabel}: {props.testSummary.runner}
                   </span>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded border border-[#d5dce6] bg-white px-3 py-2">
-                    <div className="text-[11px] font-medium text-[#64748b]">{t.testsTotalLabel}</div>
-                    <div className="font-mono text-lg font-bold text-[#0b2e59]">
+                  <div className="rounded border border-[#d5dce6] bg-white px-3 py-2 dark:border-[#334155] dark:bg-[#0f172a]">
+                    <div className="text-[11px] font-medium text-[#64748b] dark:text-[#94a3b8]">
+                      {t.testsTotalLabel}
+                    </div>
+                    <div className="font-mono text-lg font-bold text-[#0b2e59] dark:text-[#f1f5f9]">
                       {props.testSummary.total}
                     </div>
                   </div>
-                  <div className="rounded border border-[#a7f3d0] bg-[#ecfdf5] px-3 py-2">
-                    <div className="text-[11px] font-medium text-[#065f46]">{t.testsPassedLabel}</div>
-                    <div className="font-mono text-lg font-bold text-[#065f46]">
+                  <div className="rounded border border-[#a7f3d0] bg-[#ecfdf5] px-3 py-2 dark:border-[#065f46] dark:bg-[#064e3b]/40">
+                    <div className="text-[11px] font-medium text-[#065f46] dark:text-[#6ee7b7]">
+                      {t.testsPassedLabel}
+                    </div>
+                    <div className="font-mono text-lg font-bold text-[#065f46] dark:text-[#6ee7b7]">
                       {props.testSummary.passed}
                     </div>
                   </div>
-                  <div className="rounded border border-[#cbd5e1] bg-white px-3 py-2">
-                    <div className="text-[11px] font-medium text-[#64748b]">{t.testsFailedLabel}</div>
-                    <div className="font-mono text-lg font-bold text-[#334155]">
+                  <div className="rounded border border-[#cbd5e1] bg-white px-3 py-2 dark:border-[#334155] dark:bg-[#0f172a]">
+                    <div className="text-[11px] font-medium text-[#64748b] dark:text-[#94a3b8]">
+                      {t.testsFailedLabel}
+                    </div>
+                    <div className="font-mono text-lg font-bold text-[#334155] dark:text-[#e2e8f0]">
                       {props.testSummary.failed ?? 0}
                     </div>
                   </div>
-                  <div className="rounded border border-[#cbd5e1] bg-white px-3 py-2">
-                    <div className="text-[11px] font-medium text-[#64748b]">{t.testsErrorsLabel}</div>
-                    <div className="font-mono text-lg font-bold text-[#334155]">
+                  <div className="rounded border border-[#cbd5e1] bg-white px-3 py-2 dark:border-[#334155] dark:bg-[#0f172a]">
+                    <div className="text-[11px] font-medium text-[#64748b] dark:text-[#94a3b8]">
+                      {t.testsErrorsLabel}
+                    </div>
+                    <div className="font-mono text-lg font-bold text-[#334155] dark:text-[#e2e8f0]">
                       {props.testSummary.errors ?? 0}
                     </div>
                   </div>
                 </div>
                 {props.testSummary.note && (
-                  <p className="mt-3 text-xs leading-relaxed text-[#475569]">
+                  <p className="mt-3 text-xs leading-relaxed text-[#475569] dark:text-[#cbd5e1]">
                     {props.testSummary.note[props.locale]}
                   </p>
                 )}
@@ -370,12 +427,12 @@ export default function DemoViewer(props: DemoViewerProps) {
             )}
 
             {endpoints.length > 0 && (
-              <div className="rounded-lg border border-[#d5dce6] bg-white p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b2e59]">
+              <div className="rounded-lg border border-[#d5dce6] bg-white p-4 dark:border-[#334155] dark:bg-[#1e293b]/40">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2.5 dark:border-[#334155]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#f1f5f9]">
                     {t.endpointsTitle}
                   </h3>
-                  <span className="rounded border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[11px] font-medium text-[#1e40af]">
+                  <span className="rounded border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 text-[11px] font-medium text-[#1e40af] dark:border-[#1e3a8a] dark:bg-[#172554]/60 dark:text-[#93c5fd]">
                     {t.simulatedOfflineBadge}
                   </span>
                 </div>
@@ -391,8 +448,8 @@ export default function DemoViewer(props: DemoViewerProps) {
                       }}
                       className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-xs font-semibold transition ${
                         selectedEndpointIdx === idx
-                          ? 'border-[#0b2e59] bg-[#0b2e59] text-white'
-                          : 'border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#1652a0]'
+                          ? 'border-[#0b2e59] bg-[#0b2e59] text-white dark:border-[#2563eb] dark:bg-[#2563eb]'
+                          : 'border-[#cbd5e1] bg-[#f8fafc] text-[#334155] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#0f172a] dark:text-[#cbd5e1] dark:hover:border-[#60a5fa]'
                       }`}
                     >
                       <span className="rounded bg-[#1652a0] px-1.5 py-0.5 text-[10px] font-bold text-white">
@@ -404,15 +461,15 @@ export default function DemoViewer(props: DemoViewerProps) {
                 </div>
 
                 {endpoints[selectedEndpointIdx] && (
-                  <div className="mt-4 space-y-3 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-4">
+                  <div className="mt-4 space-y-3 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-4 dark:border-[#334155] dark:bg-[#0f172a]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs leading-relaxed text-[#334155]">
+                      <p className="text-xs leading-relaxed text-[#334155] dark:text-[#cbd5e1]">
                         {endpoints[selectedEndpointIdx].description[props.locale]}
                       </p>
                       <button
                         type="button"
                         onClick={() => setSimulatedIdx(selectedEndpointIdx)}
-                        className="inline-flex items-center gap-1.5 rounded-md bg-[#1652a0] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0b2e59]"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#1652a0] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0b2e59] dark:bg-[#1d4ed8] dark:hover:bg-[#2563eb]"
                       >
                         <Play className="h-3.5 w-3.5" />
                         {t.simulateRequest}
@@ -421,10 +478,10 @@ export default function DemoViewer(props: DemoViewerProps) {
 
                     {endpoints[selectedEndpointIdx].samplePayload && (
                       <div>
-                        <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                        <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94a3b8]">
                           {t.requestPayloadLabel}
                         </div>
-                        <pre className="overflow-auto rounded bg-[#0f172a] p-3 font-mono text-xs text-[#e2e8f0]">
+                        <pre className="overflow-auto rounded bg-[#0f172a] p-3 font-mono text-xs text-[#e2e8f0] dark:bg-[#020617]">
                           <code>{endpoints[selectedEndpointIdx].samplePayload}</code>
                         </pre>
                       </div>
@@ -432,13 +489,13 @@ export default function DemoViewer(props: DemoViewerProps) {
 
                     {simulatedIdx === selectedEndpointIdx && (
                       <div>
-                        <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#065f46]">
+                        <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#065f46] dark:text-[#6ee7b7]">
                           <span>{t.responseBodyLabel}</span>
-                          <span className="rounded bg-[#ecfdf5] px-1.5 py-0.5 font-mono text-[#065f46]">
+                          <span className="rounded bg-[#ecfdf5] px-1.5 py-0.5 font-mono text-[#065f46] dark:bg-[#064e3b] dark:text-[#6ee7b7]">
                             HTTP {endpoints[selectedEndpointIdx].statusCode ?? 200}
                           </span>
                         </div>
-                        <pre className="overflow-auto rounded bg-[#0f172a] p-3 font-mono text-xs text-[#a7f3d0]">
+                        <pre className="overflow-auto rounded bg-[#0f172a] p-3 font-mono text-xs text-[#a7f3d0] dark:bg-[#020617]">
                           <code>{endpoints[selectedEndpointIdx].sampleResponse}</code>
                         </pre>
                       </div>
@@ -449,12 +506,12 @@ export default function DemoViewer(props: DemoViewerProps) {
             )}
 
             {props.consoleOutput && (
-              <div className="rounded-lg border border-[#d5dce6] bg-white p-4">
-                <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b2e59]">
-                  <Terminal className="h-4 w-4 text-[#1652a0]" />
+              <div className="rounded-lg border border-[#d5dce6] bg-white p-4 dark:border-[#334155] dark:bg-[#1e293b]/40">
+                <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#f1f5f9]">
+                  <Terminal className="h-4 w-4 text-[#1652a0] dark:text-[#60a5fa]" />
                   {t.consoleOutputTitle}
                 </h3>
-                <pre className="max-h-[360px] overflow-auto rounded bg-[#0f172a] p-4 font-mono text-xs leading-relaxed text-[#e2e8f0]">
+                <pre className="max-h-[360px] overflow-auto rounded bg-[#0f172a] p-4 font-mono text-xs leading-relaxed text-[#e2e8f0] dark:bg-[#020617]">
                   <code>{props.consoleOutput}</code>
                 </pre>
               </div>
@@ -463,10 +520,10 @@ export default function DemoViewer(props: DemoViewerProps) {
         )}
 
         {tab === 'code' && (
-          <div className="bg-white">
+          <div className="bg-white dark:bg-[#0f172a]">
             {fileNames.length > 0 ? (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] bg-[#f8fafc] px-4 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] bg-[#f8fafc] px-4 py-2 dark:border-[#1e293b] dark:bg-[#1e293b]/60">
                   <div className="flex flex-wrap gap-1.5">
                     {fileNames.map((fn) => (
                       <button
@@ -475,8 +532,8 @@ export default function DemoViewer(props: DemoViewerProps) {
                         onClick={() => setActiveFile(fn)}
                         className={`rounded border px-2.5 py-1 font-mono text-xs font-medium ${
                           activeFile === fn
-                            ? 'border-[#0b2e59] bg-[#0b2e59] text-white'
-                            : 'border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1652a0]'
+                            ? 'border-[#0b2e59] bg-[#0b2e59] text-white dark:border-[#2563eb] dark:bg-[#2563eb]'
+                            : 'border-[#cbd5e1] bg-white text-[#334155] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#0f172a] dark:text-[#cbd5e1] dark:hover:border-[#60a5fa]'
                         }`}
                       >
                         {fn}
@@ -486,39 +543,48 @@ export default function DemoViewer(props: DemoViewerProps) {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 rounded border border-[#cbd5e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0]"
+                    className="inline-flex items-center gap-1 rounded border border-[#cbd5e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#0f172a] dark:text-[#e2e8f0] dark:hover:border-[#60a5fa]"
                   >
-                    {copied ? <Check className="h-3.5 w-3.5 text-[#059669]" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-[#059669] dark:text-[#34d399]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
                     {copied ? t.copied : t.copyCode}
                   </button>
                 </div>
-                <pre className="max-h-[540px] overflow-auto bg-[#0f172a] p-4 font-mono text-xs leading-relaxed text-[#e2e8f0]">
+                <pre className="max-h-[540px] overflow-auto bg-[#0f172a] p-4 font-mono text-xs leading-relaxed text-[#e2e8f0] dark:bg-[#020617]">
                   <code>{currentCode}</code>
                 </pre>
               </>
             ) : (
-              <div className="p-8 text-center text-sm text-[#64748b]">...</div>
+              <div className="p-8 text-center text-sm text-[#64748b] dark:text-[#94a3b8]">...</div>
             )}
           </div>
         )}
 
         {tab === 'notes' && (
-          <div className="space-y-5 bg-white p-6">
+          <div className="space-y-5 bg-white p-6 dark:bg-[#0f172a]">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#1652a0]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#1652a0] dark:text-[#60a5fa]">
                 {t.technicalObjective}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#0f172a]">{props.objective}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#0f172a] dark:text-[#f1f5f9]">
+                {props.objective}
+              </p>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b2e59]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#e2e8f0]">
                 {t.whatLearned}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#334155]">{props.learned}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1]">
+                {props.learned}
+              </p>
             </div>
-            <div className="flex flex-wrap gap-6 border-t border-[#e2e8f0] pt-4 text-xs text-[#475569]">
+            <div className="flex flex-wrap gap-6 border-t border-[#e2e8f0] pt-4 text-xs text-[#475569] dark:border-[#1e293b] dark:text-[#94a3b8]">
               <span>
-                {t.dateLabel}: <strong className="font-mono text-[#0b2e59]">{props.date}</strong>
+                {t.dateLabel}:{' '}
+                <strong className="font-mono text-[#0b2e59] dark:text-[#f1f5f9]">{props.date}</strong>
               </span>
               <span>
                 {t.sourceRepo}:{' '}
@@ -526,7 +592,7 @@ export default function DemoViewer(props: DemoViewerProps) {
                   href={props.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono font-semibold text-[#1652a0] underline hover:text-[#0b2e59]"
+                  className="font-mono font-semibold text-[#1652a0] underline hover:text-[#0b2e59] dark:text-[#60a5fa] dark:hover:text-[#93c5fd]"
                 >
                   {props.repoName}
                 </a>

@@ -66,5 +66,43 @@
       }
     ]
   },
+  "erDiagrams": [
+    {
+      "id": "locadora",
+      "label": {
+        "pt": "Locadora de Veículos (AT DR3)",
+        "en": "Car Rental (AT DR3)"
+      },
+      "description": {
+        "pt": "Modelo relacional com tabela associativa N:N (LOCACAO_SEGURO) separando reserva prévia e locação efetivada.",
+        "en": "Relational model with N:N junction table (LOCACAO_SEGURO) separating prior bookings from active rentals."
+      },
+      "mermaid": "erDiagram\n    CLIENTE ||--o{ RESERVA : realiza\n    CARRO ||--o{ RESERVA : reservado_em\n    CLIENTE ||--o{ LOCACAO : contrata\n    CARRO ||--o{ LOCACAO : alugado_em\n    RESERVA ||--o| LOCACAO : origina\n    LOCACAO ||--o{ LOCACAO_SEGURO : inclui\n    SEGURO ||--o{ LOCACAO_SEGURO : aplicado_em\n    LOCACAO ||--o{ PAGAMENTO : quitada_por\n\n    CLIENTE {\n        int id_cliente PK\n        varchar nome\n        varchar cpf UK\n        varchar cnh UK\n        varchar telefone\n        varchar email UK\n    }\n    CARRO {\n        int id_carro PK\n        varchar placa UK\n        varchar modelo\n        varchar marca\n        int ano\n        varchar categoria\n        decimal preco_diaria\n        boolean disponivel\n    }\n    RESERVA {\n        int id_reserva PK\n        timestamp data_reserva\n        date data_inicio_desejada\n        date data_fim_desejada\n        varchar status\n        int id_cliente FK\n        int id_carro FK\n    }\n    LOCACAO {\n        int id_locacao PK\n        timestamp data_inicio\n        timestamp data_fim_prevista\n        timestamp data_devolucao\n        decimal valor_total\n        varchar status\n        int id_cliente FK\n        int id_carro FK\n        int id_reserva FK\n    }\n    SEGURO {\n        int id_seguro PK\n        varchar nome\n        text descricao\n        decimal preco_adicional\n    }\n    LOCACAO_SEGURO {\n        int id_locacao PK,FK\n        int id_seguro PK,FK\n    }\n    PAGAMENTO {\n        int id_pagamento PK\n        decimal valor_pago\n        timestamp data_pagamento\n        varchar metodo\n        int id_locacao FK\n    }"
+    },
+    {
+      "id": "clinica",
+      "label": {
+        "pt": "Clínica Médica (TP1)",
+        "en": "Medical Clinic (TP1)"
+      },
+      "description": {
+        "pt": "Modelagem conceitual e lógica de agendamentos entre pacientes, médicos, especialidades e salas.",
+        "en": "Conceptual and logical scheduling model linking patients, doctors, specialties, and rooms."
+      },
+      "mermaid": "erDiagram\n    PACIENTE ||--o{ CONSULTA : agenda\n    MEDICO ||--o{ CONSULTA : atende\n    SALA ||--o{ CONSULTA : aloca\n    ESPECIALIDADE ||--o{ MEDICO : define\n\n    PACIENTE {\n        int id PK\n        varchar nome\n        varchar cpf\n        date data_nascimento\n        varchar telefone\n        text endereco\n        timestamp cadastrado_em\n    }\n    MEDICO {\n        int id PK\n        varchar nome\n        varchar crm\n        int id_especialidade FK\n        varchar telefone\n        timestamp contratado_em\n    }\n    ESPECIALIDADE {\n        int id PK\n        varchar nome\n        text descricao\n    }\n    CONSULTA {\n        int id PK\n        date data\n        time hora\n        text observacoes\n        int id_medico FK\n        int id_paciente FK\n        int id_sala FK\n        timestamp criado_quando\n    }\n    SALA {\n        int id PK\n        int numero\n        int andar\n        varchar tipo\n    }"
+    },
+    {
+      "id": "livraria",
+      "label": {
+        "pt": "Livraria (AT)",
+        "en": "Bookstore (AT)"
+      },
+      "description": {
+        "pt": "Esquema normalizado de pedidos com itens de pedido preservando o preço unitário no momento da compra.",
+        "en": "Normalized order schema with line items capturing unit price at purchase time."
+      },
+      "mermaid": "erDiagram\n    CLIENTE ||--o{ PEDIDO : faz\n    PEDIDO ||--|{ ITEM_PEDIDO : contem\n    LIVRO ||--o{ ITEM_PEDIDO : vendido_em\n\n    LIVRO {\n        int id_livro PK\n        varchar titulo\n        varchar autor\n        decimal preco\n    }\n    CLIENTE {\n        int id_cliente PK\n        varchar name\n        varchar email\n    }\n    PEDIDO {\n        int id_pedido PK\n        date data_pedido\n        decimal valor_total\n        int id_cliente FK\n    }\n    ITEM_PEDIDO {\n        int id_pedido FK\n        int id_livro FK\n        int quantidade\n        decimal preco_unitario\n    }"
+    }
+  ],
   "exercises": []
 }

@@ -21,6 +21,7 @@ const otherLang: Locale = lang === 'pt' ? 'en' : 'pt';
 const t = ui[lang];
 const { entry } = Astro.props;
 const d = entry.data;
+const allowModals = d.id.includes('-js1-') || d.id.includes('-js2-');
 ---
 
 <BaseLayout
@@ -28,38 +29,38 @@ const d = entry.data;
   title={d.title[lang]}
   switchHref={`/${otherLang}/works/${d.id}/`}
 >
-  <div class="mb-6 rounded-lg border border-[#d5dce6] bg-white p-6">
+  <div class="mb-6 rounded-lg border border-[#d5dce6] bg-white p-6 dark:border-[#1e293b] dark:bg-[#0f172a]">
     <a
       href={`/${lang}/`}
-      class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1652a0] hover:text-[#0b2e59]"
+      class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1652a0] hover:text-[#0b2e59] dark:text-[#60a5fa] dark:hover:text-[#93c5fd]"
     >
       <ArrowLeft className="h-3.5 w-3.5" />
       {t.backTimeline}
     </a>
 
     <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-      <span class="rounded bg-[#0b2e59] px-2 py-0.5 font-mono font-semibold text-white">
+      <span class="rounded bg-[#0b2e59] px-2 py-0.5 font-mono font-semibold text-white dark:bg-[#1d4ed8]">
         {d.term} · {d.assessmentType}
       </span>
-      <span class="font-medium text-[#475569]">{d.block[lang]}</span>
-      <span class="text-[#cbd5e1]">|</span>
-      <span class="inline-flex items-center gap-1 font-medium text-[#1e293b]">
-        <BookOpen className="h-3.5 w-3.5 text-[#1652a0]" />
+      <span class="font-medium text-[#475569] dark:text-[#94a3b8]">{d.block[lang]}</span>
+      <span class="text-[#cbd5e1] dark:text-[#334155]">|</span>
+      <span class="inline-flex items-center gap-1 font-medium text-[#1e293b] dark:text-[#e2e8f0]">
+        <BookOpen className="h-3.5 w-3.5 text-[#1652a0] dark:text-[#60a5fa]" />
         {d.discipline[lang]}
       </span>
-      <span class="text-[#cbd5e1]">|</span>
-      <span class="inline-flex items-center gap-1 font-mono text-[#475569]">
-        <Calendar className="h-3.5 w-3.5 text-[#1652a0]" />
+      <span class="text-[#cbd5e1] dark:text-[#334155]">|</span>
+      <span class="inline-flex items-center gap-1 font-mono text-[#475569] dark:text-[#94a3b8]">
+        <Calendar className="h-3.5 w-3.5 text-[#1652a0] dark:text-[#60a5fa]" />
         {d.date}
       </span>
     </div>
 
-    <h1 class="mt-3 text-2xl font-bold text-[#0b2e59] sm:text-3xl">{d.title[lang]}</h1>
-    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[#334155]">{d.objective[lang]}</p>
+    <h1 class="mt-3 text-2xl font-bold text-[#0b2e59] sm:text-3xl dark:text-[#f1f5f9]">{d.title[lang]}</h1>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[#334155] dark:text-[#cbd5e1]">{d.objective[lang]}</p>
 
     <div class="mt-4 flex flex-wrap gap-1.5">
       {d.stack.map((tech) => (
-        <span class="rounded border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 font-mono text-[11px] font-medium text-[#334155]">
+        <span class="rounded border border-[#cbd5e1] bg-[#f8fafc] px-2 py-0.5 font-mono text-[11px] font-medium text-[#334155] dark:border-[#334155] dark:bg-[#1e293b] dark:text-[#cbd5e1]">
           {tech}
         </span>
       ))}
@@ -79,10 +80,12 @@ const d = entry.data;
     demoEntryUrl={d.demoEntryUrl}
     codeIndexUrl={d.codeIndexUrl}
     supportsMobileToggle={d.supportsMobileToggle}
+    allowModals={allowModals}
     testSummary={d.testSummary}
     endpoints={d.endpoints}
     consoleOutput={d.consoleOutput}
     sqlSandbox={d.sqlSandbox}
+    erDiagrams={d.erDiagrams}
     exercises={d.exercises}
   />
 </BaseLayout>

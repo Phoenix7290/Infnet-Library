@@ -15,6 +15,7 @@
     "@types/sql.js": "^1.4.11",
     "astro": "^7.4.12",
     "lucide-react": "^1.72.0",
+    "mermaid": "^13.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sql.js": "^1.16.0",
