@@ -1,0 +1,41 @@
+{
+  "id": "2024-e1-html-css-at",
+  "year": 2024,
+  "term": "24E1",
+  "block": {
+    "pt": "Fundamentos da Computação e Web",
+    "en": "Computing & Web Foundations"
+  },
+  "discipline": {
+    "pt": "Programação Web com HTML5 e CSS3",
+    "en": "Web Programming with HTML5 & CSS3"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2024-04-17",
+  "dateSource": "git",
+  "repoName": "old-portfolio",
+  "repoUrl": "https://github.com/Phoenix7290/old-portfolio",
+  "title": {
+    "pt": "Portfólio Pessoal — AT de HTML5 & CSS3",
+    "en": "Personal Portfolio — HTML5 & CSS3 AT"
+  },
+  "objective": {
+    "pt": "Portfólio estático semântico em HTML5 e CSS3 com menu dropdown, vídeo de fundo na hero, e seções estruturadas de sobre, projetos, conhecimentos e formação acadêmica.",
+    "en": "Semantic static HTML5 and CSS3 portfolio featuring dropdown navigation, a looping hero background video, and structured about, projects, skills, and education sections."
+  },
+  "learned": {
+    "pt": "Feedback do professor Cidcley Schmitt destacou a interface e aplicações visuais, apontando apenas a falta de atributos title de acessibilidade em links. Nesta cópia do acervo, todos os 7 links pendentes receberam atributos title descritivos e o vídeo ganhou playsinline.",
+    "en": "Instructor feedback praised the UI and visual execution, noting only missing title accessibility attributes on several links. In this archived copy, all 7 missing link titles were remediated and playsinline was added to the hero video."
+  },
+  "stack": [
+    "HTML5",
+    "CSS3",
+    "Web Accessibility"
+  ],
+  "demoStatus": "live-browser",
+  "demoEntryUrl": "/demos/2024/html-css/AT/index.html",
+  "codeIndexUrl": "/code-index/2024/html-css-at.json",
+  "supportsMobileToggle": true,
+  "exercises": []
+}

@@ -78,6 +78,15 @@ function statusDotClass(status: TimelineWorkCard['demoStatus']): string {
   return 'bg-[#94a3b8]';
 }
 
+function statusLabel(
+  status: TimelineWorkCard['demoStatus'],
+  t: (typeof ui)[Locale],
+): string {
+  if (status === 'live-browser') return t.statusLive;
+  if (status === 'planned-api-proxy') return t.statusPlannedProxy;
+  return t.statusCataloged;
+}
+
 export default function TimelineFilter({
   locale,
   works,
@@ -319,6 +328,15 @@ export default function TimelineFilter({
             ))}
           </div>
         </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#f1f5f9] pt-2.5 text-[11px] font-medium text-[#64748b] dark:border-[#1e293b] dark:text-[#94a3b8]">
+          {(['live-browser', 'planned-api-proxy', 'cataloged'] as const).map((st) => (
+            <span key={st} className="inline-flex items-center gap-1.5">
+              <span className={`h-2 w-2 shrink-0 rounded-full ${statusDotClass(st)}`} />
+              {statusLabel(st, t)}
+            </span>
+          ))}
+        </div>
       </div>
 
       {visible.length === 0 ? (
@@ -385,6 +403,8 @@ export default function TimelineFilter({
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`h-2 w-2 shrink-0 rounded-full ${statusDotClass(w.demoStatus)}`}
+                          title={statusLabel(w.demoStatus, t)}
+                          aria-label={statusLabel(w.demoStatus, t)}
                         />
                         <span className="font-mono font-bold text-[#0b2e59] dark:text-[#f1f5f9]">
                           {shortDeliverableLabel(w)}

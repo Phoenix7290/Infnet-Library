@@ -715,8 +715,8 @@ standalone_24e4 = [
     {
         "id": "2024-e4-reelcine-web",
         "term": "24E4",
-        "block": {"pt": "Desenvolvimento Front-End com Frameworks", "en": "Front-End Development with Frameworks"},
-        "discipline": {"pt": "Desenvolvimento Web com React", "en": "Web Development with React"},
+        "block": {"pt": "Projeto de Bloco: Front-End com Frameworks", "en": "Block Project: Front-End with Frameworks"},
+        "discipline": {"pt": "Projeto de Bloco (2º Semestre)", "en": "Block Project (2nd Semester)"},
         "kind": "case-study",
         "assessmentType": "AT",
         "date": "2024-12-16",
