@@ -87,5 +87,8 @@
         "Encapsulation"
       ]
     }
-  ]
+  ],
+  "codeRunner": {
+    "language": "java"
+  }
 }

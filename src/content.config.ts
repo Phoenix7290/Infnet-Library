@@ -65,6 +65,18 @@ const erDiagramSchema = z.object({
   mermaid: z.string(),
 });
 
+const codeRunnerSchema = z.object({
+  language: z.enum(['java', 'csharp', 'python']),
+  defaultStdin: z.string().optional(),
+});
+
+const liveDemoSchema = z.object({
+  url: httpsUrl,
+  lazy: z.boolean().default(true),
+  credentialsHint: localizedText.optional(),
+  note: localizedText.optional(),
+});
+
 const works = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/works' }),
   schema: z.object({
@@ -92,6 +104,8 @@ const works = defineCollection({
     consoleOutput: z.string().optional(),
     sqlSandbox: sqlSandboxSchema.optional(),
     erDiagrams: z.array(erDiagramSchema).default([]),
+    codeRunner: codeRunnerSchema.optional(),
+    liveDemo: liveDemoSchema.optional(),
     exercises: z.array(exerciseSchema).default([]),
   }),
 });

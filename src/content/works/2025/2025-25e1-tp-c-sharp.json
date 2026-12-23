@@ -87,5 +87,8 @@
         "Classes"
       ]
     }
-  ]
+  ],
+  "codeRunner": {
+    "language": "csharp"
+  }
 }

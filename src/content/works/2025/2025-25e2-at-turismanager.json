@@ -36,7 +36,7 @@
     "SQL Server / SQLite Profile",
     "Docker"
   ],
-  "demoStatus": "planned-api-proxy",
+  "demoStatus": "live-browser",
   "codeIndexUrl": "/code-index/2025/turismanager.json",
   "supportsMobileToggle": false,
   "endpoints": [
@@ -63,5 +63,17 @@
     }
   ],
   "consoleOutput": "$ docker run --rm mcr.microsoft.com/dotnet/sdk:8.0 dotnet build TurisManager.csproj\nBuild succeeded. 44 Warning(s), 0 Error(s)\n[Infra note] ARM64 Pi5 demo will run with SQLite provider instead of MSSQL.",
-  "exercises": []
+  "exercises": [],
+  "liveDemo": {
+    "url": "https://turismanager.marcosryan.com/Auth/Login",
+    "lazy": true,
+    "credentialsHint": {
+      "pt": "Login demo: usuário admin · senha 123456",
+      "en": "Demo login: username admin · password 123456"
+    },
+    "note": {
+      "pt": "Container ASP.NET Core 8 Razor Pages + SQLite rodando sob demanda no Raspberry Pi 5 (ARM64).",
+      "en": "ASP.NET Core 8 Razor Pages + SQLite container running on-demand on Raspberry Pi 5 (ARM64)."
+    }
+  }
 }

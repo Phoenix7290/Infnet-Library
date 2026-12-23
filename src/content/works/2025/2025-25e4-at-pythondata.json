@@ -230,5 +230,8 @@
         "ETL"
       ]
     }
-  ]
+  ],
+  "codeRunner": {
+    "language": "python"
+  }
 }

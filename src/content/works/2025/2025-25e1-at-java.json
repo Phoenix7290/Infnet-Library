@@ -209,5 +209,8 @@
         "CLI"
       ]
     }
-  ]
+  ],
+  "codeRunner": {
+    "language": "java"
+  }
 }

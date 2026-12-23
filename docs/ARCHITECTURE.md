@@ -49,6 +49,15 @@ flowchart LR
 
 - `scripts/sync-2024-demos.sh` and `scripts/sync-2025-demos.sh` build historical course projects into `public/demos/`, patch routers to `createHashRouter`, replace external API clients (TMDB, Supabase) with offline mocks, exclude `instructions.md` and sensitive config files, and emit `public/code-index/`.
 
+## Phase 2: Optional On-Demand RPi5 Runtimes
+
+While the site itself remains `output: "static"`, two isolated ARM64 Docker stacks on the Raspberry Pi 5 (`192.168.1.210`) provide opt-in live execution behind Caddy + Cloudflare Tunnel:
+
+- **`runner.marcosryan.com` (`/opt/stacks/code-runner`, port `3330`)**: FastAPI microservice compiling/running Java 21, C# (.NET 8, with auto-entry for `Exercise.Run()`), and Python 3 snippets invoked from `CodeRunnerPanel.tsx` inside the `Code` tab.
+- **`turismanager.marcosryan.com` (`/opt/stacks/turismanager`, port `3335`)**: Containerized ASP.NET Core 8 Razor Pages + SQLite adaptation of `TurisManager`, mounted lazily via click-to-launch `<iframe>` in `DemoViewer.tsx`.
+
+See [ADR 0005](./adr/0005-rpi5-sandbox-and-live-backend-demos.md) for isolation, CORS, rate-limiting, and networking details.
+
 ## Related ADRs
 
 See [docs/adr/README.md](./adr/README.md) for the rationale behind each architectural choice.

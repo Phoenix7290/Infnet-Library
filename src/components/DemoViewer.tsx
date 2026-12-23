@@ -12,13 +12,16 @@ import {
   Monitor,
   Network,
   Play,
+  Power,
   Smartphone,
   Tablet,
   Terminal,
+  X,
 } from 'lucide-react';
 import { ui, type Locale } from '../i18n/ui';
 import SqlPlayground, { type SqlPreset } from './SqlPlayground';
 import MermaidDiagram, { type ErDiagramItem } from './MermaidDiagram';
+import CodeRunnerPanel, { type RunnerLanguage } from './CodeRunnerPanel';
 
 interface Localized {
   pt: string;
@@ -75,6 +78,16 @@ export interface DemoViewerProps {
     presets: SqlPreset[];
   };
   erDiagrams?: ErDiagramItem[];
+  codeRunner?: {
+    language: RunnerLanguage;
+    defaultStdin?: string;
+  };
+  liveDemo?: {
+    url: string;
+    lazy?: boolean;
+    credentialsHint?: Localized;
+    note?: Localized;
+  };
   exercises: ExerciseItem[];
 }
 
@@ -114,6 +127,10 @@ export default function DemoViewer(props: DemoViewerProps) {
   const [copied, setCopied] = useState(false);
   const [selectedEndpointIdx, setSelectedEndpointIdx] = useState<number>(0);
   const [simulatedIdx, setSimulatedIdx] = useState<number | null>(null);
+  const [liveDemoLoaded, setLiveDemoLoaded] = useState(
+    Boolean(props.liveDemo && props.liveDemo.lazy === false),
+  );
+  const [runnerOpen, setRunnerOpen] = useState(false);
 
   useEffect(() => {
     if (!props.codeIndexUrl) return;
@@ -126,10 +143,21 @@ export default function DemoViewer(props: DemoViewerProps) {
   }, [props.codeIndexUrl]);
 
   const activeExercise = props.exercises.find((e) => e.id === selectedExId);
-  const activeDemoUrl = activeExercise?.demoUrl || props.demoEntryUrl;
+  const activeDemoUrl = props.liveDemo?.url || activeExercise?.demoUrl || props.demoEntryUrl;
   const codeKey = hasExercises ? selectedExId : 'overview';
   const currentFiles = (codeMap && (codeMap[codeKey] || codeMap['overview'])) || {};
   const fileNames = Object.keys(currentFiles);
+
+  const runnerExtMap: Record<RunnerLanguage, string> = {
+    java: '.java',
+    csharp: '.cs',
+    python: '.py',
+  };
+  const canRunActiveFile = Boolean(
+    props.codeRunner &&
+      activeFile &&
+      activeFile.toLowerCase().endsWith(runnerExtMap[props.codeRunner.language]),
+  );
 
   useEffect(() => {
     if (fileNames.length > 0 && !fileNames.includes(activeFile)) {
@@ -334,26 +362,90 @@ export default function DemoViewer(props: DemoViewerProps) {
                 <span>{t.jsModalsNotice}</span>
               </div>
             )}
-            <div className="flex justify-center">
-              {props.demoStatus !== 'cataloged' && activeDemoUrl ? (
-                <iframe
-                  key={activeDemoUrl}
-                  src={activeDemoUrl}
-                  title={props.title}
-                  style={frameStyle}
-                  className="max-w-full rounded-md border border-[#cbd5e1] bg-white transition-all duration-200 dark:border-[#334155]"
-                  sandbox={
-                    props.allowModals
-                      ? 'allow-scripts allow-forms allow-same-origin allow-modals'
-                      : 'allow-scripts allow-forms allow-same-origin'
-                  }
-                />
-              ) : (
-                <div className="max-w-lg py-16 text-center text-sm text-[#475569] dark:text-[#94a3b8]">
-                  {t.noLiveDemoYet}
+            {props.liveDemo && !liveDemoLoaded ? (
+              <div className="flex justify-center py-8">
+                <div className="w-full max-w-xl rounded-lg border border-[#d5dce6] bg-white p-6 text-center shadow-sm dark:border-[#334155] dark:bg-[#0f172a]">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#1652a0] dark:bg-[#1e3a8a]/50 dark:text-[#93c5fd]">
+                    <Power className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#0b2e59] dark:text-[#f1f5f9]">
+                    {t.lazyDemoTitle}
+                  </h3>
+                  {props.liveDemo.note && (
+                    <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#cbd5e1]">
+                      {props.liveDemo.note[props.locale]}
+                    </p>
+                  )}
+                  {props.liveDemo.credentialsHint && (
+                    <div className="mx-auto mt-3 inline-flex items-center gap-2 rounded-md border border-[#bfdbfe] bg-[#eff6ff] px-3 py-1.5 font-mono text-xs font-medium text-[#1e40af] dark:border-[#1e3a8a] dark:bg-[#172554]/60 dark:text-[#93c5fd]">
+                      <span>{t.lazyDemoCredentialsLabel}:</span>
+                      <strong>{props.liveDemo.credentialsHint[props.locale]}</strong>
+                    </div>
+                  )}
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setLiveDemoLoaded(true)}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#059669] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#047857]"
+                    >
+                      <Play className="h-3.5 w-3.5" />
+                      {t.lazyDemoLaunchBtn}
+                    </button>
+                    <a
+                      href={props.liveDemo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#cbd5e1] bg-white px-4 py-2 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#1e293b] dark:text-[#e2e8f0] dark:hover:border-[#60a5fa]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      {t.openNewTab}
+                    </a>
+                  </div>
                 </div>
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {props.liveDemo && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#a7f3d0] bg-[#ecfdf5] px-3 py-1.5 text-xs text-[#065f46] dark:border-[#065f46] dark:bg-[#064e3b]/40 dark:text-[#6ee7b7]">
+                    <span className="font-mono">
+                      {props.liveDemo.credentialsHint
+                        ? props.liveDemo.credentialsHint[props.locale]
+                        : props.liveDemo.url}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setLiveDemoLoaded(false)}
+                      className="inline-flex items-center gap-1 rounded border border-[#6ee7b7] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#065f46] hover:bg-[#d1fae5] dark:border-[#047857] dark:bg-[#0f172a] dark:text-[#6ee7b7]"
+                    >
+                      <X className="h-3 w-3" />
+                      {t.lazyDemoUnloadBtn}
+                    </button>
+                  </div>
+                )}
+                <div className="flex justify-center">
+                  {props.demoStatus !== 'cataloged' && activeDemoUrl ? (
+                    <iframe
+                      key={activeDemoUrl}
+                      src={activeDemoUrl}
+                      title={props.title}
+                      style={frameStyle}
+                      className="max-w-full rounded-md border border-[#cbd5e1] bg-white transition-all duration-200 dark:border-[#334155]"
+                      sandbox={
+                        props.liveDemo
+                          ? 'allow-scripts allow-forms allow-same-origin allow-popups'
+                          : props.allowModals
+                            ? 'allow-scripts allow-forms allow-same-origin allow-modals'
+                            : 'allow-scripts allow-forms allow-same-origin'
+                      }
+                    />
+                  ) : (
+                    <div className="max-w-lg py-16 text-center text-sm text-[#475569] dark:text-[#94a3b8]">
+                      {t.noLiveDemoYet}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -540,22 +632,47 @@ export default function DemoViewer(props: DemoViewerProps) {
                       </button>
                     ))}
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center gap-1 rounded border border-[#cbd5e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#0f172a] dark:text-[#e2e8f0] dark:hover:border-[#60a5fa]"
-                  >
-                    {copied ? (
-                      <Check className="h-3.5 w-3.5 text-[#059669] dark:text-[#34d399]" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5" />
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {canRunActiveFile && props.codeRunner && (
+                      <button
+                        type="button"
+                        onClick={() => setRunnerOpen((v) => !v)}
+                        className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-semibold transition ${
+                          runnerOpen
+                            ? 'bg-[#0b2e59] text-white dark:bg-[#1e293b] dark:text-[#f1f5f9]'
+                            : 'bg-[#059669] text-white hover:bg-[#047857]'
+                        }`}
+                      >
+                        <Play className="h-3.5 w-3.5" />
+                        {runnerOpen ? t.runnerClosePanel : t.runnerOpenPanel}
+                      </button>
                     )}
-                    {copied ? t.copied : t.copyCode}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex items-center gap-1 rounded border border-[#cbd5e1] bg-white px-2.5 py-1 text-xs font-semibold text-[#0b2e59] hover:border-[#1652a0] dark:border-[#334155] dark:bg-[#0f172a] dark:text-[#e2e8f0] dark:hover:border-[#60a5fa]"
+                    >
+                      {copied ? (
+                        <Check className="h-3.5 w-3.5 text-[#059669] dark:text-[#34d399]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                      {copied ? t.copied : t.copyCode}
+                    </button>
+                  </div>
                 </div>
                 <pre className="max-h-[540px] overflow-auto bg-[#0f172a] p-4 font-mono text-xs leading-relaxed text-[#e2e8f0] dark:bg-[#020617]">
                   <code>{currentCode}</code>
                 </pre>
+                {runnerOpen && canRunActiveFile && props.codeRunner && (
+                  <CodeRunnerPanel
+                    locale={props.locale}
+                    language={props.codeRunner.language}
+                    filename={activeFile}
+                    initialCode={currentCode}
+                    defaultStdin={props.codeRunner.defaultStdin}
+                  />
+                )}
               </>
             ) : (
               <div className="p-8 text-center text-sm text-[#64748b] dark:text-[#94a3b8]">...</div>
