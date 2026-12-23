@@ -1,0 +1,54 @@
+# Architecture Overview
+
+Infnet Library v2 is a **zero-backend static archive** generated at build time by Astro and hydrated selectively in the browser with React 19 islands.
+
+## System Flow
+
+```mermaid
+flowchart LR
+  Repos["Local Course Repos (2024-2025)"] --> Sync["scripts/sync-*-demos.sh & generate-*-catalog.py"]
+  Sync --> Works["src/content/works/*.json (60 entries)"]
+  Sync --> Demos["public/demos/ (Prebuilt HTML/Vite/Expo)"]
+  Sync --> CodeIdx["public/code-index/ (56 sanitized JSONs)"]
+  Works --> Astro["Astro 7.4 SSG + Zod Schema"]
+  Wasm["public/wasm/sql-wasm.wasm"] --> Astro
+  Demos --> Astro
+  CodeIdx --> Astro
+  Astro --> Dist["dist/ (123 static pages: /pt/ & /en/)"]
+  Dist --> Browser["Browser Runtime"]
+  Browser --> Timeline["TimelineFilter.tsx (client:load)"]
+  Browser --> Viewer["DemoViewer.tsx (client:load)"]
+  Viewer --> Iframe["Sandboxed iframe (/demos/...)"]
+  Viewer --> Sql["SqlPlayground.tsx (sql.js WASM)"]
+```
+
+## Core Layers
+
+### 1. Content & Schema Layer (`src/content.config.ts`, `src/content/works/`)
+
+- Uses Astro's `glob` content loader over `src/content/works/**/*.json`.
+- Enforces strict Zod validation for localized fields (`pt`/`en`), academic terms (`24E1`–`25E4`), assessment types (`TP`, `AT`, `PB`, `EXT`), demo statuses (`live-browser`, `planned-api-proxy`, `cataloged`), optional `testSummary`, `endpoints`, `consoleOutput`, `sqlSandbox`, and `exercises`.
+
+### 2. Static Routing & Internationalization (`astro.config.mjs`, `src/pages/`, `src/i18n/ui.ts`)
+
+- `astro.config.mjs` enables prefixed locale routing (`pt` default, `en` secondary).
+- `src/pages/index.astro` redirects `/` → `/pt/`.
+- `src/pages/[lang]/index.astro` prerenders `/pt/` and `/en/` timelines sorted chronologically by `date`.
+- `src/pages/[lang]/works/[id].astro` generates 120 localized detail pages (`60 works × 2 locales`).
+
+### 3. Interactive Client Islands (`src/components/`)
+
+- **`TimelineFilter.tsx`**: Client-side filtering across year, term, kind, and search query.
+- **`DemoViewer.tsx`**: Multi-tab viewer (`preview`, `sql`, `api-tests`, `code`, `notes`):
+  - Renders prebuilt static demos inside an `<iframe>` with Desktop/Tablet/Mobile viewport toggles.
+  - Lazily fetches `codeIndexUrl` JSON bundles for source browsing and clipboard copy.
+  - Simulates backend API endpoints offline using static controller/DTO metadata.
+- **`SqlPlayground.tsx`**: Dynamically imports `sql.js`, loads `/wasm/sql-wasm.wasm`, executes `setupSql` in memory, runs arbitrary user/preset SQL locally, and caps rendered table output at 200 rows per result set.
+
+### 4. Ingestion & Sanitization Pipeline (`scripts/`)
+
+- `scripts/sync-2024-demos.sh` and `scripts/sync-2025-demos.sh` build historical course projects into `public/demos/`, patch routers to `createHashRouter`, replace external API clients (TMDB, Supabase) with offline mocks, exclude `instructions.md` and sensitive config files, and emit `public/code-index/`.
+
+## Related ADRs
+
+See [docs/adr/README.md](./adr/README.md) for the rationale behind each architectural choice.

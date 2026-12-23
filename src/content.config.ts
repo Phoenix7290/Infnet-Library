@@ -6,11 +6,24 @@ const localizedText = z.object({
   en: z.string(),
 });
 
+const httpsUrl = z
+  .string()
+  .url()
+  .refine((u) => u.startsWith('https://'), {
+    message: 'URL must use https:// scheme',
+  });
+
+const localAssetPath = z
+  .string()
+  .refine((p) => p.startsWith('/') && !p.startsWith('//'), {
+    message: 'Path must be a root-relative path starting with /',
+  });
+
 const exerciseSchema = z.object({
   id: z.string(),
   label: localizedText,
   objective: localizedText,
-  demoUrl: z.string().optional(),
+  demoUrl: localAssetPath.optional(),
   tags: z.array(z.string()).default([]),
 });
 
@@ -57,14 +70,14 @@ const works = defineCollection({
     date: z.string(),
     dateSource: z.enum(['pdf', 'git']),
     repoName: z.string(),
-    repoUrl: z.string().url(),
+    repoUrl: httpsUrl,
     title: localizedText,
     objective: localizedText,
     learned: localizedText,
     stack: z.array(z.string()),
     demoStatus: z.enum(['live-browser', 'planned-api-proxy', 'cataloged']),
-    demoEntryUrl: z.string().optional(),
-    codeIndexUrl: z.string().optional(),
+    demoEntryUrl: localAssetPath.optional(),
+    codeIndexUrl: localAssetPath.optional(),
     supportsMobileToggle: z.boolean().default(true),
     testSummary: testSummarySchema.optional(),
     endpoints: z.array(endpointSchema).default([]),

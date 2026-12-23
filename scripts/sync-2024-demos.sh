@@ -2,9 +2,12 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-REPOS_DIR="/home/ai/study/repos"
+REPOS_DIR="${REPOS_DIR:-$ROOT_DIR/../repos}"
 DEMOS_DIR="$ROOT_DIR/public/demos/2024"
 CODE_DIR="$ROOT_DIR/public/code-index/2024"
+BUILD_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/infnet-sync-2024.XXXXXX")"
+trap 'rm -rf "$BUILD_ROOT"' EXIT
+export REPOS_DIR DEMOS_DIR CODE_DIR
 
 mkdir -p "$DEMOS_DIR" "$CODE_DIR"
 
@@ -12,9 +15,9 @@ echo "=== [1/4] Syncing E1-E2 static HTML/CSS/JS exercises (case-insensitive exc
 python3 - << 'PY'
 import json, os, re, shutil
 
-repos_dir = "/home/ai/study/repos"
-demos_dir = "/home/ryanslx/code/infnet-library-v2/public/demos/2024"
-code_dir = "/home/ryanslx/code/infnet-library-v2/public/code-index/2024"
+repos_dir = os.environ["REPOS_DIR"]
+demos_dir = os.environ["DEMOS_DIR"]
+code_dir = os.environ["CODE_DIR"]
 
 e12_map = [
     ("TP-HTML_CSS", "html-css"),
@@ -23,7 +26,7 @@ e12_map = [
     ("Infnet-Interatividade_Web", "interatividade-web"),
 ]
 
-replit_re = re.compile(r'<script[^>]*replit-badge\.js[^>]*>.*?</script>\s*', re.I | re.S)
+replit_re = re.compile(r'<script[^>]*replit-badge[^"\']*\.js[^>]*>.*?</script>\s*', re.I | re.S)
 
 for repo_name, slug in e12_map:
     src_root = os.path.join(repos_dir, repo_name, "src")
@@ -55,7 +58,7 @@ for repo_name, slug in e12_map:
                     ext = os.path.splitext(fn)[1].lower()
                     if ext in (".html", ".css", ".js"):
                         txt = open(os.path.join(root, fn), errors="replace").read()
-                        if fn.lower() == "index.html":
+                        if ext == ".html":
                             txt = replit_re.sub("", txt)
                         out_p = os.path.join(ex_dst, rel)
                         os.makedirs(os.path.dirname(out_p), exist_ok=True)
@@ -89,7 +92,7 @@ PY
 build_vite_multi() {
   local repo="$1"
   local slug="$2"
-  local tmp="/tmp/build-$slug"
+  local tmp="$BUILD_ROOT/$slug"
   echo "  Building Vite multi-entry: $repo -> $slug"
   rm -rf "$tmp" "$DEMOS_DIR/$slug"
   cp -r "$REPOS_DIR/$repo" "$tmp"
@@ -106,12 +109,13 @@ build_vite_multi "AT-Mobile_First" "mobile-first-at"
 echo "=== [3/4] Building E3-E4 Standalone Vite Apps (safe hash routing + offline mocks) ==="
 
 # 3a. Elysium-Hotel
-TMP="/tmp/build-elysium-hotel"
+TMP="$BUILD_ROOT/elysium-hotel"
+export TMP
 rm -rf "$TMP" "$DEMOS_DIR/elysium-hotel"
 cp -r "$REPOS_DIR/Elysium-Hotel" "$TMP"
 python3 - << 'PY'
 import os
-base = "/tmp/build-elysium-hotel/src"
+base = os.path.join(os.environ["TMP"], "src")
 for root, _, files in os.walk(base):
     for fn in files:
         if not fn.endswith((".js", ".jsx", ".ts", ".tsx")): continue
@@ -127,12 +131,13 @@ rm -rf "$TMP"
 echo "  Built Elysium-Hotel"
 
 # 3b. ReelCine (safe offline mock TMDB, zero API key)
-TMP="/tmp/build-reelcine"
+TMP="$BUILD_ROOT/reelcine"
+export TMP
 rm -rf "$TMP" "$DEMOS_DIR/reelcine"
 cp -r "$REPOS_DIR/ReelCine" "$TMP"
 python3 - << 'PY'
 import os
-base = "/tmp/build-reelcine/src"
+base = os.path.join(os.environ["TMP"], "src")
 for root, _, files in os.walk(base):
     for fn in files:
         if not fn.endswith((".js", ".jsx", ".ts", ".tsx")): continue
@@ -165,12 +170,13 @@ rm -rf "$TMP"
 echo "  Built ReelCine (offline mock)"
 
 # 3c. Baby-Track (safe localStorage auth mock, zero Supabase secrets)
-TMP="/tmp/build-baby-track"
+TMP="$BUILD_ROOT/baby-track"
+export TMP
 rm -rf "$TMP" "$DEMOS_DIR/baby-track"
 cp -r "$REPOS_DIR/Baby-Track" "$TMP"
 python3 - << 'PY'
 import os
-base = "/tmp/build-baby-track/src"
+base = os.path.join(os.environ["TMP"], "src")
 for root, _, files in os.walk(base):
     for fn in files:
         if not fn.endswith((".js", ".jsx", ".ts", ".tsx")): continue
@@ -223,7 +229,7 @@ echo "=== [4/4] Building E4 Expo Web Apps ==="
 build_expo() {
   local repo="$1"
   local slug="$2"
-  local tmp="/tmp/build-$slug"
+  local tmp="$BUILD_ROOT/$slug"
   echo "  Building Expo Web: $repo -> $slug"
   rm -rf "$tmp" "$DEMOS_DIR/$slug"
   cp -r "$REPOS_DIR/$repo" "$tmp"
@@ -266,8 +272,8 @@ echo "=== Extracting E3-E4 code indexes ==="
 python3 - << 'PY'
 import json, os
 
-repos = "/home/ai/study/repos"
-out_dir = "/home/ryanslx/code/infnet-library-v2/public/code-index/2024"
+repos = os.environ["REPOS_DIR"]
+out_dir = os.environ["CODE_DIR"]
 os.makedirs(out_dir, exist_ok=True)
 
 def dump_vite_multi(repo_name, out_name):
@@ -338,7 +344,9 @@ for slug, paths in standalone.items():
 print("All code indexes generated.")
 PY
 
-echo "=== Fixing ACLs for ryanslx ==="
-setfacl -R -m u:ryanslx:rwX,u:ai:rwX "$DEMOS_DIR" "$CODE_DIR"
-find "$DEMOS_DIR" "$CODE_DIR" -type d -exec setfacl -m d:u:ryanslx:rwx,d:u:ai:rwx {} +
+if [ -n "${SYNC_ACL_SPEC:-}" ] && command -v setfacl >/dev/null 2>&1; then
+  echo "=== Applying ACL spec ==="
+  setfacl -R -m "$SYNC_ACL_SPEC" "$DEMOS_DIR" "$CODE_DIR"
+  find "$DEMOS_DIR" "$CODE_DIR" -type d -exec setfacl -m "d:$SYNC_ACL_SPEC" {} +
+fi
 echo "DONE!"

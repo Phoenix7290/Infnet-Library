@@ -6,9 +6,10 @@ import os
 import re
 import shutil
 
-WORKS_DIR = "/home/ryanslx/code/infnet-library-v2/src/content/works/2024"
-CODE_DIR = "/home/ryanslx/code/infnet-library-v2/public/code-index/2024"
-DEMOS_DIR = "/home/ryanslx/code/infnet-library-v2/public/demos/2024"
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORKS_DIR = os.path.join(ROOT_DIR, "src", "content", "works", "2024")
+CODE_DIR = os.path.join(ROOT_DIR, "public", "code-index", "2024")
+DEMOS_DIR = os.path.join(ROOT_DIR, "public", "demos", "2024")
 
 if os.path.exists(WORKS_DIR):
     shutil.rmtree(WORKS_DIR)

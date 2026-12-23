@@ -5,7 +5,8 @@ import json
 import os
 import shutil
 
-WORKS_DIR = "/home/ryanslx/code/infnet-library-v2/src/content/works/2025"
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORKS_DIR = os.path.join(ROOT_DIR, "src", "content", "works", "2025")
 
 if os.path.exists(WORKS_DIR):
     shutil.rmtree(WORKS_DIR)

@@ -2,27 +2,33 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-REPOS_DIR="/home/ai/study/repos"
+REPOS_DIR="${REPOS_DIR:-$ROOT_DIR/../repos}"
 DEMOS_DIR="$ROOT_DIR/public/demos/2025"
 CODE_DIR="$ROOT_DIR/public/code-index/2025"
+DB_DIAGRAM_PATH="${DB_DIAGRAM_PATH:-}"
+BUILD_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/infnet-sync-2025.XXXXXX")"
+trap 'rm -rf "$BUILD_ROOT"' EXIT
 
 mkdir -p "$DEMOS_DIR" "$CODE_DIR"
 
 echo "=== [1/2] Building Teste-FJ (Extension React + Tailwind) with createHashRouter ==="
-BUILD_FJ="/tmp/build-teste-fj"
+BUILD_FJ="$BUILD_ROOT/teste-fj"
+export REPOS_DIR CODE_DIR BUILD_FJ DB_DIAGRAM_PATH
 rm -rf "$BUILD_FJ"
 cp -a "$REPOS_DIR/Teste-FJ" "$BUILD_FJ"
 rm -rf "$BUILD_FJ/.git"
 
 python3 - << 'PY'
+import os
 from pathlib import Path
 
-routes = Path("/tmp/build-teste-fj/src/routes/index.tsx")
+build_fj = Path(os.environ["BUILD_FJ"])
+routes = build_fj / "src/routes/index.tsx"
 txt = routes.read_text()
 txt = txt.replace("createBrowserRouter", "createHashRouter")
 routes.write_text(txt)
 
-vite_cfg = Path("/tmp/build-teste-fj/vite.config.ts")
+vite_cfg = build_fj / "vite.config.ts"
 vtxt = vite_cfg.read_text()
 if "base:" not in vtxt:
     vtxt = vtxt.replace("plugins: [react()],", "base: './',\n  plugins: [react()],")
@@ -30,7 +36,7 @@ vite_cfg.write_text(vtxt)
 PY
 
 pushd "$BUILD_FJ" >/dev/null
-npm install --no-audit --no-fund --silent
+npm ci --ignore-scripts --no-audit --no-fund --silent
 npx vite build --base="./"
 popd >/dev/null
 
@@ -44,8 +50,8 @@ import json
 import os
 from pathlib import Path
 
-REPOS = Path("/home/ai/study/repos")
-CODE_DIR = Path("/home/ryanslx/code/infnet-library-v2/public/code-index/2025")
+REPOS = Path(os.environ["REPOS_DIR"])
+CODE_DIR = Path(os.environ["CODE_DIR"])
 CODE_DIR.mkdir(parents=True, exist_ok=True)
 
 BLOCKED_NAMES = {
@@ -319,9 +325,9 @@ na_idx = {
 (CODE_DIR / "newsanalyser.json").write_text(json.dumps(na_idx, ensure_ascii=False))
 
 # 18. SQL & Relational Modeling DBML index (25E3)
-db_diag = Path("/home/ryanslx/Downloads/Infnet/25E3-25E4/DB diagram.txt")
-if db_diag.is_file():
-    raw_dbml = read_clean(db_diag)
+db_diag_env = os.environ.get("DB_DIAGRAM_PATH", "")
+if db_diag_env and Path(db_diag_env).is_file():
+    raw_dbml = read_clean(Path(db_diag_env))
     (CODE_DIR / "sql-modeling.json").write_text(
         json.dumps({"overview": {"DB_diagram.dbml": raw_dbml}}, ensure_ascii=False)
     )
