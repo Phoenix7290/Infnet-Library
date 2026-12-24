@@ -32,7 +32,7 @@ Infnet Library v2 is a **static site (`output: "static"`)** with no backend serv
 
 ### In Scope
 
-- **Static application & React islands (`src/`):** XSS, unsafe URL handling, or iframe/WASM boundary bypasses in `DemoViewer.tsx`, `SqlPlayground.tsx`, `MermaidDiagram.tsx`, and `CodeRunnerPanel.tsx`.
+- **Static application & React islands (`src/`):** XSS, unsafe URL handling, or iframe/WASM boundary bypasses in `DemoViewer.tsx`, `SqlPlayground.tsx`, `MermaidDiagram.tsx`, `NotebookViewer.tsx`, `SecurityReportPanel.tsx`, and `CodeRunnerPanel.tsx`.
 - **Opt-in RPi5 live runtimes (`runner.marcosryan.com`, `turismanager.marcosryan.com`, `medsync.marcosryan.com`):** Sandbox escape, CORS bypass, resource exhaustion/DoS, or frame-embedding header misconfiguration. `medsync.marcosryan.com` runs isolated with ephemeral SQLite (`/tmp/medsync_demo.db`), non-root user, synthetic demo seed, and explicit CSP `frame-ancestors` restrictions (see [ADR-0005](./docs/adr/0005-rpi5-sandbox-and-live-backend-demos.md) and [ADR-0006](./docs/adr/0006-2026-catalog-notebooks-security-reports-and-medsync-live.md)).
 - **Published static assets (`public/demos/`, `public/code-index/`, `public/notebooks/`):** Accidental exposure of live API keys/tokens, lab CA certificates, unpinned third-party `<script>` tags without SRI, or sensitive config files (`settings.py`, `appsettings*.json`, `.env*`).
 - **Maintainer ingestion scripts (`scripts/`):** Arbitrary code execution during dependency installation (`npm install` without `--ignore-scripts`), insecure temporary file handling (`/tmp`), or command injection.

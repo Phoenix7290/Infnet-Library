@@ -10,7 +10,7 @@ The site statically catalogs **74 academic works** (42 from 2024, 19 from 2025, 
 
 - **Bilingual Timeline (`PT` / `EN`)**: 2-row filter bar by year (`2024`, `2025`, `2026`), academic term (`24E1`–`26E4`), work kind (`TP` playgrounds vs `AT` / `PB` / `EXT` case studies), and full-text search, with default discipline grouping, status indicator legend, and Light/Dark Mode toggle.
 - **Isolated Browser Demos**: Static HTML/CSS/JS exercises, Vite multi-entry apps, and Expo Web builds rendered inside a viewport-switchable iframe (`Desktop` / `Tablet` / `Mobile`) with `allow-modals` enabled for interactive JS exercises.
-- **In-Browser SQL Playground & Mermaid Diagrams**: Runs real SQLite queries client-side via `sql.js` and `/wasm/sql-wasm.wasm` with per-question presets and one-click reset, alongside lazy-loaded Mermaid ER/DER database diagrams.
+- **In-Browser SQL Playground & Mermaid Diagrams**: Runs real SQLite queries client-side via `sql.js` and `/wasm/sql-wasm.wasm` with per-question presets and one-click reset, alongside lazy-loaded Mermaid ER/DFD/Architecture/Sequence diagrams.
 - **Static Notebook Viewer & AppSec/Pentest Reports**: Safe React rendering of converted `.ipynb` notebooks with extracted static plots (`NotebookViewer.tsx`), plus `SecurityReportPanel.tsx` displaying authorized scope banners, OWASP ZAP Baseline vs. After deltas, and CVSS-ranked findings.
 - **On-Demand Live Runtimes (RPi5 ARM64)**: Opt-in `runner.marcosryan.com` sandbox (Java 21, C# .NET 8, Python 3.12) inside the Code tab, click-to-load `TurisManager` (`turismanager.marcosryan.com`), and click-to-load `MedSync API` Swagger UI (`medsync.marcosryan.com`). Zero network requests are made until triggered.
 - **Deterministic Backend Showcase**: Displays verified build/test summaries, console captures, and offline controller/DTO request-response simulators for C#, Java, and Python backend projects.
@@ -40,9 +40,9 @@ npm run preview
 
 `npm run build` validates all 74 JSON catalog entries via Zod (`src/content.config.ts`) and outputs **151 static HTML pages** to `dist/`.
 
-### Adding Future Terms (e.g., 2026)
+### Adding Future Terms (e.g., 2027)
 
-Astro's `glob` Content Collection loader automatically picks up new entries. Add validated JSON files under `src/content/works/2026/`, extend the allowed academic term enum in `src/content.config.ts` (e.g., `26E1`–`26E4`), and run `npm run build` to generate the corresponding `/pt/` and `/en/` pages.
+Astro's `glob` Content Collection loader automatically picks up new entries. Add validated JSON files under `src/content/works/2027/`, extend the allowed academic term enum in `src/content.config.ts` (e.g., `27E1`–`27E4`), and run `npm run build` to generate the corresponding `/pt/` and `/en/` pages.
 
 ### Re-Syncing Archive Demos (Maintainer Workflow)
 

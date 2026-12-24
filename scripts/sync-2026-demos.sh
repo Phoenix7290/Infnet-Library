@@ -15,8 +15,6 @@ LOCAL_PB_AGENTES="/home/ryanslx/code/Caua_Guilherme_Gustavo_Marcos"
 CLEAN_TMP=0
 if [ -n "${REPOS_2026_DIR:-}" ] && [ -d "$REPOS_2026_DIR" ]; then
   REPOS_DIR="$REPOS_2026_DIR"
-elif [ -d "/tmp/infnet-2026-repos/Algoritmo" ]; then
-  REPOS_DIR="/tmp/infnet-2026-repos"
 else
   REPOS_DIR="$(mktemp -d "${TMPDIR:-/tmp}/infnet-2026-repos.XXXXXX")"
   CLEAN_TMP=1
