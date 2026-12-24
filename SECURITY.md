@@ -28,13 +28,13 @@ Report suspected vulnerabilities privately using:
 
 ## Scope & Threat Model Summary
 
-Infnet Library v2 is a **static site (`output: "static"`)** with no backend server embedded in the build, paired with two optional, click-triggered ARM64 Docker runtimes hosted on Raspberry Pi 5 (`runner.marcosryan.com` and `turismanager.marcosryan.com`).
+Infnet Library v2 is a **static site (`output: "static"`)** with no backend server embedded in the build, paired with three optional, click-triggered ARM64 Docker runtimes hosted on Raspberry Pi 5 (`runner.marcosryan.com`, `turismanager.marcosryan.com`, and `medsync.marcosryan.com`).
 
 ### In Scope
 
 - **Static application & React islands (`src/`):** XSS, unsafe URL handling, or iframe/WASM boundary bypasses in `DemoViewer.tsx`, `SqlPlayground.tsx`, `MermaidDiagram.tsx`, and `CodeRunnerPanel.tsx`.
-- **Opt-in RPi5 live runtimes (`runner.marcosryan.com`, `turismanager.marcosryan.com`):** Sandbox escape, CORS bypass, resource exhaustion/DoS, or frame-embedding header misconfiguration. Both stacks run hardened non-root containers with `cap_drop: ALL`, `no-new-privileges`, strict CORS allowlists, per-IP rate limiting, CPU/memory/PID/timeout caps, and CSP `frame-ancestors` restrictions (see [ADR-0005](./docs/adr/0005-rpi5-sandbox-and-live-backend-demos.md)).
-- **Published static assets (`public/demos/`, `public/code-index/`):** Accidental exposure of live API keys/tokens, unpinned third-party `<script>` tags without SRI, or sensitive config files (`settings.py`, `appsettings*.json`, `.env*`).
+- **Opt-in RPi5 live runtimes (`runner.marcosryan.com`, `turismanager.marcosryan.com`, `medsync.marcosryan.com`):** Sandbox escape, CORS bypass, resource exhaustion/DoS, or frame-embedding header misconfiguration. `medsync.marcosryan.com` runs isolated with ephemeral SQLite (`/tmp/medsync_demo.db`), non-root user, synthetic demo seed, and explicit CSP `frame-ancestors` restrictions (see [ADR-0005](./docs/adr/0005-rpi5-sandbox-and-live-backend-demos.md) and [ADR-0006](./docs/adr/0006-2026-catalog-notebooks-security-reports-and-medsync-live.md)).
+- **Published static assets (`public/demos/`, `public/code-index/`, `public/notebooks/`):** Accidental exposure of live API keys/tokens, lab CA certificates, unpinned third-party `<script>` tags without SRI, or sensitive config files (`settings.py`, `appsettings*.json`, `.env*`).
 - **Maintainer ingestion scripts (`scripts/`):** Arbitrary code execution during dependency installation (`npm install` without `--ignore-scripts`), insecure temporary file handling (`/tmp`), or command injection.
 
 ### Out of Scope

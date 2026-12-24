@@ -1,0 +1,322 @@
+{
+  "id": "2026-26e3-at-medsync-api",
+  "year": 2026,
+  "term": "26E3",
+  "block": {
+    "pt": "Bloco Dados, AppSec, IA & Pentest",
+    "en": "Data, AppSec, AI & Pentest Track"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Seguro de Aplicações Web",
+    "en": "Secure Web Application Development"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-10-04",
+  "dateSource": "git",
+  "repoName": "medsync-api",
+  "repoUrl": "https://github.com/Phoenix7290/medsync-api",
+  "title": {
+    "pt": "MedSync API — Capstone AppSec, DevSecOps, OWASP ZAP & Live Demo",
+    "en": "MedSync API — AppSec Capstone, DevSecOps, OWASP ZAP & Live Demo"
+  },
+  "objective": {
+    "pt": "Construir e auditar uma API REST de agendamento médico (LGPD / OWASP API Top 10) com JWT, MFA TOTP (RFC 6238), OAuth2 Client Credentials, pipeline DevSecOps (Bandit, pip-audit, pytest) e scan DAST autenticado com OWASP ZAP.",
+    "en": "Build and audit a healthcare scheduling REST API (LGPD / OWASP API Top 10) featuring JWT, TOTP MFA (RFC 6238), OAuth2 Client Credentials, a DevSecOps CI gate (Bandit, pip-audit, pytest), and authenticated OWASP ZAP DAST scans."
+  },
+  "learned": {
+    "pt": "Scanners SAST/SCA não detectam falhas de autorização/autenticação — testes de regressão derivados do threat model STRIDE são o gate mais valioso; cabeçalhos CORP e Cache-Control: no-store eliminaram alertas reais do ZAP.",
+    "en": "SAST/SCA scanners miss authz/authn logic flaws — threat-model-derived regression tests are the highest-value CI gate; CORP and Cache-Control: no-store resolved real ZAP alerts."
+  },
+  "stack": [
+    "FastAPI",
+    "Python 3.12",
+    "SQLModel",
+    "JWT + TOTP MFA",
+    "OWASP ZAP",
+    "Bandit / pip-audit",
+    "Docker"
+  ],
+  "demoStatus": "live-browser",
+  "codeIndexUrl": "/code-index/2026/medsync-api.json",
+  "supportsMobileToggle": false,
+  "testSummary": {
+    "runner": "pytest",
+    "total": 63,
+    "passed": 63,
+    "failed": 0,
+    "note": {
+      "pt": "Suíte de regressão cobrindo BOLA, BFLA, Stored XSS, MFA TOTP, OAuth2 M2M, headers ZAP 90004/10049 e auditoria OpenAPI.",
+      "en": "Regression suite covering BOLA, BFLA, Stored XSS, TOTP MFA, OAuth2 M2M, ZAP 90004/10049 headers, and OpenAPI audit."
+    }
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "statusCode": 200,
+      "description": {
+        "pt": "Healthcheck público da API retornando status e versão.",
+        "en": "Public API healthcheck returning status and version."
+      },
+      "sampleResponse": "{\n  \"status\": \"online\",\n  \"service\": \"MedSync API\",\n  \"version\": \"1.0.0\",\n  \"docs_url\": \"/docs\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/auth/token",
+      "statusCode": 200,
+      "description": {
+        "pt": "Emite JWT HS256 (fluxo senha ou client_credentials M2M para laboratório).",
+        "en": "Issues HS256 JWT (password flow or M2M client_credentials for labs)."
+      },
+      "samplePayload": "username=dr_roberto&password=<DEMO_PASSWORD>",
+      "sampleResponse": "{\n  \"access_token\": \"<REDACTED_JWT>\",\n  \"token_type\": \"bearer\"\n}"
+    },
+    {
+      "method": "GET",
+      "path": "/appointments/",
+      "statusCode": 200,
+      "description": {
+        "pt": "Lista consultas filtradas pelo CRM do médico autenticado (proteção BOLA).",
+        "en": "Lists appointments filtered by the authenticated doctor's CRM (BOLA protection)."
+      },
+      "sampleResponse": "[\n  {\n    \"id\": 1,\n    \"doctor_crm\": \"CRM-SP-12345\",\n    \"specialty\": \"Cardiologia\",\n    \"status\": \"scheduled\"\n  }\n]"
+    },
+    {
+      "method": "GET",
+      "path": "/recepcao/agenda?data=2026-10-10&limit=50&offset=0",
+      "statusCode": 200,
+      "description": {
+        "pt": "Agenda HTML paginada com Jinja2 auto-escape, restrita a recepção e admin.",
+        "en": "Paginated HTML schedule with Jinja2 auto-escape, restricted to reception and admin."
+      },
+      "sampleResponse": "<!-- HTML renderizado com Content-Security-Policy & Cache-Control: no-store -->"
+    }
+  ],
+  "erDiagrams": [
+    {
+      "id": "medsync-dfd",
+      "kind": "dfd",
+      "label": {
+        "pt": "DFD — Fronteiras de Confiança (MedSync API)",
+        "en": "DFD — Trust Boundaries (MedSync API)"
+      },
+      "mermaid": "flowchart LR\n    subgraph External[\"Zona Externa (Não Confiável)\"]\n        Doc[\"Médico / Recepção / Admin\"]\n        Lab[\"Parceiro Laboratorial (M2M)\"]\n    end\n    subgraph Edge[\"Gateway / Middleware\"]\n        MW[\"SecurityHeaders + CORS + RateLimit\"]\n    end\n    subgraph Core[\"Núcleo FastAPI\"]\n        Auth[\"JWT HS256 + TOTP MFA + Scopes\"]\n        Svc[\"Appointments / Admin / Lab / Web\"]\n        DB[\"SQLModel (Queries Parametrizadas)\"]\n    end\n    Doc -->|\"HTTPS + Bearer\"| MW\n    Lab -->|\"OAuth2 Client Credentials\"| MW\n    MW --> Auth --> Svc --> DB"
+    },
+    {
+      "id": "medsync-er",
+      "kind": "er",
+      "label": {
+        "pt": "Modelo Entidade-Relacionamento (MedSync)",
+        "en": "Entity-Relationship Model (MedSync)"
+      },
+      "mermaid": "erDiagram\n    USER ||--o{ APPOINTMENT : manages\n    USER {\n        int id PK\n        string username\n        string role\n        string crm\n        string password_hash\n        string mfa_secret\n    }\n    APPOINTMENT {\n        int id PK\n        string patient_name\n        string doctor_crm\n        string specialty\n        string status\n        datetime scheduled_at\n    }"
+    }
+  ],
+  "securityReport": {
+    "scope": {
+      "pt": "MedSync API (ambiente local/Docker de laboratório) — auditoria STRIDE, OWASP API Top 10 (2023), SAST (Bandit), SCA (pip-audit) e DAST passivo autenticado (OWASP ZAP).",
+      "en": "MedSync API (local/Docker lab environment) — STRIDE audit, OWASP API Top 10 (2023), SAST (Bandit), SCA (pip-audit), and authenticated passive DAST (OWASP ZAP)."
+    },
+    "methodology": [
+      "STRIDE",
+      "OWASP API Top 10",
+      "OWASP ZAP",
+      "Bandit",
+      "pip-audit",
+      "pytest"
+    ],
+    "zapComparison": {
+      "tool": "OWASP ZAP",
+      "baseline": {
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 4
+      },
+      "after": {
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 2
+      },
+      "note": {
+        "pt": "Contagem real extraída de docs/owasp_zap_baseline.json e docs/owasp_zap_after.json. O alerta Low 90004 (CORP header) e o alerta cacheável (10049) foram zerados após hardening.",
+        "en": "Actual counts parsed from docs/owasp_zap_baseline.json and docs/owasp_zap_after.json. Low alert 90004 (CORP header) and cacheable alert (10049) were eliminated after hardening."
+      }
+    },
+    "findings": [
+      {
+        "id": "V07",
+        "title": {
+          "pt": "Auto-cadastro com role=admin sem autenticação",
+          "en": "Unauthenticated self-registration with role=admin"
+        },
+        "severity": "critical",
+        "category": "API5:2023 / CVSS 9.8",
+        "status": "fixed",
+        "endpoint": "POST /auth/register",
+        "impact": {
+          "pt": "Permitiria escalada total para administrador e comprometimento de dados médicos sob LGPD.",
+          "en": "Would allow full admin escalation and compromise of medical data under LGPD."
+        },
+        "remediation": {
+          "pt": "Rota restrita a admin com MFA validado; papel partner proibido; extra='forbid'.",
+          "en": "Endpoint restricted to MFA-verified admins; partner role forbidden; extra='forbid'."
+        }
+      },
+      {
+        "id": "V08",
+        "title": {
+          "pt": "MFA com código estático sem exigir 1º fator",
+          "en": "Static MFA code without requiring first factor"
+        },
+        "severity": "critical",
+        "category": "API2:2023 / CVSS 9.8",
+        "status": "fixed",
+        "endpoint": "POST /auth/mfa/verify",
+        "impact": {
+          "pt": "Bypass completo do segundo fator de contas administrativas.",
+          "en": "Complete bypass of the second factor for administrative accounts."
+        },
+        "remediation": {
+          "pt": "Implementado TOTP (RFC 6238) por usuário exigindo token válido do 1º fator + rate limit dedicado.",
+          "en": "Implemented per-user TOTP (RFC 6238) requiring a valid first-factor token plus dedicated rate limiting."
+        }
+      },
+      {
+        "id": "V12",
+        "title": {
+          "pt": "Segredos hardcoded / defaults inseguros",
+          "en": "Hardcoded secrets / insecure defaults"
+        },
+        "severity": "critical",
+        "category": "API8:2023 / CVSS 9.8",
+        "status": "fixed",
+        "endpoint": "app/core/config.py",
+        "impact": {
+          "pt": "Quem acessasse o código poderia forjar tokens JWT para qualquer papel.",
+          "en": "Anyone with repository access could forge JWT tokens for any role."
+        },
+        "remediation": {
+          "pt": "BaseSettings sem valores padrão para segredos, exigindo SECRET_KEY ≥ 32 chars via ambiente.",
+          "en": "BaseSettings with no secret defaults, enforcing SECRET_KEY ≥ 32 chars from environment."
+        }
+      },
+      {
+        "id": "V03",
+        "title": {
+          "pt": "Stored XSS no nome do paciente na agenda HTML",
+          "en": "Stored XSS via patient name in HTML schedule"
+        },
+        "severity": "critical",
+        "category": "A03:2021 / CVSS 9.3",
+        "status": "fixed",
+        "endpoint": "GET /recepcao/agenda",
+        "impact": {
+          "pt": "Execução de script arbitrário na sessão de recepcionistas ou médicos.",
+          "en": "Arbitrary script execution inside receptionist or doctor sessions."
+        },
+        "remediation": {
+          "pt": "Whitelist regex no Pydantic + auto-escape Jinja2 + CSP estrita sem script-src unsafe.",
+          "en": "Pydantic regex whitelist + Jinja2 auto-escape + strict CSP without unsafe script-src."
+        }
+      },
+      {
+        "id": "ZAP-90004",
+        "title": {
+          "pt": "Header Cross-Origin-Resource-Policy ausente",
+          "en": "Missing Cross-Origin-Resource-Policy header"
+        },
+        "severity": "low",
+        "category": "ZAP 90004 / API8:2023",
+        "status": "fixed",
+        "endpoint": "/* (middleware global)",
+        "impact": {
+          "pt": "Recursos da API poderiam ser expostos a leituras cross-origin no-cors.",
+          "en": "API resources could be exposed to cross-origin no-cors reads."
+        },
+        "remediation": {
+          "pt": "Adicionado Cross-Origin-Resource-Policy: same-origin e Cache-Control: no-store no SecurityHeadersMiddleware.",
+          "en": "Added Cross-Origin-Resource-Policy: same-origin and Cache-Control: no-store in SecurityHeadersMiddleware."
+        }
+      },
+      {
+        "id": "R1-R5",
+        "title": {
+          "pt": "Riscos residuais documentados (JWT stateless, CPF, IDs)",
+          "en": "Documented residual risks (stateless JWT, CPF, IDs)"
+        },
+        "severity": "medium",
+        "category": "Architectural Risk",
+        "status": "documented",
+        "impact": {
+          "pt": "Tokens stateless não têm revogação imediata; IDs sequenciais permitem enumeração 403 vs 404.",
+          "en": "Stateless tokens lack immediate revocation; sequential IDs allow 403 vs 404 enumeration."
+        },
+        "remediation": {
+          "pt": "Recomendado uso de UUIDs, 404 uniforme, denylist (jti), cofre de segredos e criptografia de coluna.",
+          "en": "Recommended UUIDs, uniform 404s, jti denylist, secrets vault, and column-level encryption."
+        }
+      }
+    ]
+  },
+  "reportSections": [
+    {
+      "id": "devsecops-gate",
+      "title": {
+        "pt": "Pipeline DevSecOps (Security Gate)",
+        "en": "DevSecOps Pipeline (Security Gate)"
+      },
+      "summary": {
+        "pt": "GitHub Actions bloqueia merges se pip-audit achar CVEs, Bandit achar Medium/High ou qualquer um dos 63 testes pytest falhar.",
+        "en": "GitHub Actions blocks merges if pip-audit reports any CVE, Bandit reports Medium/High, or any of the 63 pytest tests fail."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "pytest",
+            "en": "pytest"
+          },
+          "value": "63/63 PASS"
+        },
+        {
+          "label": {
+            "pt": "ZAP Low",
+            "en": "ZAP Low"
+          },
+          "value": "1 → 0"
+        },
+        {
+          "label": {
+            "pt": "CVSS Máx. Corrigido",
+            "en": "Max Fixed CVSS"
+          },
+          "value": "9.8"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "13 vulnerabilidades (V01–V13) mapeadas com vetor CVSS v3.1 recalculado.",
+          "en": "13 vulnerabilities (V01–V13) tracked with recalculated CVSS v3.1 vectors."
+        },
+        {
+          "pt": "Demo ao vivo no Raspberry Pi 5 roda com ENVIRONMENT=development para habilitar Swagger /docs de forma isolada e opt-in.",
+          "en": "Live RPi5 demo runs with ENVIRONMENT=development to keep Swagger /docs enabled in an isolated opt-in sandbox."
+        }
+      ]
+    }
+  ],
+  "liveDemo": {
+    "url": "https://medsync.marcosryan.com/docs",
+    "lazy": true,
+    "credentialsHint": {
+      "pt": "Sandbox demo: usuário dr_roberto ou admin · senha MedSyncDemo2026!",
+      "en": "Demo sandbox: username dr_roberto or admin · password MedSyncDemo2026!"
+    },
+    "note": {
+      "pt": "Container FastAPI + SQLite efêmero rodando sob demanda no Raspberry Pi 5 (ARM64). Swagger /docs habilitado exclusivamente para este sandbox educacional.",
+      "en": "FastAPI + ephemeral SQLite container running on-demand on Raspberry Pi 5 (ARM64). Swagger /docs is enabled exclusively for this educational sandbox."
+    }
+  }
+}

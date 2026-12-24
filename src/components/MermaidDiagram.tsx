@@ -4,6 +4,7 @@ import { ui, type Locale } from '../i18n/ui';
 
 export interface ErDiagramItem {
   id: string;
+  kind?: 'er' | 'dfd' | 'architecture' | 'sequence';
   label: { pt: string; en: string };
   description?: { pt: string; en: string };
   mermaid: string;
@@ -12,9 +13,10 @@ export interface ErDiagramItem {
 interface MermaidDiagramProps {
   locale: Locale;
   diagrams: ErDiagramItem[];
+  heading?: string;
 }
 
-export default function MermaidDiagram({ locale, diagrams }: MermaidDiagramProps) {
+export default function MermaidDiagram({ locale, diagrams, heading }: MermaidDiagramProps) {
   const t = ui[locale];
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -120,7 +122,7 @@ export default function MermaidDiagram({ locale, diagrams }: MermaidDiagramProps
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#e2e8f0]">
             <Network className="h-4 w-4 text-[#1652a0] dark:text-[#60a5fa]" />
-            {t.erSelectSchema}:
+            {heading || t.erSelectSchema}:
           </span>
           {diagrams.map((d, idx) => (
             <button

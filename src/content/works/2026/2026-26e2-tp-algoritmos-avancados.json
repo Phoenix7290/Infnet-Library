@@ -1,0 +1,90 @@
+{
+  "id": "2026-26e2-tp-algoritmos-avancados",
+  "year": 2026,
+  "term": "26E2",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Estruturas de Dados e Algoritmos Avançados",
+    "en": "Advanced Data Structures & Algorithms"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2026-06-16",
+  "dateSource": "git",
+  "repoName": "TP-Algoritmos_Dados",
+  "repoUrl": "https://github.com/Phoenix7290/TP-Algoritmos_Dados",
+  "title": {
+    "pt": "Heaps, Árvores e Grafos — Laboratórios Avançados (TP1–TP3)",
+    "en": "Heaps, Trees & Graphs — Advanced Labs (TP1–TP3)"
+  },
+  "objective": {
+    "pt": "Implementar estruturas não-lineares avançadas (Max-Heap binária, build_heap de Floyd, top-k, árvores/tries e grafos) com instrumentação de métricas.",
+    "en": "Implement advanced non-linear structures (binary Max-Heap, Floyd build_heap, top-k, trees/tries, and graphs) with instrumented benchmarks."
+  },
+  "learned": {
+    "pt": "Validação invariante de heaps (is_valid_heap), custo O(n) de build_heap versus inserções sucessivas O(n log n) e uso eficiente de prioridades.",
+    "en": "Heap invariant verification (is_valid_heap), O(n) build_heap vs O(n log n) repeated insertion costs, and efficient priority-queue design."
+  },
+  "stack": [
+    "Python 3",
+    "Binary Heap",
+    "Graphs",
+    "Benchmarks"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/algoritmos-avancados-tp.json",
+  "supportsMobileToggle": false,
+  "codeRunner": {
+    "language": "python"
+  },
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Binary Heap & Floyd Build-Heap",
+        "en": "TP1 · Binary Heap & Floyd Build-Heap"
+      },
+      "objective": {
+        "pt": "Operações insert, extract_max, sift_down, delete, validação estrutural e top-k.",
+        "en": "insert, extract_max, sift_down, delete, structural validation, and top-k operations."
+      },
+      "tags": [
+        "Heap",
+        "Priority Queue"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Tries & Árvores",
+        "en": "TP2 · Tries & Trees"
+      },
+      "objective": {
+        "pt": "Estruturas de busca por prefixo e percursos balanceados em Python.",
+        "en": "Prefix lookup structures and balanced tree traversals in Python."
+      },
+      "tags": [
+        "Trees",
+        "Trie"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · Grafos & Caminhos",
+        "en": "TP3 · Graphs & Paths"
+      },
+      "objective": {
+        "pt": "Representação por lista de adjacência e algoritmos de busca/otimização.",
+        "en": "Adjacency-list representations and graph search/optimization algorithms."
+      },
+      "tags": [
+        "Graphs",
+        "Optimization"
+      ]
+    }
+  ]
+}

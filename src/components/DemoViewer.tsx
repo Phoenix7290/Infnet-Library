@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  BookOpen,
   Check,
   Code2,
   Copy,
@@ -13,6 +14,7 @@ import {
   Network,
   Play,
   Power,
+  ShieldAlert,
   Smartphone,
   Tablet,
   Terminal,
@@ -22,6 +24,8 @@ import { ui, type Locale } from '../i18n/ui';
 import SqlPlayground, { type SqlPreset } from './SqlPlayground';
 import MermaidDiagram, { type ErDiagramItem } from './MermaidDiagram';
 import CodeRunnerPanel, { type RunnerLanguage } from './CodeRunnerPanel';
+import SecurityReportPanel, { type SecurityReportData } from './SecurityReportPanel';
+import NotebookViewer from './NotebookViewer';
 
 interface Localized {
   pt: string;
@@ -55,6 +59,14 @@ export interface TestSummaryItem {
   note?: Localized;
 }
 
+export interface ReportSectionItem {
+  id: string;
+  title: Localized;
+  summary: Localized;
+  metrics?: Array<{ label: Localized; value: string }>;
+  highlights?: Localized[];
+}
+
 export interface DemoViewerProps {
   locale: Locale;
   title: string;
@@ -78,6 +90,9 @@ export interface DemoViewerProps {
     presets: SqlPreset[];
   };
   erDiagrams?: ErDiagramItem[];
+  securityReport?: SecurityReportData;
+  notebookUrl?: string;
+  reportSections?: ReportSectionItem[];
   codeRunner?: {
     language: RunnerLanguage;
     defaultStdin?: string;
@@ -91,7 +106,15 @@ export interface DemoViewerProps {
   exercises: ExerciseItem[];
 }
 
-type TabKey = 'preview' | 'sql' | 'er-diagram' | 'api-tests' | 'code' | 'notes';
+type TabKey =
+  | 'preview'
+  | 'security'
+  | 'notebook'
+  | 'sql'
+  | 'er-diagram'
+  | 'api-tests'
+  | 'code'
+  | 'notes';
 type ViewportKey = 'desktop' | 'tablet' | 'mobile';
 
 export default function DemoViewer(props: DemoViewerProps) {
@@ -101,19 +124,26 @@ export default function DemoViewer(props: DemoViewerProps) {
   const erDiagrams = props.erDiagrams || [];
   const hasSqlSandbox = Boolean(props.sqlSandbox);
   const hasErDiagrams = erDiagrams.length > 0;
+  const hasSecurityReport = Boolean(props.securityReport);
+  const hasNotebook = Boolean(props.notebookUrl);
+  const hasNonErDiagram = erDiagrams.some((d) => d.kind && d.kind !== 'er');
   const hasBackendArtifact = Boolean(
     props.testSummary || endpoints.length > 0 || props.consoleOutput,
   );
   const defaultTab: TabKey =
     props.demoStatus !== 'cataloged'
       ? 'preview'
-      : hasErDiagrams
-        ? 'er-diagram'
-        : hasSqlSandbox
-          ? 'sql'
-          : hasBackendArtifact
-            ? 'api-tests'
-            : 'notes';
+      : hasSecurityReport
+        ? 'security'
+        : hasNotebook
+          ? 'notebook'
+          : hasErDiagrams
+            ? 'er-diagram'
+            : hasSqlSandbox
+              ? 'sql'
+              : hasBackendArtifact
+                ? 'api-tests'
+                : 'notes';
 
   const [selectedExId, setSelectedExId] = useState<string>(
     hasExercises ? props.exercises[0].id : 'overview',
@@ -249,7 +279,11 @@ export default function DemoViewer(props: DemoViewerProps) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5dce6] bg-[#f8fafc] px-4 py-2.5 dark:border-[#1e293b] dark:bg-[#1e293b]/70">
           <div className="flex flex-wrap items-center gap-1.5">
             {(props.demoStatus !== 'cataloged' ||
-              (!hasBackendArtifact && !hasSqlSandbox && !hasErDiagrams)) && (
+              (!hasBackendArtifact &&
+                !hasSqlSandbox &&
+                !hasErDiagrams &&
+                !hasSecurityReport &&
+                !hasNotebook)) && (
               <button
                 type="button"
                 onClick={() => setTab('preview')}
@@ -259,6 +293,26 @@ export default function DemoViewer(props: DemoViewerProps) {
                 {t.tabPreview}
               </button>
             )}
+            {hasSecurityReport && (
+              <button
+                type="button"
+                onClick={() => setTab('security')}
+                className={tabClass('security')}
+              >
+                <ShieldAlert className="h-3.5 w-3.5" />
+                {t.tabSecurity}
+              </button>
+            )}
+            {hasNotebook && (
+              <button
+                type="button"
+                onClick={() => setTab('notebook')}
+                className={tabClass('notebook')}
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                {t.tabNotebook}
+              </button>
+            )}
             {hasErDiagrams && (
               <button
                 type="button"
@@ -266,7 +320,7 @@ export default function DemoViewer(props: DemoViewerProps) {
                 className={tabClass('er-diagram')}
               >
                 <Network className="h-3.5 w-3.5" />
-                {t.tabErDiagram}
+                {hasNonErDiagram ? t.tabDiagrams : t.tabErDiagram}
               </button>
             )}
             {hasSqlSandbox && (
@@ -449,8 +503,20 @@ export default function DemoViewer(props: DemoViewerProps) {
           </div>
         )}
 
+        {tab === 'security' && props.securityReport && (
+          <SecurityReportPanel locale={props.locale} report={props.securityReport} />
+        )}
+
+        {tab === 'notebook' && props.notebookUrl && (
+          <NotebookViewer locale={props.locale} notebookUrl={props.notebookUrl} />
+        )}
+
         {tab === 'er-diagram' && hasErDiagrams && (
-          <MermaidDiagram locale={props.locale} diagrams={erDiagrams} />
+          <MermaidDiagram
+            locale={props.locale}
+            diagrams={erDiagrams}
+            heading={hasNonErDiagram ? t.diagramSelectLabel : undefined}
+          />
         )}
 
         {tab === 'sql' && props.sqlSandbox && (
@@ -698,6 +764,52 @@ export default function DemoViewer(props: DemoViewerProps) {
                 {props.learned}
               </p>
             </div>
+            {props.reportSections && props.reportSections.length > 0 && (
+              <div className="space-y-3 border-t border-[#e2e8f0] pt-4 dark:border-[#1e293b]">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0b2e59] dark:text-[#e2e8f0]">
+                  {t.reportSectionsTitle}
+                </h3>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {props.reportSections.map((sec) => (
+                    <div
+                      key={sec.id}
+                      className="rounded-lg border border-[#d5dce6] bg-[#f8fafc] p-4 dark:border-[#334155] dark:bg-[#1e293b]/50"
+                    >
+                      <h4 className="text-sm font-bold text-[#0b2e59] dark:text-[#f1f5f9]">
+                        {sec.title[props.locale]}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-[#334155] dark:text-[#cbd5e1]">
+                        {sec.summary[props.locale]}
+                      </p>
+                      {sec.metrics && sec.metrics.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {sec.metrics.map((m, mIdx) => (
+                            <div
+                              key={mIdx}
+                              className="rounded border border-[#cbd5e1] bg-white px-2.5 py-1 dark:border-[#334155] dark:bg-[#0f172a]"
+                            >
+                              <div className="text-[10px] font-medium uppercase tracking-wider text-[#64748b] dark:text-[#94a3b8]">
+                                {m.label[props.locale]}
+                              </div>
+                              <div className="font-mono text-xs font-bold text-[#1652a0] dark:text-[#60a5fa]">
+                                {m.value}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {sec.highlights && sec.highlights.length > 0 && (
+                        <ul className="mt-3 list-disc space-y-1 pl-4 text-xs text-[#334155] dark:text-[#cbd5e1]">
+                          {sec.highlights.map((h, hIdx) => (
+                            <li key={hIdx}>{h[props.locale]}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="flex flex-wrap gap-6 border-t border-[#e2e8f0] pt-4 text-xs text-[#475569] dark:border-[#1e293b] dark:text-[#94a3b8]">
               <span>
                 {t.dateLabel}:{' '}

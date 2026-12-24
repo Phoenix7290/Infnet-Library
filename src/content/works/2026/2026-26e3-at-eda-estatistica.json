@@ -1,0 +1,87 @@
+{
+  "id": "2026-26e3-at-eda-estatistica",
+  "year": 2026,
+  "term": "26E3",
+  "block": {
+    "pt": "Bloco Dados, AppSec, IA & Pentest",
+    "en": "Data, AppSec, AI & Pentest Track"
+  },
+  "discipline": {
+    "pt": "Estatística Aplicada e Análise Exploratória de Dados",
+    "en": "Applied Statistics & Exploratory Data Analysis"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-08-05",
+  "dateSource": "git",
+  "repoName": "EDA-PB",
+  "repoUrl": "https://github.com/Phoenix7290/EDA-PB",
+  "title": {
+    "pt": "Estatística Aplicada & EDA — Notebook Interativo com Gráficos (DR1 AT)",
+    "en": "Applied Statistics & EDA — Interactive Notebook with Plots (DR1 AT)"
+  },
+  "objective": {
+    "pt": "Conduzir análise exploratória e inferência estatística completa em Jupyter Notebook, cobrindo limpeza, distribuições, correlações, testes de hipóteses e visualização clara.",
+    "en": "Conduct end-to-end exploratory data analysis and statistical inference in Jupyter Notebook, covering data cleaning, distributions, correlations, hypothesis tests, and clear visualizations."
+  },
+  "learned": {
+    "pt": "Combinação de diagnóstico estatístico rigoroso (média vs mediana, outliers, p-valor) com visualizações interpretáveis exportadas estaticamente para o navegador.",
+    "en": "Pairing rigorous statistical diagnostics (mean vs median, outliers, p-values) with interpretable plots statically exported for browser inspection."
+  },
+  "stack": [
+    "Python 3",
+    "Jupyter",
+    "Pandas",
+    "Matplotlib",
+    "Statistics"
+  ],
+  "demoStatus": "cataloged",
+  "notebookUrl": "/notebooks/2026/eda-estatistica-at.json",
+  "supportsMobileToggle": false,
+  "reportSections": [
+    {
+      "id": "eda-overview",
+      "title": {
+        "pt": "Cobertura DR1 (TP1–TP3 + AT)",
+        "en": "DR1 Coverage (TP1–TP3 + AT)"
+      },
+      "summary": {
+        "pt": "O notebook do AT consolida 65 células de código/análise e 5 gráficos estáticos extraídos diretamente da execução final.",
+        "en": "The AT notebook consolidates 65 code/markdown cells and 5 static plots extracted directly from the final executed output."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "Células no AT",
+            "en": "AT Cells"
+          },
+          "value": "65"
+        },
+        {
+          "label": {
+            "pt": "Gráficos Extraídos",
+            "en": "Extracted Plots"
+          },
+          "value": "5 PNG"
+        },
+        {
+          "label": {
+            "pt": "Notebooks DR1",
+            "en": "DR1 Notebooks"
+          },
+          "value": "TP1–TP3 + AT"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Renderização 100% estática e segura (sem dangerouslySetInnerHTML).",
+          "en": "100% static and safe rendering (no dangerouslySetInnerHTML)."
+        },
+        {
+          "pt": "Filtro de células All/Code e cópia rápida de trechos Python.",
+          "en": "All/Code cell filter and one-click Python snippet copying."
+        }
+      ]
+    }
+  ]
+}

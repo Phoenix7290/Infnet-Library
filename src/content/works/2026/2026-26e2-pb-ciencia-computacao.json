@@ -1,0 +1,98 @@
+{
+  "id": "2026-26e2-pb-ciencia-computacao",
+  "year": 2026,
+  "term": "26E2",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Projeto de Bloco: Ciência da Computação",
+    "en": "Block Project: Computer Science"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2026-06-21",
+  "dateSource": "git",
+  "repoName": "Ciencia-da-Computacao",
+  "repoUrl": "https://github.com/Phoenix7290/Ciencia-da-Computacao",
+  "title": {
+    "pt": "PB Ciência da Computação — Algoritmos, C, OpenMP & Concorrência (TP1–TP5)",
+    "en": "CS Block Project — Algorithms, C, OpenMP & Concurrency (TP1–TP5)"
+  },
+  "objective": {
+    "pt": "Integrar fundamentos de algoritmos, estruturas de dados, programação de baixo nível em C, paralelismo com OpenMP e I/O assíncrono em Python ao longo de 5 entregas incrementais.",
+    "en": "Integrate algorithms, data structures, low-level C programming, OpenMP parallelism, and Python async I/O across 5 incremental milestones."
+  },
+  "learned": {
+    "pt": "Trade-offs reais entre concorrência I/O-bound (asyncio) e paralelismo CPU-bound (OpenMP em C), além de gerenciamento manual de memória e Makefile.",
+    "en": "Real trade-offs between I/O-bound concurrency (asyncio) and CPU-bound parallelism (OpenMP in C), alongside manual memory management and Makefiles."
+  },
+  "stack": [
+    "Python 3",
+    "C",
+    "OpenMP",
+    "AsyncIO",
+    "Data Structures"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/pb-ciencia-computacao.json",
+  "supportsMobileToggle": false,
+  "erDiagrams": [
+    {
+      "id": "pb-cs-arch",
+      "kind": "architecture",
+      "label": {
+        "pt": "Arquitetura Incremental do Projeto de Bloco",
+        "en": "Block Project Incremental Architecture"
+      },
+      "mermaid": "flowchart LR\n    TP1[\"TP1 · Algoritmos & Benchmarks\"] --> TP2[\"TP2 · AsyncIO / OpenMP / Quickselect\"]\n    TP2 --> TP3[\"TP3 · C & Makefile / Dicionário\"]\n    TP3 --> TP4[\"TP4 · Estruturas Avançadas\"]\n    TP4 --> TP5[\"TP5 · Consolidação Final\"]"
+    }
+  ],
+  "reportSections": [
+    {
+      "id": "pb-cs-summary",
+      "title": {
+        "pt": "Destaques Técnicos (TP1–TP5)",
+        "en": "Technical Highlights (TP1–TP5)"
+      },
+      "summary": {
+        "pt": "Projeto multidisciplinar unindo performance em C/OpenMP, estruturas duplamente encadeadas, recursão e benchmarking de ordenação/seleção.",
+        "en": "Multidisciplinary project combining C/OpenMP performance, doubly linked lists, recursion, and sorting/selection benchmarks."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "Entregas",
+            "en": "Milestones"
+          },
+          "value": "TP1–TP5"
+        },
+        {
+          "label": {
+            "pt": "Linguagens",
+            "en": "Languages"
+          },
+          "value": "Python + C"
+        },
+        {
+          "label": {
+            "pt": "Paralelismo",
+            "en": "Parallelism"
+          },
+          "value": "OpenMP + asyncio"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Benchmarks empíricos de Quicksort e Quickselect em Python.",
+          "en": "Empirical Quicksort and Quickselect benchmarks in Python."
+        },
+        {
+          "pt": "Uso de OpenMP em C para processamento paralelo CPU-bound e asyncio para downloads concorrentes.",
+          "en": "OpenMP in C for CPU-bound parallelism and asyncio for concurrent downloads."
+        }
+      ]
+    }
+  ]
+}

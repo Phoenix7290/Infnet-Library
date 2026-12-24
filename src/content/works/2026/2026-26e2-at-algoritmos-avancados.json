@@ -1,0 +1,94 @@
+{
+  "id": "2026-26e2-at-algoritmos-avancados",
+  "year": 2026,
+  "term": "26E2",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Estruturas de Dados e Algoritmos Avançados",
+    "en": "Advanced Data Structures & Algorithms"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-06-20",
+  "dateSource": "git",
+  "repoName": "AT-Algoritmos_Dados",
+  "repoUrl": "https://github.com/Phoenix7290/AT-Algoritmos_Dados",
+  "title": {
+    "pt": "AT Algoritmos Avançados — Agendador, Trie, Rede de Fibra & Roteamento (Q1–Q6)",
+    "en": "Advanced Algorithms AT — Scheduler, Trie, Fiber Network & Routing (Q1–Q6)"
+  },
+  "objective": {
+    "pt": "Aplicar estruturas avançadas a problemas de engenharia reais: agendador com heap (Q1), autocomplete com Trie (Q2), MST em rede de fibra (Q3), grafo de microsserviços (Q4) e roteamento de entregas (Q5).",
+    "en": "Apply advanced data structures to real engineering scenarios: heap scheduler (Q1), Trie autocomplete (Q2), fiber-network MST (Q3), microservice graph (Q4), and delivery routing (Q5)."
+  },
+  "learned": {
+    "pt": "Mapeamento direto entre teoria de grafos/árvores e decisões de arquitetura distribuída e otimização de infraestrutura.",
+    "en": "Mapping graph and tree theory directly onto distributed architecture decisions and infrastructure optimization."
+  },
+  "stack": [
+    "Python 3",
+    "Heap",
+    "Trie",
+    "MST",
+    "Graphs"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/algoritmos-avancados-at.json",
+  "supportsMobileToggle": false,
+  "codeRunner": {
+    "language": "python"
+  },
+  "erDiagrams": [
+    {
+      "id": "adv-alg-map",
+      "kind": "architecture",
+      "label": {
+        "pt": "Mapa de Problemas & Estruturas (Q1–Q5)",
+        "en": "Problem-to-Structure Map (Q1–Q5)"
+      },
+      "mermaid": "flowchart TD\n    Q1[\"Q1 · Agendador\"] --> Heap[\"Binary Heap (Prioridade)\"]\n    Q2[\"Q2 · Autocomplete\"] --> Trie[\"Trie (Prefixos)\"]\n    Q3[\"Q3 · Rede de Fibra\"] --> MST[\"Grafo / Árvore Geradora Mínima\"]\n    Q4[\"Q4 · Microsserviços\"] --> DAG[\"Grafo de Dependências\"]\n    Q5[\"Q5 · Rota Entregador\"] --> SP[\"Caminho Mínimo / Heurística\"]"
+    }
+  ],
+  "reportSections": [
+    {
+      "id": "adv-summary",
+      "title": {
+        "pt": "Cobertura das 6 Questões",
+        "en": "Coverage of All 6 Problems"
+      },
+      "summary": {
+        "pt": "Cada módulo isola uma estrutura clássica em um cenário concreto com análise crítica documentada em Q6.md.",
+        "en": "Each module isolates a classic structure inside a concrete engineering scenario with critical analysis in Q6.md."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "Módulos Python",
+            "en": "Python Modules"
+          },
+          "value": "6"
+        },
+        {
+          "label": {
+            "pt": "Estruturas",
+            "en": "Structures"
+          },
+          "value": "Heap · Trie · Graph"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Q3 inclui modelagem de rede de fibra ótica e visualização gráfica gerada no repositório.",
+          "en": "Q3 includes optical fiber network modeling and a generated graph visualization."
+        },
+        {
+          "pt": "Q4 analisa acoplamento e propagação em grafo de microsserviços.",
+          "en": "Q4 analyzes coupling and failure propagation in a microservice graph."
+        }
+      ]
+    }
+  ]
+}

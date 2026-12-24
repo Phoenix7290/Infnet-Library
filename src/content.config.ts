@@ -60,9 +60,61 @@ const sqlSandboxSchema = z.object({
 
 const erDiagramSchema = z.object({
   id: z.string(),
+  kind: z.enum(['er', 'dfd', 'architecture', 'sequence']).optional(),
   label: localizedText,
   description: localizedText.optional(),
   mermaid: z.string(),
+});
+
+const securityFindingSchema = z.object({
+  id: z.string(),
+  title: localizedText,
+  severity: z.enum(['critical', 'high', 'medium', 'low', 'info']),
+  category: z.string(),
+  status: z.enum(['fixed', 'mitigated', 'documented']),
+  endpoint: z.string().optional(),
+  impact: localizedText,
+  evidence: z.string().optional(),
+  remediation: localizedText,
+});
+
+const zapComparisonSchema = z.object({
+  tool: z.string().default('OWASP ZAP'),
+  baseline: z.object({
+    high: z.number(),
+    medium: z.number(),
+    low: z.number(),
+    info: z.number(),
+  }),
+  after: z.object({
+    high: z.number(),
+    medium: z.number(),
+    low: z.number(),
+    info: z.number(),
+  }),
+  note: localizedText.optional(),
+});
+
+const securityReportSchema = z.object({
+  scope: localizedText,
+  methodology: z.array(z.string()).default([]),
+  zapComparison: zapComparisonSchema.optional(),
+  findings: z.array(securityFindingSchema).default([]),
+});
+
+const reportSectionSchema = z.object({
+  id: z.string(),
+  title: localizedText,
+  summary: localizedText,
+  metrics: z
+    .array(
+      z.object({
+        label: localizedText,
+        value: z.string(),
+      }),
+    )
+    .default([]),
+  highlights: z.array(localizedText).default([]),
 });
 
 const codeRunnerSchema = z.object({
@@ -82,7 +134,20 @@ const works = defineCollection({
   schema: z.object({
     id: z.string(),
     year: z.number(),
-    term: z.enum(['24E1', '24E2', '24E3', '24E4', '25E1', '25E2', '25E3', '25E4']),
+    term: z.enum([
+      '24E1',
+      '24E2',
+      '24E3',
+      '24E4',
+      '25E1',
+      '25E2',
+      '25E3',
+      '25E4',
+      '26E1',
+      '26E2',
+      '26E3',
+      '26E4',
+    ]),
     block: localizedText,
     discipline: localizedText,
     kind: z.enum(['playground', 'case-study']),
@@ -104,6 +169,9 @@ const works = defineCollection({
     consoleOutput: z.string().optional(),
     sqlSandbox: sqlSandboxSchema.optional(),
     erDiagrams: z.array(erDiagramSchema).default([]),
+    securityReport: securityReportSchema.optional(),
+    notebookUrl: localAssetPath.optional(),
+    reportSections: z.array(reportSectionSchema).default([]),
     codeRunner: codeRunnerSchema.optional(),
     liveDemo: liveDemoSchema.optional(),
     exercises: z.array(exerciseSchema).default([]),

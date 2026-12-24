@@ -1,0 +1,94 @@
+{
+  "id": "2026-26e1-at-linux-so",
+  "year": 2026,
+  "term": "26E1",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Sistemas Operacionais com Linux e Python",
+    "en": "Operating Systems with Linux & Python"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-04-03",
+  "dateSource": "git",
+  "repoName": "Linux-AT",
+  "repoUrl": "https://github.com/Phoenix7290/Linux-AT",
+  "title": {
+    "pt": "SO com Linux e Python — Simulação Monte Carlo Containerizada",
+    "en": "Linux OS & Python — Containerized Monte Carlo Simulation"
+  },
+  "objective": {
+    "pt": "Consolidar processos, threads, logs e empacotamento Linux via Docker/Compose em uma simulação Monte Carlo em Python com persistência de logs.",
+    "en": "Consolidate Linux processes, threads, logging, and Docker/Compose packaging through a Python Monte Carlo simulation with persisted logs."
+  },
+  "learned": {
+    "pt": "Isolamento de execução em container Linux leve com mapeamento de volumes para logs persistentes e reprodutibilidade do ambiente via compose.yml.",
+    "en": "Isolating execution inside a lightweight Linux container with mounted volumes for persistent logs and reproducible orchestration via compose.yml."
+  },
+  "stack": [
+    "Linux",
+    "Python 3",
+    "Docker",
+    "Docker Compose"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/linux-so.json",
+  "supportsMobileToggle": false,
+  "erDiagrams": [
+    {
+      "id": "linux-at-arch",
+      "kind": "architecture",
+      "label": {
+        "pt": "Arquitetura de Execução (Container & Logs)",
+        "en": "Execution Architecture (Container & Logs)"
+      },
+      "description": {
+        "pt": "Fluxo da simulação Monte Carlo empacotada em Docker com volume local de logs.",
+        "en": "Docker-packaged Monte Carlo simulation flow with a mounted local log volume."
+      },
+      "mermaid": "flowchart LR\n    Host[\"Host Linux / Compose\"] --> Container[\"Python Container (monte_carlo.py)\"]\n    Container --> Sim[\"Simulação CPU-bound\"]\n    Sim --> Log[\"Volume Bind: ./logs/montecarlo.log\"]"
+    }
+  ],
+  "reportSections": [
+    {
+      "id": "so-progression",
+      "title": {
+        "pt": "Evolução TP1–TP3 até o AT Containerizado",
+        "en": "Progression from TP1–TP3 to Containerized AT"
+      },
+      "summary": {
+        "pt": "Cobertura prática de administração Linux (usuários, permissões, processos, systemd/cron) culminando na execução isolada via Docker.",
+        "en": "Practical Linux administration (users, permissions, processes, systemd/cron) culminating in isolated Docker execution."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "Artefatos AT",
+            "en": "AT Artifacts"
+          },
+          "value": "Python + Dockerfile + Compose"
+        },
+        {
+          "label": {
+            "pt": "Observabilidade",
+            "en": "Observability"
+          },
+          "value": "montecarlo.log"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Separação entre imagem imutável e saída de logs em volume montado.",
+          "en": "Separation between immutable image and persisted log output via bind volume."
+        },
+        {
+          "pt": "Práticas de reprodutibilidade com Dockerfile enxuto.",
+          "en": "Reproducible environment setup via minimal Dockerfile."
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,8 @@ const cards = allWorks.map((entry) => ({
     ? `${entry.data.testSummary.passed}/${entry.data.testSummary.total}`
     : undefined,
   hasSqlSandbox: Boolean(entry.data.sqlSandbox),
+  hasSecurityReport: Boolean(entry.data.securityReport),
+  hasNotebook: Boolean(entry.data.notebookUrl),
 }));
 ---
 

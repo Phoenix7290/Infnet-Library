@@ -1,0 +1,93 @@
+{
+  "id": "2026-26e4-at-modelagem-preditiva-agentes",
+  "year": 2026,
+  "term": "26E4",
+  "block": {
+    "pt": "Bloco Dados, AppSec, IA & Pentest",
+    "en": "Data, AppSec, AI & Pentest Track"
+  },
+  "discipline": {
+    "pt": "Modelagem Preditiva e Construção de Agentes de IA",
+    "en": "Predictive Modeling & AI Agent Engineering"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-12-14",
+  "dateSource": "git",
+  "repoName": "modelagem-preditiva",
+  "repoUrl": "https://github.com/Phoenix7290",
+  "title": {
+    "pt": "Pipeline de Churn + Agente Assíncrono com Saída Estruturada & Memória (DR3)",
+    "en": "Churn ML Pipeline + Async Structured-Output Agent with Memory (DR3)"
+  },
+  "objective": {
+    "pt": "Integrar um pipeline completo de classificação de churn (Scikit-Learn) com um agente de IA assíncrono em Python que consome API HTTP, valida saída estruturada, chama tools e mantém memória persistente.",
+    "en": "Integrate an end-to-end churn classification pipeline (Scikit-Learn) with an async Python AI agent consuming an HTTP API, validating structured outputs, invoking tools, and persisting memory."
+  },
+  "learned": {
+    "pt": "Desacoplamento limpo entre modelo preditivo (pipeline_class_churn.py / api_http.py) e orquestração do agente (tool_campos_entrada.py, saida_estruturada_assincrona.py, memoria.py), permitindo fallback offline determinístico.",
+    "en": "Clean decoupling between the predictive model (pipeline_class_churn.py / api_http.py) and agent orchestration (tool_campos_entrada.py, saida_estruturada_assincrona.py, memoria.py), enabling deterministic offline fallback."
+  },
+  "stack": [
+    "Python 3",
+    "Scikit-Learn",
+    "Jupyter",
+    "AI Agents",
+    "AsyncIO",
+    "SQLite"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/modelagem-preditiva.json",
+  "notebookUrl": "/notebooks/2026/modelagem-preditiva-churn.json",
+  "supportsMobileToggle": false,
+  "erDiagrams": [
+    {
+      "id": "mp-agent-arch",
+      "kind": "architecture",
+      "label": {
+        "pt": "Arquitetura: Pipeline ML + Agente Assíncrono",
+        "en": "Architecture: ML Pipeline + Async Agent"
+      },
+      "mermaid": "flowchart LR\n    Data[\"Telco Churn CSV\"] --> Pipe[\"Scikit-Learn Pipeline\"]\n    Pipe --> API[\"api_http.py (Inferência)\"]\n    User[\"Consulta do Operador\"] --> Agent[\"agente_api.py (Async)\"]\n    Agent --> Tool[\"tool_campos_entrada.py\"]\n    Tool --> API\n    Agent --> Mem[\"memoria.py (SQLite)\"]\n    Agent --> Out[\"Saída Estruturada (JSON Schema)\"]"
+    }
+  ],
+  "reportSections": [
+    {
+      "id": "mp-progression",
+      "title": {
+        "pt": "Evolução TP1–TP3 até o Sistema Integrado (AT)",
+        "en": "Progression TP1–TP3 to Integrated System (AT)"
+      },
+      "summary": {
+        "pt": "Do pré-processamento heterogêneo e validação cruzada (TP1–TP2) até agentes assíncronos estruturados (TP3) e sistema integrado com memória (AT).",
+        "en": "From heterogeneous preprocessing and cross-validation (TP1–TP2) to async structured agents (TP3) and memory-backed integration (AT)."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "Notebook Churn",
+            "en": "Churn Notebook"
+          },
+          "value": "24 cells · 7 plots"
+        },
+        {
+          "label": {
+            "pt": "Modos",
+            "en": "Modes"
+          },
+          "value": "Online + Offline"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Validação rigorosa de schema nas respostas estruturadas do agente.",
+          "en": "Strict schema validation on structured agent responses."
+        },
+        {
+          "pt": "Notebook estático renderizado com 7 gráficos extraídos diretamente da execução final.",
+          "en": "Static notebook rendered with 7 plots extracted directly from the final run."
+        }
+      ]
+    }
+  ]
+}

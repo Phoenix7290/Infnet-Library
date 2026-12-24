@@ -1,0 +1,105 @@
+{
+  "id": "2026-26e3-tp-desenvolvimento-seguro",
+  "year": 2026,
+  "term": "26E3",
+  "block": {
+    "pt": "Bloco Dados, AppSec, IA & Pentest",
+    "en": "Data, AppSec, AI & Pentest Track"
+  },
+  "discipline": {
+    "pt": "Desenvolvimento Seguro de Aplicações Web",
+    "en": "Secure Web Application Development"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2026-09-19",
+  "dateSource": "git",
+  "repoName": "Desenvolvimento_Seguro-TP",
+  "repoUrl": "https://github.com/Phoenix7290/Desenvolvimento_Seguro-TP",
+  "title": {
+    "pt": "eventos-api — FastAPI Segura com JWT, RBAC, Ownership & SlowAPI (TP1–TP3)",
+    "en": "eventos-api — Hardened FastAPI with JWT, RBAC, Ownership & SlowAPI (TP1–TP3)"
+  },
+  "objective": {
+    "pt": "Projetar e endurecer uma API REST de eventos em FastAPI com SQLModel, validação Pydantic (extra='forbid'), autenticação JWT/OAuth2, controle de acesso por ownership e rate limiting.",
+    "en": "Design and harden a FastAPI events REST API with SQLModel, Pydantic validation (extra='forbid'), JWT/OAuth2 auth, ownership-based access control, and rate limiting."
+  },
+  "learned": {
+    "pt": "Evolução incremental de segurança entre TP1, TP2 e TP3: modelagem de ameaças com DFD, mitigação de BOLA/BFLA, CORS restritivo e proteção contra força bruta.",
+    "en": "Incremental security hardening from TP1 to TP3: DFD threat modeling, BOLA/BFLA mitigation, restrictive CORS, and brute-force rate limiting."
+  },
+  "stack": [
+    "FastAPI",
+    "Python 3",
+    "SQLModel",
+    "JWT/OAuth2",
+    "SlowAPI",
+    "AppSec"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/desenvolvimento-seguro-tp.json",
+  "supportsMobileToggle": false,
+  "erDiagrams": [
+    {
+      "id": "eventos-dfd",
+      "kind": "dfd",
+      "label": {
+        "pt": "DFD Simplificado — eventos-api",
+        "en": "Simplified DFD — eventos-api"
+      },
+      "mermaid": "flowchart LR\n    User[\"Cliente Web / API\"] -->|\"HTTPS + JWT\"| Gate[\"FastAPI Router + SlowAPI\"]\n    Gate --> Auth[\"Auth / RBAC / Ownership\"]\n    Auth --> DB[\"SQLModel (Queries Parametrizadas)\"]\n    Auth --> Templates[\"Jinja2 Auto-Escape\"]"
+    }
+  ],
+  "securityReport": {
+    "scope": {
+      "pt": "Aplicação educacional local eventos-api (TP1–TP3). Análise defensiva com foco em OWASP API Security Top 10.",
+      "en": "Local educational application eventos-api (TP1–TP3). Defensive analysis aligned with OWASP API Security Top 10."
+    },
+    "methodology": [
+      "OWASP API Top 10",
+      "DFD / STRIDE",
+      "Code Review",
+      "SlowAPI"
+    ],
+    "findings": [
+      {
+        "id": "EVT-01",
+        "title": {
+          "pt": "Controle de Ownership em Eventos e Inscrições",
+          "en": "Ownership Enforcement on Events & Registrations"
+        },
+        "severity": "high",
+        "category": "API1:2023 BOLA",
+        "status": "fixed",
+        "endpoint": "/events/{id}, /inscricoes/{id}",
+        "impact": {
+          "pt": "Sem verificação explícita de proprietário, usuários poderiam alterar ou cancelar registros de terceiros.",
+          "en": "Without explicit owner checks, users could modify or cancel third-party records."
+        },
+        "remediation": {
+          "pt": "Dependencies centralizadas require_event_owner e require_inscricao_owner aplicadas nas rotas mutáveis.",
+          "en": "Centralized require_event_owner and require_inscricao_owner dependencies applied to mutating routes."
+        }
+      },
+      {
+        "id": "EVT-02",
+        "title": {
+          "pt": "Restrição de Campos Extras (Mass Assignment)",
+          "en": "Extra Field Restriction (Mass Assignment)"
+        },
+        "severity": "medium",
+        "category": "API3:2023 BOPLA",
+        "status": "fixed",
+        "endpoint": "POST/PUT /events",
+        "impact": {
+          "pt": "Campos não declarados no payload poderiam sobrescrever atributos internos de domínio.",
+          "en": "Undeclared payload fields could overwrite internal domain attributes."
+        },
+        "remediation": {
+          "pt": "Schemas Pydantic configurados com extra='forbid' e DTOs públicos dedicados.",
+          "en": "Pydantic schemas configured with extra='forbid' and dedicated public DTOs."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "id": "2026-26e4-pb-agentes-ia-seguranca",
+  "year": 2026,
+  "term": "26E4",
+  "block": {
+    "pt": "Bloco Dados, AppSec, IA & Pentest",
+    "en": "Data, AppSec, AI & Pentest Track"
+  },
+  "discipline": {
+    "pt": "Projeto de Bloco: Análise e Segurança de Agentes de IA",
+    "en": "Block Project: AI Agent Analysis & Security"
+  },
+  "kind": "case-study",
+  "assessmentType": "PB",
+  "date": "2026-12-15",
+  "dateSource": "git",
+  "repoName": "Caua_Guilherme_Gustavo_Marcos",
+  "repoUrl": "https://github.com/Infnet-MarcosRyan/Caua_Guilherme_Gustavo_Marcos",
+  "title": {
+    "pt": "PB Agentes de IA — FastAPI + ML + Agente + Pentest Adversarial (TP1–TP5)",
+    "en": "AI Agents Block Project — FastAPI + ML + Agent + Adversarial Pentest (TP1–TP5)"
+  },
+  "objective": {
+    "pt": "Desenvolver uma API de suporte inteligente (FastAPI, SQLModel, classificador ML e agente com memória/controle de tools) e submetê-la a EDA, scan OWASP ZAP e pentest adversarial cruzado entre equipes.",
+    "en": "Build an intelligent support API (FastAPI, SQLModel, ML classifier, and memory/tool-controlled agent) and subject it to EDA, OWASP ZAP scanning, and cross-team adversarial pentesting."
+  },
+  "learned": {
+    "pt": "Atuar tanto como Blue Team (construindo a API/agente) quanto Red Team (TP4–TP5) evidenciou riscos práticos como oráculos 403/404, middleware SlowAPI não registrado e exposição acidental de Swagger fora de dev.",
+    "en": "Acting as both Blue Team (building the API/agent) and Red Team (TP4–TP5) highlighted practical risks like 403/404 oracles, unregistered SlowAPI middleware, and accidental Swagger exposure outside dev."
+  },
+  "stack": [
+    "FastAPI",
+    "SQLModel",
+    "Scikit-Learn",
+    "AI Agents",
+    "OWASP ZAP",
+    "Pentest",
+    "Jupyter"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/pb-agentes-ia.json",
+  "notebookUrl": "/notebooks/2026/pb-agentes-eda.json",
+  "supportsMobileToggle": false,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "statusCode": 200,
+      "description": {
+        "pt": "Verificação de saúde da API e serviços.",
+        "en": "API and service healthcheck."
+      },
+      "sampleResponse": "{\n  \"status\": \"ok\"\n}"
+    },
+    {
+      "method": "POST",
+      "path": "/predict/classify",
+      "statusCode": 201,
+      "description": {
+        "pt": "Classifica intenção de suporte usando modelo ML local (autenticado).",
+        "en": "Classifies support intent using the local ML model (authenticated)."
+      },
+      "samplePayload": "{\n  \"text\": \"Quero cancelar minha assinatura\"\n}",
+      "sampleResponse": "{\n  \"label\": \"cancelamento\",\n  \"confidence\": 0.91\n}"
+    }
+  ],
+  "erDiagrams": [
+    {
+      "id": "pb-ai-dfd",
+      "kind": "dfd",
+      "label": {
+        "pt": "DFD — Plataforma de Suporte com Agente & ML",
+        "en": "DFD — Support Platform with Agent & ML"
+      },
+      "mermaid": "flowchart LR\n    Client[\"Cliente / Equipe Pentest\"] -->|\"HTTPS + JWT\"| API[\"FastAPI (Auth / Headers / Limiter)\"]\n    API --> ML[\"Classificador ML (/predict/classify)\"]\n    API --> Agent[\"support_agent.py (Memória & Tools)\"]\n    API --> DB[\"SQLite / SQLModel\"]\n    ZAP[\"OWASP ZAP / Red Team\"] -.->|\"Avaliação Autorizada\"| API"
+    }
+  ],
+  "securityReport": {
+    "scope": {
+      "pt": "Pentest adversarial autorizado cruzado entre grupos (TP4–TP5) em ambiente local HTTPS e túnel de teste, complementado por scan passivo OWASP ZAP na própria API do grupo.",
+      "en": "Authorized cross-team adversarial pentest (TP4–TP5) on local HTTPS and test tunnel, complemented by a passive OWASP ZAP scan on the team's own API."
+    },
+    "methodology": [
+      "OWASP ZAP",
+      "Burp Suite",
+      "jwt_tool",
+      "sqlmap",
+      "kiterunner",
+      "CVSS v3.1"
+    ],
+    "zapComparison": {
+      "tool": "OWASP ZAP (Passive)",
+      "baseline": {
+        "high": 0,
+        "medium": 1,
+        "low": 2,
+        "info": 3
+      },
+      "after": {
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 3
+      },
+      "note": {
+        "pt": "Resultado final real extraído de zap/zap_report.json: 0 High, 0 Medium, 0 Low e apenas alertas informativos.",
+        "en": "Actual final result parsed from zap/zap_report.json: 0 High, 0 Medium, 0 Low, and informational alerts only."
+      }
+    },
+    "findings": [
+      {
+        "id": "ADV-01",
+        "title": {
+          "pt": "Ausência de Rate Limiting em rotas protegidas",
+          "en": "Missing Rate Limiting on protected routes"
+        },
+        "severity": "medium",
+        "category": "API4:2023 / CVSS 4.3",
+        "status": "documented",
+        "endpoint": "POST /predict/classify",
+        "impact": {
+          "pt": "25/25 requisições consecutivas retornaram 201 sem HTTP 429.",
+          "en": "25/25 consecutive requests returned 201 without any HTTP 429."
+        },
+        "remediation": {
+          "pt": "Registrar SlowAPIMiddleware em main.py e aplicar limites explícitos por rota.",
+          "en": "Register SlowAPIMiddleware in main.py and enforce explicit per-route limits."
+        }
+      },
+      {
+        "id": "ADV-02",
+        "title": {
+          "pt": "Exposição pública de /docs e /openapi.json",
+          "en": "Public exposure of /docs and /openapi.json"
+        },
+        "severity": "medium",
+        "category": "API8:2023 / CVSS 5.3",
+        "status": "documented",
+        "endpoint": "GET /docs, GET /openapi.json",
+        "impact": {
+          "pt": "Expõe mapa completo de endpoints e DTOs sem autenticação.",
+          "en": "Exposes full endpoint and DTO map without authentication."
+        },
+        "remediation": {
+          "pt": "Definir APP_ENV=production por padrão e desabilitar schema público fora de dev.",
+          "en": "Default APP_ENV=production and disable public schemas outside dev."
+        }
+      },
+      {
+        "id": "ADV-04",
+        "title": {
+          "pt": "Oráculo de existência 403 vs 404 em /predict/{id}",
+          "en": "403 vs 404 existence oracle on /predict/{id}"
+        },
+        "severity": "medium",
+        "category": "API1:2023 / CVSS 4.3",
+        "status": "documented",
+        "endpoint": "GET /predict/{id}",
+        "impact": {
+          "pt": "Diferença de status permite enumerar IDs de terceiros.",
+          "en": "Status code discrepancy allows enumerating third-party IDs."
+        },
+        "remediation": {
+          "pt": "Retornar HTTP 404 uniforme tanto para IDs inexistentes quanto não autorizados.",
+          "en": "Return uniform HTTP 404 for both nonexistent and unauthorized IDs."
+        }
+      },
+      {
+        "id": "ADV-06",
+        "title": {
+          "pt": "CORS, CSP e cabeçalhos globais (hardening)",
+          "en": "CORS, CSP & global headers hardening"
+        },
+        "severity": "low",
+        "category": "API8:2023 / CVSS 3.7",
+        "status": "documented",
+        "endpoint": "/* (middleware)",
+        "impact": {
+          "pt": "CSP permissiva e cabeçalhos de diagnóstico ampliam superfície desnecessariamente.",
+          "en": "Permissive CSP and diagnostic headers unnecessarily widen attack surface."
+        },
+        "remediation": {
+          "pt": "Restringir allow_origins, endurecer CSP e remover X-Process-Time em produção.",
+          "en": "Restrict allow_origins, tighten CSP, and remove X-Process-Time in production."
+        }
+      }
+    ]
+  },
+  "reportSections": [
+    {
+      "id": "pb-ai-summary",
+      "title": {
+        "pt": "Visão Consolidada (TP1–TP5)",
+        "en": "Consolidated Overview (TP1–TP5)"
+      },
+      "summary": {
+        "pt": "Projeto colaborativo (Cauã, Guilherme, Gustavo e Marcos) integrando EDA, FastAPI, ML, agente autônomo e auditoria Red/Blue Team.",
+        "en": "Collaborative project (Cauã, Guilherme, Gustavo, and Marcos) integrating EDA, FastAPI, ML, autonomous agent, and Red/Blue Team auditing."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "EDA Notebook",
+            "en": "EDA Notebook"
+          },
+          "value": "80 cells · 10 plots"
+        },
+        {
+          "label": {
+            "pt": "Achados Red Team",
+            "en": "Red Team Findings"
+          },
+          "value": "6 (Low–Med)"
+        },
+        {
+          "label": {
+            "pt": "ZAP Final",
+            "en": "ZAP Final"
+          },
+          "value": "0 High/Med/Low"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Resistiu a forja de JWT, BOLA direto, BFLA, SQLi e Mass Assignment.",
+          "en": "Withstood JWT forgery, direct BOLA, BFLA, SQLi, and Mass Assignment."
+        },
+        {
+          "pt": "Documentação completa de DFD e evidências sanitizadas.",
+          "en": "Complete DFD documentation and sanitized findings."
+        }
+      ]
+    }
+  ]
+}

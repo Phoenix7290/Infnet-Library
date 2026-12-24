@@ -63,7 +63,9 @@ While the site itself remains `output: "static"`, two isolated ARM64 Docker stac
 - **`runner.marcosryan.com` (`/opt/stacks/code-runner`, port `3330`)**: FastAPI microservice compiling/running Java 21, C# (.NET 8, with auto-entry for `Exercise.Run()`), and Python 3 snippets invoked from `CodeRunnerPanel.tsx` inside the `Code` tab.
 - **`turismanager.marcosryan.com` (`/opt/stacks/turismanager`, port `3335`)**: Containerized ASP.NET Core 8 Razor Pages + SQLite adaptation of `TurisManager`, mounted lazily via click-to-launch `<iframe>` in `DemoViewer.tsx`.
 
-See [ADR 0005](./adr/0005-rpi5-sandbox-and-live-backend-demos.md) for isolation, CORS, rate-limiting, and networking details.
+- **`medsync.marcosryan.com` (`/opt/stacks/medsync-api`, port `3336`)**: Containerized FastAPI + ephemeral SQLite (`/tmp/medsync_demo.db`) sandbox for `MedSync API`, mounted lazily via click-to-launch `<iframe>` pointing to Swagger UI (`/docs`) with `ENVIRONMENT=development` strictly for this demo instance.
+
+See [ADR 0005](./adr/0005-rpi5-sandbox-and-live-backend-demos.md) and [ADR 0006](./adr/0006-2026-catalog-notebooks-security-reports-and-medsync-live.md) for isolation, CORS, rate-limiting, and 2026 viewer details.
 
 ## Related ADRs
 

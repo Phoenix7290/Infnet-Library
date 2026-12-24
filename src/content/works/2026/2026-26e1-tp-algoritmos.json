@@ -1,0 +1,90 @@
+{
+  "id": "2026-26e1-tp-algoritmos",
+  "year": 2026,
+  "term": "26E1",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Algoritmos e Estruturas de Dados",
+    "en": "Algorithms & Data Structures"
+  },
+  "kind": "playground",
+  "assessmentType": "TP",
+  "date": "2026-03-16",
+  "dateSource": "git",
+  "repoName": "Algoritmo",
+  "repoUrl": "https://github.com/Phoenix7290/Algoritmo",
+  "title": {
+    "pt": "Laboratórios de Algoritmos — Busca, Ordenação e Recursão (TP1–TP3)",
+    "en": "Algorithm Labs — Search, Sorting & Recursion (TP1–TP3)"
+  },
+  "objective": {
+    "pt": "Implementar algoritmos clássicos de busca, ordenação, pilhas/filas e recursão em Python com foco em medição empírica de desempenho e complexidade assintótica.",
+    "en": "Implement classic search, sorting, stack/queue, and recursion algorithms in Python with emphasis on empirical performance measurement and asymptotic complexity."
+  },
+  "learned": {
+    "pt": "Separação prática entre crescimento linear, logarítmico e quadrático em experimentos controlados e documentação estruturada em Markdown por exercício.",
+    "en": "Practical distinction between linear, logarithmic, and quadratic growth in controlled experiments, paired with structured per-exercise Markdown notes."
+  },
+  "stack": [
+    "Python 3",
+    "Big-O",
+    "Sorting",
+    "Recursion"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/algoritmo-tp.json",
+  "supportsMobileToggle": false,
+  "codeRunner": {
+    "language": "python"
+  },
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Fundamentos e Complexidade",
+        "en": "TP1 · Foundations & Complexity"
+      },
+      "objective": {
+        "pt": "Série de 10 exercícios analisando crescimento de tempo e implementações básicas em Python.",
+        "en": "Series of 10 exercises analyzing runtime growth and foundational Python implementations."
+      },
+      "tags": [
+        "Python",
+        "Big-O"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Busca e Ordenação",
+        "en": "TP2 · Search & Sorting"
+      },
+      "objective": {
+        "pt": "Implementações comparativas de algoritmos de ordenação e tabelas de desempenho.",
+        "en": "Comparative implementations of sorting algorithms and performance notes."
+      },
+      "tags": [
+        "Sorting",
+        "Search"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · Estruturas Lineares e Recursão",
+        "en": "TP3 · Linear Structures & Recursion"
+      },
+      "objective": {
+        "pt": "Exercícios progressivos consolidando estruturas de dados lineares e decomposição recursiva.",
+        "en": "Progressive exercises consolidating linear data structures and recursive decomposition."
+      },
+      "tags": [
+        "Recursion",
+        "Data Structures"
+      ]
+    }
+  ]
+}

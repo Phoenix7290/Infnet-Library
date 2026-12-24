@@ -1,0 +1,89 @@
+{
+  "id": "2026-26e1-at-algoritmos",
+  "year": 2026,
+  "term": "26E1",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Algoritmos e Estruturas de Dados",
+    "en": "Algorithms & Data Structures"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-04-05",
+  "dateSource": "git",
+  "repoName": "Algoritmo-AT",
+  "repoUrl": "https://github.com/Phoenix7290/Algoritmo-AT",
+  "title": {
+    "pt": "Assessment de Algoritmos — Análise Assintótica e Estruturas (Q1–Q8)",
+    "en": "Algorithms Assessment — Asymptotic Analysis & Data Structures (Q1–Q8)"
+  },
+  "objective": {
+    "pt": "Resolver 8 problemas independentes em Python combinando busca binária, ordenação, hash tables, pilhas/filas e análise formal de complexidade temporal e espacial.",
+    "en": "Solve 8 standalone Python problems combining binary search, sorting, hash tables, stacks/queues, and formal time/space complexity analysis."
+  },
+  "learned": {
+    "pt": "Escolha consciente da estrutura adequada ao gargalo (lookup O(1) vs ordenação O(n log n)) validada com casos de teste reproduzíveis.",
+    "en": "Deliberate selection of the right data structure for each bottleneck (O(1) lookup vs O(n log n) sorting) validated with reproducible tests."
+  },
+  "stack": [
+    "Python 3",
+    "Algorithms",
+    "Big-O",
+    "Complexity Analysis"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/algoritmo-at.json",
+  "supportsMobileToggle": false,
+  "codeRunner": {
+    "language": "python"
+  },
+  "reportSections": [
+    {
+      "id": "complexity-summary",
+      "title": {
+        "pt": "Resumo de Complexidade e Abordagens",
+        "en": "Complexity & Approach Summary"
+      },
+      "summary": {
+        "pt": "As 8 questões do AT priorizam legibilidade modular e análise explícita de melhor, médio e pior caso.",
+        "en": "All 8 AT questions emphasize modular readability and explicit best/average/worst-case complexity analysis."
+      },
+      "metrics": [
+        {
+          "label": {
+            "pt": "Questões",
+            "en": "Problems"
+          },
+          "value": "8"
+        },
+        {
+          "label": {
+            "pt": "Linguagem",
+            "en": "Language"
+          },
+          "value": "Python 3"
+        },
+        {
+          "label": {
+            "pt": "Execução Browser",
+            "en": "Browser Runner"
+          },
+          "value": "Opt-in"
+        }
+      ],
+      "highlights": [
+        {
+          "pt": "Comparação direta de custos O(n), O(n log n) e O(n²) em entradas crescentes.",
+          "en": "Direct comparison of O(n), O(n log n), and O(n²) costs on growing inputs."
+        },
+        {
+          "pt": "Código portável compatível com execução isolada via sandbox Python no RPi5.",
+          "en": "Portable code compatible with isolated execution on the RPi5 Python sandbox."
+        }
+      ]
+    }
+  ]
+}

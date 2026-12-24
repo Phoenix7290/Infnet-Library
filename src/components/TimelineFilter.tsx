@@ -13,6 +13,7 @@ import {
   List,
   Play,
   Search,
+  ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
 import { ui, type Locale } from '../i18n/ui';
@@ -33,9 +34,25 @@ export interface TimelineWorkCard {
   exercisesCount: number;
   testSummaryLabel?: string;
   hasSqlSandbox?: boolean;
+  hasSecurityReport?: boolean;
+  hasNotebook?: boolean;
 }
 
-const ALL_TERMS = ['all', '24E1', '24E2', '24E3', '24E4', '25E1', '25E2', '25E3', '25E4'] as const;
+const ALL_TERMS = [
+  'all',
+  '24E1',
+  '24E2',
+  '24E3',
+  '24E4',
+  '25E1',
+  '25E2',
+  '25E3',
+  '25E4',
+  '26E1',
+  '26E2',
+  '26E3',
+  '26E4',
+] as const;
 
 interface DisciplineGroup {
   key: string;
@@ -54,12 +71,14 @@ function deliverableRank(w: TimelineWorkCard): number {
   if (id.includes('-tp1')) return 1;
   if (id.includes('-tp2')) return 2;
   if (id.includes('-tp3')) return 3;
-  if (id.includes('-prata')) return 4;
-  if (id.includes('-ouro')) return 5;
-  if (w.assessmentType === 'TP') return 6;
-  if (w.assessmentType === 'AT') return 7;
-  if (w.assessmentType === 'PB') return 8;
-  return 9;
+  if (id.includes('-tp4')) return 4;
+  if (id.includes('-tp5')) return 5;
+  if (id.includes('-prata')) return 6;
+  if (id.includes('-ouro')) return 7;
+  if (w.assessmentType === 'TP') return 8;
+  if (w.assessmentType === 'AT') return 9;
+  if (w.assessmentType === 'PB') return 10;
+  return 11;
 }
 
 function shortDeliverableLabel(w: TimelineWorkCard): string {
@@ -67,6 +86,8 @@ function shortDeliverableLabel(w: TimelineWorkCard): string {
   if (id.includes('-tp1')) return 'TP1';
   if (id.includes('-tp2')) return 'TP2';
   if (id.includes('-tp3')) return 'TP3';
+  if (id.includes('-tp4')) return 'TP4';
+  if (id.includes('-tp5')) return 'TP5';
   if (id.includes('-prata')) return 'Prata';
   if (id.includes('-ouro')) return 'Ouro';
   return w.assessmentType;
@@ -95,7 +116,7 @@ export default function TimelineFilter({
   works: TimelineWorkCard[];
 }) {
   const t = ui[locale];
-  const [yearFilter, setYearFilter] = useState<'all' | 2024 | 2025>('all');
+  const [yearFilter, setYearFilter] = useState<'all' | 2024 | 2025 | 2026>('all');
   const [kindFilter, setKindFilter] = useState<'all' | 'playground' | 'case-study'>('all');
   const [termFilter, setTermFilter] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
@@ -105,15 +126,17 @@ export default function TimelineFilter({
     if (term === 'all') return true;
     if (yearFilter === 2024) return term.startsWith('24');
     if (yearFilter === 2025) return term.startsWith('25');
+    if (yearFilter === 2026) return term.startsWith('26');
     return true;
   });
 
-  const handleYearChange = (nextYear: 'all' | 2024 | 2025) => {
+  const handleYearChange = (nextYear: 'all' | 2024 | 2025 | 2026) => {
     setYearFilter(nextYear);
     if (
       termFilter !== 'all' &&
       ((nextYear === 2024 && !termFilter.startsWith('24')) ||
-        (nextYear === 2025 && !termFilter.startsWith('25')))
+        (nextYear === 2025 && !termFilter.startsWith('25')) ||
+        (nextYear === 2026 && !termFilter.startsWith('26')))
     ) {
       setTermFilter('all');
     }
@@ -225,7 +248,7 @@ export default function TimelineFilter({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5 border-b border-[#f1f5f9] pb-3 dark:border-[#1e293b]">
-          {(['all', 2024, 2025] as const).map((yr) => (
+          {(['all', 2024, 2025, 2026] as const).map((yr) => (
             <button
               key={String(yr)}
               type="button"
@@ -417,6 +440,12 @@ export default function TimelineFilter({
                         {w.hasSqlSandbox && (
                           <Database className="h-3 w-3 text-[#1652a0] dark:text-[#60a5fa]" />
                         )}
+                        {w.hasSecurityReport && (
+                          <ShieldAlert className="h-3 w-3 text-[#dc2626] dark:text-[#f87171]" />
+                        )}
+                        {w.hasNotebook && (
+                          <BookOpen className="h-3 w-3 text-[#059669] dark:text-[#34d399]" />
+                        )}
                       </div>
                       <div className="mt-0.5 truncate text-[11px] text-[#475569] dark:text-[#94a3b8]">
                         {w.title}
@@ -489,6 +518,18 @@ export default function TimelineFilter({
                     <span className="inline-flex items-center gap-1 rounded border border-[#bfdbfe] bg-[#eff6ff] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1e40af] dark:border-[#1e3a8a] dark:bg-[#172554]/60 dark:text-[#93c5fd]">
                       <Database className="h-3 w-3" />
                       SQL WASM
+                    </span>
+                  )}
+                  {w.hasSecurityReport && (
+                    <span className="inline-flex items-center gap-1 rounded border border-[#fca5a5] bg-[#fef2f2] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#991b1b] dark:border-[#991b1b] dark:bg-[#450a0a]/60 dark:text-[#fca5a5]">
+                      <ShieldAlert className="h-3 w-3" />
+                      AppSec / Pentest
+                    </span>
+                  )}
+                  {w.hasNotebook && (
+                    <span className="inline-flex items-center gap-1 rounded border border-[#a7f3d0] bg-[#ecfdf5] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#065f46] dark:border-[#065f46] dark:bg-[#064e3b]/50 dark:text-[#6ee7b7]">
+                      <BookOpen className="h-3 w-3" />
+                      Notebook
                     </span>
                   )}
                 </div>

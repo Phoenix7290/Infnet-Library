@@ -1,0 +1,101 @@
+{
+  "id": "2026-26e2-tp-linux-redes",
+  "year": 2026,
+  "term": "26E2",
+  "block": {
+    "pt": "Bloco Ciência da Computação",
+    "en": "Computer Science Track"
+  },
+  "discipline": {
+    "pt": "Programação Distribuída com Redes usando Linux e Python",
+    "en": "Distributed Network Programming with Linux & Python"
+  },
+  "kind": "case-study",
+  "assessmentType": "AT",
+  "date": "2026-06-16",
+  "dateSource": "git",
+  "repoName": "TP-Linux_Redes",
+  "repoUrl": "https://github.com/Phoenix7290/TP-Linux_Redes",
+  "title": {
+    "pt": "Redes Linux & Python — Runbooks OSI, IPv4/IPv6, Sockets e DNS (TP1–TP3)",
+    "en": "Linux & Python Networking — OSI Runbooks, IPv4/IPv6, Sockets & DNS (TP1–TP3)"
+  },
+  "objective": {
+    "pt": "Documentar e validar operações de rede em Linux (rotas, IPv4/IPv6, DNS, DHCP, portas TCP/UDP, forwarding e OpenSSL) em runbooks reproduzíveis e scripts Python.",
+    "en": "Document and validate Linux networking operations (routing, IPv4/IPv6, DNS, DHCP, TCP/UDP sockets, forwarding, and OpenSSL) via reproducible runbooks and Python scripts."
+  },
+  "learned": {
+    "pt": "Diagnóstico sistemático camada por camada (ip link, ip route, ss -tulpen, getent, openssl) e configuração segura de serviços de rede.",
+    "en": "Systematic layer-by-layer diagnostics (ip link, ip route, ss -tulpen, getent, openssl) and secure configuration of networked services."
+  },
+  "stack": [
+    "Linux",
+    "Networking",
+    "IPv4/IPv6",
+    "TCP/UDP",
+    "Python 3"
+  ],
+  "demoStatus": "cataloged",
+  "codeIndexUrl": "/code-index/2026/linux-redes.json",
+  "supportsMobileToggle": false,
+  "erDiagrams": [
+    {
+      "id": "net-seq",
+      "kind": "sequence",
+      "label": {
+        "pt": "Fluxo de Diagnóstico e Resolução (DNS → TCP → TLS)",
+        "en": "Diagnostic & Handshake Flow (DNS → TCP → TLS)"
+      },
+      "mermaid": "sequenceDiagram\n    participant C as Cliente Linux\n    participant DNS as /etc/hosts & DNS\n    participant S as Serviço TCP (ss)\n    C->>DNS: getent hosts <target>\n    DNS-->>C: IPv4 / IPv6\n    C->>S: TCP 3-Way Handshake\n    S-->>C: SYN-ACK / ACK\n    C->>S: OpenSSL TLS Handshake\n    S-->>C: Certificado & Canal Seguro"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tp1",
+      "label": {
+        "pt": "TP1 · Runbooks Camadas OSI, IPv4/IPv6 & Roteamento",
+        "en": "TP1 · OSI Layer, IPv4/IPv6 & Routing Runbooks"
+      },
+      "objective": {
+        "pt": "12 runbooks cobrindo ip route, IPv6, DNS/hosts, DHCP, portas TCP e checklist de comissionamento.",
+        "en": "12 runbooks covering ip route, IPv6, DNS/hosts, DHCP, TCP ports, and commissioning checklists."
+      },
+      "tags": [
+        "Linux",
+        "IPv4/IPv6",
+        "DNS"
+      ]
+    },
+    {
+      "id": "tp2",
+      "label": {
+        "pt": "TP2 · Sockets e Comunicação Cliente-Servidor",
+        "en": "TP2 · Sockets & Client-Server Communication"
+      },
+      "objective": {
+        "pt": "Laboratórios práticos de comunicação distribuída e inspeção de tráfego.",
+        "en": "Practical labs on distributed communication and traffic inspection."
+      },
+      "tags": [
+        "Sockets",
+        "Python"
+      ]
+    },
+    {
+      "id": "tp3",
+      "label": {
+        "pt": "TP3 · Serviços de Rede & Segurança TLS",
+        "en": "TP3 · Network Services & TLS Security"
+      },
+      "objective": {
+        "pt": "Validação de serviços distribuídos, troubleshooting e testes com OpenSSL.",
+        "en": "Validation of distributed services, troubleshooting, and OpenSSL verification."
+      },
+      "tags": [
+        "TLS",
+        "OpenSSL",
+        "Distributed"
+      ]
+    }
+  ]
+}
